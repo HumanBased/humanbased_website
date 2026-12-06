@@ -1,44 +1,56 @@
-import React from 'react';
-import { APP_LIVE, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from '../../config/site';
+import React, { useState } from 'react';
+import { PLAY_LIVE, PLAY_STORE_URL } from '../../config/site';
+import AppStoreBadge from '../../components/AppStoreBadge';
 
-// The two store buttons for the PurposeBased home page: App Store and Google Play.
-// Each is a link once its store link exists in config/site.ts. Until then the button
-// says "Coming soon" and does not click. No tracking, no scripts.
+// The store badges for the PurposeBased home page. The App Store badge is Apple's own,
+// unedited (public/images/badges/download-on-the-app-store-black.svg). The Google Play
+// badge is added the same way once the Play link exists: save Google's official badge as
+// public/images/badges/get-it-on-google-play.svg (or .png, then change the path below)
+// and paste the link in config/site.ts. Until then Android shows a quiet line of text,
+// because Google's badge may only be used where it links to Play. No tracking, no scripts.
+const PLAY_BADGE = '/images/badges/get-it-on-google-play.svg';
+const BADGE_HEIGHT = 54;
+
 const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => {
-  const store = (name: string, sub: string, live: boolean, url: string, solid: boolean) => {
-    const inner = (
-      <>
-        <span className="pbsb-name">{name}</span>
-        <span className="pbsb-sub">{sub}</span>
-      </>
-    );
-    const cls = `pbh-btn pbsb ${solid ? 'pbh-btn--solid' : 'pbh-btn--glass'}${live ? '' : ' pbsb--soon'}`;
-    return live ? (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>
-        {inner}
-      </a>
-    ) : (
-      <span className={cls} aria-disabled="true">
-        {inner}
-      </span>
-    );
-  };
-
+  const [playFailed, setPlayFailed] = useState(false);
   return (
     <div className={`pbsb-row${className ? ` ${className}` : ''}`} style={style}>
-      {store('App Store', 'iPhone and iPad', APP_LIVE, APP_STORE_URL, true)}
-      {store('Google Play', PLAY_LIVE ? 'Android' : 'Android, coming soon', PLAY_LIVE, PLAY_STORE_URL, false)}
+      <AppStoreBadge height={BADGE_HEIGHT} className="pbsb-badge" />
+      {PLAY_LIVE ? (
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pbsb-badge"
+          aria-label="Get PurposeBased on Google Play"
+          style={{ display: 'inline-block', lineHeight: 0 }}
+        >
+          {playFailed ? (
+            <span style={{ lineHeight: 1.4 }}>Get it on Google Play</span>
+          ) : (
+            <img
+              src={PLAY_BADGE}
+              alt="Get it on Google Play"
+              height={BADGE_HEIGHT}
+              style={{ height: BADGE_HEIGHT, width: 'auto', display: 'block' }}
+              onError={() => setPlayFailed(true)}
+            />
+          )}
+        </a>
+      ) : (
+        <span className="pbsb-soon">Android: coming soon</span>
+      )}
       <style href="pb-store-buttons" precedence="pb">{`
-        .pbsb-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
-        .pbsb { flex-direction: column; gap: 5px; min-width: 210px; padding: 15px 34px; text-align: center; }
-        .pbsb-name { font-size: 13px; letter-spacing: 2px; }
-        .pbsb-sub { font-size: 11px; letter-spacing: 0.6px; text-transform: none; font-weight: 300; opacity: 0.85; }
-        .pbsb--soon { cursor: default; opacity: 0.8; }
-        .pbsb--soon:hover { transform: none; }
-        .pbsb--soon:hover::before { left: -60%; }
+        .pbsb-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        .pbsb-badge { transition: transform 0.2s ease; }
+        .pbsb-badge:hover { transform: translateY(-2px); }
+        .pbsb-badge:focus-visible { outline: 2px solid #ffc864; outline-offset: 4px; border-radius: 10px; }
+        .pbsb-soon {
+          font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
+          font-size: 14px; letter-spacing: 0.4px; color: #cadcf0; opacity: 0.85;
+        }
         @media (max-width: 480px) {
-          .pbsb-row { flex-direction: column; align-self: stretch; width: 100%; }
-          .pbsb { width: 100%; }
+          .pbsb-row { flex-direction: column; align-items: center; align-self: stretch; width: 100%; gap: 14px; }
         }
       `}</style>
     </div>
