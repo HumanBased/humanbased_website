@@ -3,6 +3,7 @@ import { preload } from 'react-dom';
 import PBCosmos from './PBCosmos';
 import PBNav from './PBNav';
 import PBFooter from './PBFooter';
+import SmartAppBanner from '../../components/SmartAppBanner';
 
 // One chunk per sub-page: /purposebased/ no longer downloads the Partners form, the
 // Story page and the rest. The route's chunks are modulepreloaded by the prerendered
@@ -71,6 +72,7 @@ const PurposeBased: React.FC<PurposeBasedProps> = ({ page = 'home' }) => {
         overflowX: 'hidden',
       }}
     >
+      <SmartAppBanner />
       <PBCosmos />
       <div
         // No zIndex: it would isolate hero blend modes from the fixed cosmos.

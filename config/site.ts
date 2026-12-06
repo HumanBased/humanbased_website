@@ -11,11 +11,14 @@ export const TEAM_PHOTOS: Record<string, boolean> = __TEAM_PHOTOS__;
 
 export const SUPPORT_EMAIL = 'support@humanbased.org';
 
-// TODO(Lui): paste the App Store link between the quotes when the app is live, and nothing
-// else needs to change. While it is empty, every PurposeBased button and status says
-// "Coming to the App Store". With a link, they all say "Download on the App Store" (or
-// "Available now") and open it.
-export const APP_STORE_URL = '';
+// The App Store link. Every PurposeBased button and status reads from here. Empty means
+// "Coming to the App Store"; with a link they all say "Download on the App Store" and open it.
+export const APP_STORE_ID = '6829090247';
+export const APP_STORE_URL = 'https://apps.apple.com/app/purposebased/id6829090247';
+// Google Play link: Android is not live yet. Paste the link between the quotes when it is.
+// While it is empty the Android option shows "Coming soon" and is not a link.
+export const PLAY_STORE_URL = '';
+export const PLAY_LIVE = PLAY_STORE_URL !== '';
 export const APP_LIVE = APP_STORE_URL !== '';
 export const APP_STORE_LABEL = APP_LIVE ? 'Download on the App Store' : 'Coming to the App Store';
 export const COMPANY_LINE = 'Est. 2025 · Copenhagen, Denmark · CVR DK45998576';

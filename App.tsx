@@ -24,6 +24,7 @@ import Analytics from './components/Analytics';
 // page up until the next one is ready. scripts/prerender.mjs adds the matching
 // <!--$--> ... <!--/$--> markers around #root's content, because it serialises a
 // client-rendered DOM and React needs them to hydrate a Suspense boundary.
+import SmartAppBanner from './components/SmartAppBanner';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
@@ -125,11 +126,11 @@ const AppRoutes = () => {
 
       {/* Google Play required policy pages, served from this repo in HumanBased dark theme */}
       <Route path="/apps/basedtalk/privacy" element={<MainLayout legal><BasedTalkPrivacyPage /></MainLayout>} />
-      <Route path="/apps/purposebased/privacy" element={<MainLayout legal><PurposeBasedPrivacyPage /></MainLayout>} />
-      <Route path="/apps/purposebased/terms" element={<MainLayout legal><PurposeBasedTermsPage /></MainLayout>} />
-      <Route path="/apps/purposebased/support" element={<MainLayout legal><PurposeBasedSupportPage /></MainLayout>} />
-      <Route path="/apps/purposebased/delete-account" element={<MainLayout legal><PurposeBasedDeleteAccountPage /></MainLayout>} />
-      <Route path="/apps/purposebased/delete-data" element={<MainLayout legal><PurposeBasedDeleteDataPage /></MainLayout>} />
+      <Route path="/apps/purposebased/privacy" element={<MainLayout legal><SmartAppBanner /><PurposeBasedPrivacyPage /></MainLayout>} />
+      <Route path="/apps/purposebased/terms" element={<MainLayout legal><SmartAppBanner /><PurposeBasedTermsPage /></MainLayout>} />
+      <Route path="/apps/purposebased/support" element={<MainLayout legal><SmartAppBanner /><PurposeBasedSupportPage /></MainLayout>} />
+      <Route path="/apps/purposebased/delete-account" element={<MainLayout legal><SmartAppBanner /><PurposeBasedDeleteAccountPage /></MainLayout>} />
+      <Route path="/apps/purposebased/delete-data" element={<MainLayout legal><SmartAppBanner /><PurposeBasedDeleteDataPage /></MainLayout>} />
       <Route path="/apps/basedtalk/delete-account" element={<MainLayout legal><BasedTalkDeleteAccountPage /></MainLayout>} />
       <Route path="/apps/basedtalk/delete-data" element={<MainLayout legal><BasedTalkDeleteDataPage /></MainLayout>} />
 

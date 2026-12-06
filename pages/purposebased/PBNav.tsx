@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { onMotionFrame } from '../../components/motion/engine';
 import { Link } from 'react-router-dom';
 import type { PBPage } from './index';
+import PBStoreChooser from './PBStoreChooser';
 
 const LINKS: { label: string; page: PBPage; to: string }[] = [
   { label: 'Home', page: 'home', to: '/purposebased' },
@@ -49,20 +50,12 @@ const PBNav: React.FC<PBNavProps> = ({ page }) => {
     <header className="pbn" ref={headerRef}>
       <span className="mx-nav-progress" aria-hidden="true" />
       <div className="pbn-bar">
-        <Link to="/purposebased" className="pbn-brand" onClick={() => setOpen(false)}>
-          <img
-            src="/images/pb-logo-192.webp"
-            alt="PurposeBased"
-            style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = 'none';
-            }}
-            width={48}
-            height={48}
-            decoding="async"
-          />
-          <span className="pb-font-serif pbn-word">PurposeBased</span>
-        </Link>
+        <div className="pbn-brand">
+          <PBStoreChooser />
+          <Link to="/purposebased" className="pbn-brand-link" onClick={() => setOpen(false)}>
+            <span className="pb-font-serif pbn-word">PurposeBased</span>
+          </Link>
+        </div>
 
         <nav className="pbn-links">{renderLinks()}</nav>
 
@@ -107,9 +100,9 @@ const PBNav: React.FC<PBNavProps> = ({ page }) => {
           display: flex;
           align-items: center;
           gap: 12px;
-          text-decoration: none;
           flex-shrink: 0;
         }
+        .pbn-brand-link { text-decoration: none; }
         .pbn-word {
           font-size: 24px;
           font-weight: 500;
