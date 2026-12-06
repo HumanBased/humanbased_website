@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from '../../../components/AppStoreButton';
+import StoreButtons from '../StoreButtons';
 import { APP_LIVE, APP_STORE_URL } from '../../../config/site';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import Journey from '../../../components/motion/Journey';
@@ -265,15 +266,13 @@ const PBHome: React.FC = () => {
             purpose.
           </p>
           <div className="pbh-cta-row">
-            <AppStoreButton className="pbh-btn pbh-btn--solid" />
-            <button
-              type="button"
-              className="pbh-btn pbh-btn--glass"
-              onClick={scrollToId('how-it-works')}
-            >
-              How it works
-            </button>
+            <StoreButtons />
           </div>
+          <p className="pbh-hero-how">
+            <button type="button" className="pbh-hero-how-link" onClick={scrollToId('how-it-works')}>
+              See how it works
+            </button>
+          </p>
           <p className="pbh-hero-note">
             Free to start · Everything stays on your phone · Built in Copenhagen, where people are at the
             center
@@ -593,7 +592,7 @@ const PBHome: React.FC = () => {
           <br />
           <em>You just have not read it yet.</em>
         </h2>
-        <AppStoreButton className="pbh-btn pbh-btn--solid" style={{ marginTop: 34 }} />
+        <StoreButtons style={{ marginTop: 34, justifyContent: 'center' }} />
         <p className="pbh-founders">
           <Link to={STORY_PATH}>
             Built by the founding team of HumanBased, a social enterprise in Copenhagen.
@@ -700,6 +699,14 @@ const PBHome: React.FC = () => {
           -webkit-backdrop-filter: blur(12px);
         }
         .pbh-btn--full { width: 100%; margin-top: 22px; }
+        .pbh-hero-how { margin: 18px 0 0; }
+        .pbh-hero-how-link {
+          background: none; border: 0; padding: 6px 0; cursor: pointer;
+          font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
+          font-size: 13px; letter-spacing: 1.2px; color: var(--pb-gold);
+          border-bottom: 1px solid rgba(255,200,100,0.4);
+        }
+        .pbh-hero-how-link:hover { border-bottom-color: var(--pb-gold); }
 
         /* Scroll reveal: sections carry data-reveal and are driven by the shared
            motion engine (components/motion), which never hides them in static HTML. */
