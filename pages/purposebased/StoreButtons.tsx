@@ -10,6 +10,9 @@ import AppStoreBadge from '../../components/AppStoreBadge';
 // because Google's badge may only be used where it links to Play. No tracking, no scripts.
 const PLAY_BADGE = '/images/badges/get-it-on-google-play.svg';
 const BADGE_HEIGHT = 54;
+// Google's file has built-in clear space around the badge (about a third of its height in total), so it is drawn larger
+// and pulled back with negative margins to match the Apple badge's visible height. The artwork itself is untouched.
+const PLAY_IMG_HEIGHT = 96;
 
 const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => {
   const [playFailed, setPlayFailed] = useState(false);
@@ -31,8 +34,8 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }
             <img
               src={PLAY_BADGE}
               alt="Get it on Google Play"
-              height={BADGE_HEIGHT}
-              style={{ height: BADGE_HEIGHT, width: 'auto', display: 'block' }}
+              height={PLAY_IMG_HEIGHT}
+              style={{ height: PLAY_IMG_HEIGHT, width: 'auto', display: 'block', margin: '-16px -23px' }}
               onError={() => setPlayFailed(true)}
             />
           )}

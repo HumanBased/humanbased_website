@@ -17,7 +17,7 @@ export const APP_STORE_ID = '6829090247';
 export const APP_STORE_URL = 'https://apps.apple.com/app/purposebased/id6829090247';
 // Google Play link: Android is not live yet. Paste the link between the quotes when it is.
 // While it is empty the Android option shows "Coming soon" and is not a link.
-export const PLAY_STORE_URL = '';
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=org.humanbased.purposebased';
 export const PLAY_LIVE = PLAY_STORE_URL !== '';
 export const APP_LIVE = APP_STORE_URL !== '';
 export const APP_STORE_LABEL = APP_LIVE ? 'Download on the App Store' : 'Coming to the App Store';
