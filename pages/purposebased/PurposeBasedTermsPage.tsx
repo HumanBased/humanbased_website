@@ -1,10 +1,10 @@
 import React from 'react';
 import { usePageTitle } from '../../hooks/usePageTitle';
 
-// TODO(Lui): not legal advice. The liability cap (section 9) and the courts clause (section 11) need a lawyer's glance. Update the "Last updated" date whenever the text changes.
+// TODO(Lui): not legal advice. The liability cap (section 9) and the courts clause (section 12) need a lawyer's glance. Update the "Last updated" date whenever the text changes.
 const PurposeBasedTermsPage: React.FC = () => {
   usePageTitle('PurposeBased Terms of Use, HumanBased', '/apps/purposebased/terms',
-    'The terms of use for the PurposeBased iPhone app, published by HumanBased in Copenhagen, Denmark.');
+    'The terms of use for the PurposeBased iPhone and Android app, published by HumanBased in Copenhagen, Denmark.');
 
   return (
     <div className="flex-grow bg-transparent">
@@ -17,11 +17,11 @@ const PurposeBasedTermsPage: React.FC = () => {
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
               Terms of Use
             </h1>
-            <p className="text-sm text-white/50 italic">Last updated: 14 November 2026</p>
+            <p className="text-sm text-white/50 italic">Last updated: 7 December 2026</p>
           </div>
 
           <p className="text-sm md:text-base text-white/70 leading-relaxed">
-            These terms apply to your use of PurposeBased, an iPhone app by HumanBased, based in Copenhagen, Denmark. By using the app you agree to them. Please read them carefully.
+            These terms apply to your use of PurposeBased, an iPhone and Android app by HumanBased, based in Copenhagen, Denmark. By using the app you agree to them. Please read them carefully.
           </p>
 
           <div className="space-y-10 mt-4">
@@ -48,7 +48,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 3. Your account
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                There is no account and no sign-in. Everything you add stays on your phone. You can erase what the app stores at any time in Settings, with Delete my data. That cannot remove events the app already added to your phone's calendar, or copies inside existing iPhone backups.
+                There is no account and no sign-in. Everything you add stays on your phone. You can erase what the app stores at any time in Settings, with Delete my data. That cannot remove events the app already added to your phone's calendar, or copies inside existing iPhone backups. On Android, deleted data may also remain in device backups made outside the app.
               </p>
             </div>
 
@@ -57,11 +57,14 @@ const PurposeBasedTermsPage: React.FC = () => {
                 4. Plans and payment
               </h2>
               <ul className="list-disc pl-6 space-y-2 text-sm md:text-base text-white/60">
-                <li>Based is free. Blissed is a paid subscription sold through the App Store.</li>
+                <li>Based is free. Blissed is a paid subscription sold through the App Store on iPhone and through Google Play on Android.</li>
                 <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
                 <li>The subscription renews automatically at the end of each period unless you cancel at least 24 hours before it renews. Your Apple Account is charged for the renewal within 24 hours before the period ends.</li>
                 <li>You can manage or cancel the subscription in the Settings app on your iPhone, under your Apple Account, then Subscriptions. Cancelling stops the next renewal. You keep Blissed until the current period ends.</li>
                 <li>Prices are shown by Apple in your local currency before you confirm.</li>
+                <li>On Android, Blissed is sold through Google Play and payment is charged to your Google Play account when you confirm the purchase. The subscription renews automatically unless you cancel before it renews.</li>
+                <li>On Android, you can manage or cancel the subscription on the <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">Google Play subscriptions page</a>. Cancelling stops the next renewal. You keep Blissed until the current period ends.</li>
+                <li>On Android, prices are shown by Google Play before you confirm.</li>
               </ul>
             </div>
 
@@ -70,7 +73,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 5. Refunds
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                Purchases are processed by Apple, so refunds are handled by Apple under its policies. Request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">reportaproblem.apple.com</a>. If something in the app stopped you from using what you paid for, write to us too and we will help.
+                Purchases are processed by Apple, so refunds are handled by Apple under its policies. Request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">reportaproblem.apple.com</a>. On Android, purchases are processed by Google Play, so refunds are handled by Google Play under its refund policy. See <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">Google Play's help page on refunds</a>. If something in the app stopped you from using what you paid for, write to us too and we will help.
               </p>
             </div>
 
@@ -121,7 +124,16 @@ const PurposeBasedTermsPage: React.FC = () => {
 
             <div>
               <h2 className="font-serif text-xl md:text-2xl font-medium tracking-tight mb-3 text-white/90">
-                11. Law
+                11. Google Play
+              </h2>
+              <p className="text-sm md:text-base text-white/60 leading-relaxed">
+                These terms are between you and HumanBased, not Google. Google Play's own terms also apply to your purchase.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-serif text-xl md:text-2xl font-medium tracking-tight mb-3 text-white/90">
+                12. Law
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
                 Danish law applies. Disputes go to the Danish courts, without taking away the consumer protections of the country you live in.
@@ -130,7 +142,7 @@ const PurposeBasedTermsPage: React.FC = () => {
 
             <div>
               <h2 className="font-serif text-xl md:text-2xl font-medium tracking-tight mb-3 text-white/90">
-                12. Contact
+                13. Contact
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
                 HumanBased, Copenhagen, Denmark. CVR 45 99 85 76. <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a>
