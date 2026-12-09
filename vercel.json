@@ -13,8 +13,7 @@
         }
       ],
       "destination": "https://apps.apple.com/app/purposebased/id6829090247",
-      "statusCode": 302,
-      "preserveQueryParams": false
+      "statusCode": 302
     },
     {
       "source": "/purposebased/get",
@@ -26,8 +25,7 @@
         }
       ],
       "destination": "https://play.google.com/store/apps/details?id=org.humanbased.purposebased",
-      "statusCode": 302,
-      "preserveQueryParams": false
+      "statusCode": 302
     },
     {
       "source": "/:path*",
