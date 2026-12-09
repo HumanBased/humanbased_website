@@ -17,6 +17,7 @@ const PBSeeHowItWorks = lazy(() => import('./pages/PBSeeHowItWorks'));
 const PBArticle = lazy(() => import('./pages/PBArticle'));
 const PBArticles = lazy(() => import('./pages/PBArticles'));
 const PBFormspreeThankYou = lazy(() => import('./pages/PBFormspreeThankYou'));
+const PBGet = lazy(() => import('./pages/PBGet'));
 
 export type PBPage =
   | 'home'
@@ -27,7 +28,8 @@ export type PBPage =
   | 'article'
   | 'articles'
   | 'how-it-works'
-  | 'receivedapplication';
+  | 'receivedapplication'
+  | 'get';
 
 const PAGES: Record<PBPage, React.ComponentType> = {
   home: PBHome,
@@ -39,6 +41,7 @@ const PAGES: Record<PBPage, React.ComponentType> = {
   articles: PBArticles,
   'how-it-works': PBSeeHowItWorks,
   receivedapplication: PBFormspreeThankYou,
+  get: PBGet,
 };
 
 const PB_FONT_FILES = [

@@ -61,7 +61,10 @@ export const LIBRARY_SLUGS = [
 ];
 export const LIBRARY_ROUTES = LIBRARY_SLUGS.map((slug) => '/purposebased/library/' + slug);
 
-export const ROUTES = [...ROUTE_ENTRIES.map((r) => r.path), ...LIBRARY_ROUTES];
+// Prerendered but kept out of the sitemap (noindex): the ad landing page.
+export const UNLISTED_ROUTES = ['/purposebased/get'];
+
+export const ROUTES = [...ROUTE_ENTRIES.map((r) => r.path), ...LIBRARY_ROUTES, ...UNLISTED_ROUTES];
 
 // In the sitemap but not prerendered: /apps/basedtalk is proxied to the
 // BasedTalk website project via a vercel.json rewrite.
