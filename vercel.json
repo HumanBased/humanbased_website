@@ -4,6 +4,32 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/purposebased/get",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(facebookexternalhit|facebookcatalog|meta-external|Facebot|[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|Lighthouse|Headless)).*(iPhone|iPod).*$"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/purposebased/id6829090247",
+      "statusCode": 302,
+      "preserveQueryParams": false
+    },
+    {
+      "source": "/purposebased/get",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(facebookexternalhit|facebookcatalog|meta-external|Facebot|[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|Lighthouse|Headless)).*(Android.*Mobile).*$"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=org.humanbased.purposebased",
+      "statusCode": 302,
+      "preserveQueryParams": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -32,6 +58,19 @@
   ],
   "headers": [
     {
+      "source": "/purposebased/get",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -58,17 +97,53 @@
     }
   ],
   "rewrites": [
-    { "source": "/basedtalk/:path*", "destination": "https://basedtalk-website.vercel.app/basedtalk/:path*" },
-    { "source": "/apps/basedtalk/privacy", "destination": "/index.html" },
-    { "source": "/apps/basedtalk/terms", "destination": "/index.html" },
-    { "source": "/apps/purposebased/privacy", "destination": "/index.html" },
-    { "source": "/apps/purposebased/terms", "destination": "/index.html" },
-    { "source": "/apps/purposebased/delete-account", "destination": "/index.html" },
-    { "source": "/apps/purposebased/delete-data", "destination": "/index.html" },
-    { "source": "/apps/basedtalk/delete-account", "destination": "/index.html" },
-    { "source": "/apps/basedtalk/delete-data", "destination": "/index.html" },
-    { "source": "/apps/basedtalk", "destination": "https://basedtalk-website.vercel.app/basedtalk" },
-    { "source": "/apps/basedtalk/:path*", "destination": "https://basedtalk-website.vercel.app/basedtalk/:path*" },
-    { "source": "/purposebased/receivedapplication", "destination": "/index.html" }
+    {
+      "source": "/basedtalk/:path*",
+      "destination": "https://basedtalk-website.vercel.app/basedtalk/:path*"
+    },
+    {
+      "source": "/apps/basedtalk/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/basedtalk/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/purposebased/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/purposebased/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/purposebased/delete-account",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/purposebased/delete-data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/basedtalk/delete-account",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/basedtalk/delete-data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apps/basedtalk",
+      "destination": "https://basedtalk-website.vercel.app/basedtalk"
+    },
+    {
+      "source": "/apps/basedtalk/:path*",
+      "destination": "https://basedtalk-website.vercel.app/basedtalk/:path*"
+    },
+    {
+      "source": "/purposebased/receivedapplication",
+      "destination": "/index.html"
+    }
   ]
 }
