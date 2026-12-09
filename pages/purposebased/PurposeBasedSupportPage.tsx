@@ -84,7 +84,7 @@ const PurposeBasedSupportPage: React.FC = () => {
                 Is my data shared or sold?
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                No. Everything stays on your phone and nothing is collected. No tracking, nothing sold.
+                No. Everything you add stays on your phone. We don't sell anything, and the only thing we see and keep (for 6 months) is the emails you send us. No tracking.
               </p>
             </div>
 
