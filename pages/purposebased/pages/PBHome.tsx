@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from '../../../components/AppStoreButton';
 import StoreButtons from '../StoreButtons';
-import { APP_LIVE, APP_STORE_URL } from '../../../config/site';
+import { APP_LIVE, APP_STORE_URL, PLAY_LIVE, PLAY_STORE_URL } from '../../../config/site';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import Journey from '../../../components/motion/Journey';
 import { PB_JOURNEY } from '../../../components/motion/journeys';
@@ -132,10 +132,18 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
       <p>
         {APP_LIVE ? (
           <>
-            PurposeBased is an iPhone app. <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get it on the App Store.</a>
+            PurposeBased is an iPhone and Android app.{' '}
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get it on the App Store</a>
+            {PLAY_LIVE && (
+              <>
+                {' '}or{' '}
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">on Google Play</a>
+              </>
+            )}
+            .
           </>
         ) : (
-          'PurposeBased is an iPhone app, coming to the App Store.'
+          'PurposeBased is an iPhone and Android app, coming to the stores.'
         )}
       </p>
     ),
@@ -144,7 +152,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: 'What do I need to start?',
     a: (
       <p>
-        An iPhone. There is no account and no sign-in. You answer a few short cards in the app and
+        An iPhone or an Android phone. There is no account and no sign-in. You answer a few short cards in the app and
         everything stays on your phone.
       </p>
     ),
@@ -181,16 +189,17 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: 'Can I cancel?',
     a: (
       <p>
-        Yes, anytime. Open the Settings app on your iPhone, go to your Apple Account, then
-        Subscriptions, and choose PurposeBased. You keep Blissed until the end of the period you
-        paid for.
+        Yes, anytime. On iPhone, open the Settings app, go to your Apple Account, then
+        Subscriptions, and choose PurposeBased. On Android, open the{' '}
+        <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play subscriptions page</a>{' '}
+        and choose PurposeBased. You keep Blissed until the end of the period you paid for.
       </p>
     ),
   },
 ];
 
 // The App Store link lives in config/site.ts (APP_STORE_URL). Purchases go through Apple,
-// so there are no payment links on this site.
+// and Google Play (PLAY_STORE_URL), so there are no payment links on this site.
 
 const scrollToId = (id: string) => () => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -216,7 +225,7 @@ const PBHome: React.FC = () => {
   usePageSeo({
     title: "PurposeBased | Become Who You're Meant To Be",
     description:
-      'The most comprehensive tool to not only find your purpose but follow it, and live a more meaningful life. An iPhone app, free to start.',
+      'The most comprehensive tool to not only find your purpose but follow it, and live a more meaningful life. An iPhone and Android app, free to start.',
     canonical: PB_URL,
     og: {
       description: 'Find your purpose, and follow it.',
@@ -230,7 +239,7 @@ const PBHome: React.FC = () => {
       '@type': 'SoftwareApplication',
       name: 'PurposeBased',
       description:
-        'An iPhone app that helps you understand yourself, explore career directions and take small real steps. Everything stays on your phone.',
+        'An iPhone and Android app that helps you understand yourself, explore career directions and take small real steps. Everything stays on your phone.',
       url: PB_URL,
       image: 'https://www.humanbased.org/images/og/og-purposebased.jpg',
       applicationCategory: 'LifestyleApplication',

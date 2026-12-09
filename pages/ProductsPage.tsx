@@ -192,13 +192,24 @@ const ProductsPage: React.FC = () => {
                 </div>
 
                 <div className="p-6 sm:p-8 lg:p-10 space-y-5">
-                  <div className="space-y-2">
-                    <h2 className="font-serif ed-title text-white">
-                      PurposeBased
-                    </h2>
-                    <p className="ed-label">
-                      Purpose &amp; Self-Knowledge App
-                    </p>
+                  <div className="flex items-center gap-4">
+                    <img
+                      src="/images/pb-logo-192.webp"
+                      alt=""
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-14 w-14 shrink-0 rounded-full object-cover"
+                    />
+                    <div className="space-y-2">
+                      <h2 className="font-serif ed-title text-white">
+                        PurposeBased
+                      </h2>
+                      <p className="ed-label">
+                        Purpose &amp; Self-Knowledge App
+                      </p>
+                    </div>
                   </div>
 
                   <p className="hb-body hb-body--card">

@@ -9,7 +9,7 @@ import AppStoreBadge from '../../components/AppStoreBadge';
 // and paste the link in config/site.ts. Until then Android shows a quiet line of text,
 // because Google's badge may only be used where it links to Play. No tracking, no scripts.
 const PLAY_BADGE = '/images/badges/get-it-on-google-play.svg';
-const BADGE_HEIGHT = 54;
+const BADGE_HEIGHT = 54; // fallback size; the real size is set in the CSS below (--bh)
 // Google's file has built-in clear space around the badge (about a third of its height in total), so it is drawn larger
 // and pulled back with negative margins to match the Apple badge's visible height. The artwork itself is untouched.
 const PLAY_IMG_HEIGHT = 96;
@@ -18,7 +18,7 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }
   const [playFailed, setPlayFailed] = useState(false);
   return (
     <div className={`pbsb-row${className ? ` ${className}` : ''}`} style={style}>
-      <AppStoreBadge height={BADGE_HEIGHT} className="pbsb-badge" />
+      <AppStoreBadge height={BADGE_HEIGHT} className="pbsb-badge pbsb-apple" />
       {PLAY_LIVE ? (
         <a
           href={PLAY_STORE_URL}
@@ -35,7 +35,8 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }
               src={PLAY_BADGE}
               alt="Get it on Google Play"
               height={PLAY_IMG_HEIGHT}
-              style={{ height: PLAY_IMG_HEIGHT, width: 'auto', display: 'block', margin: '-16px -23px' }}
+              className="pbsb-play-img"
+              style={{ width: 'auto', display: 'block' }}
               onError={() => setPlayFailed(true)}
             />
           )}
@@ -44,7 +45,11 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }
         <span className="pbsb-soon">Android: coming soon</span>
       )}
       <style href="pb-store-buttons" precedence="pb">{`
-        .pbsb-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        /* Badges are drawn at 3x the old 54px, shrinking on small screens so they never overflow.
+           Google's file carries built-in clear space (about 16% of its height on every side), so it is drawn larger and pulled back with equal negative margins to match the Apple badge height. */
+        .pbsb-row { --bh: clamp(58px, 26vw, 162px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+        .pbsb-apple img { height: var(--bh) !important; width: auto !important; }
+        .pbsb-play-img { max-width: none; height: calc(var(--bh) * 1.4925); margin: calc(var(--bh) * -0.2433); }
         .pbsb-badge { transition: transform 0.2s ease; }
         .pbsb-badge:hover { transform: translateY(-2px); }
         .pbsb-badge:focus-visible { outline: 2px solid #ffc864; outline-offset: 4px; border-radius: 10px; }
