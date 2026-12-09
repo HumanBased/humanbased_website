@@ -132,7 +132,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
       <p>
         {APP_LIVE ? (
           <>
-            PurposeBased is an iPhone and Android app.{' '}
+            PurposeBased is a mobile app.{' '}
             <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get it on the App Store</a>
             {PLAY_LIVE && (
               <>
@@ -143,7 +143,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
             .
           </>
         ) : (
-          'PurposeBased is an iPhone and Android app, coming to the stores.'
+          'PurposeBased is a mobile app, coming to the stores.'
         )}
       </p>
     ),
@@ -225,7 +225,7 @@ const PBHome: React.FC = () => {
   usePageSeo({
     title: "PurposeBased | Become Who You're Meant To Be",
     description:
-      'The most comprehensive tool to not only find your purpose but follow it, and live a more meaningful life. An iPhone and Android app, free to start.',
+      'The most comprehensive tool to not only find your purpose but follow it, and live a more meaningful life. A mobile app, free to start.',
     canonical: PB_URL,
     og: {
       description: 'Find your purpose, and follow it.',
@@ -239,7 +239,7 @@ const PBHome: React.FC = () => {
       '@type': 'SoftwareApplication',
       name: 'PurposeBased',
       description:
-        'An iPhone and Android app that helps you understand yourself, explore career directions and take small real steps. Everything stays on your phone.',
+        'A mobile app that helps you understand yourself, explore career directions and take small real steps. Everything stays on your phone.',
       url: PB_URL,
       image: 'https://www.humanbased.org/images/og/og-purposebased.jpg',
       applicationCategory: 'LifestyleApplication',

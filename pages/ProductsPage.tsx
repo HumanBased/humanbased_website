@@ -180,7 +180,7 @@ const ProductsPage: React.FC = () => {
                 <div className="p-6 sm:p-8 lg:p-10 space-y-5">
                   <div className="flex items-center gap-4">
                     <img
-                      src="/images/pb-logo-192.webp"
+                      src="/images/pb-logo-iris-192.webp"
                       alt=""
                       width={56}
                       height={56}
