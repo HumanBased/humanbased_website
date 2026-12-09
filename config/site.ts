@@ -43,9 +43,9 @@ export function ogImageFor(path: string): string {
   const p = path.replace(/\/+$/, '');
   if (OG_BY_PATH[p]) return siteUrl('/images/og/' + OG_BY_PATH[p]);
   if (p.startsWith('/purposebased') || p.startsWith('/apps/purposebased')) {
-    return siteUrl('/images/og/og-purposebased.jpg');
+    return siteUrl('/images/og/og-purposebased-v2.jpg');
   }
-  return siteUrl('/images/og/og-humanbased.jpg');
+  return siteUrl('/images/og/og-humanbased-v2.jpg');
 }
 
 export const OG_LOCALE = 'en_US';
@@ -53,10 +53,10 @@ export const OG_LOCALE = 'en_US';
 // Alt text for each share image, keyed by file name. Describes what the image
 // shows, including the text rendered in it.
 const OG_IMAGE_ALTS: Record<string, string> = {
-  'og-humanbased.jpg':
-    'HumanBased wordmark and the line "Technology in service of humanity" over Earth at night seen from orbit, with golden city lights and a thin blue atmosphere.',
-  'og-purposebased.jpg':
-    'PurposeBased wordmark and the line "Become who you\'re meant to be" over a starry night landscape where a glowing golden road leads to a bright star.',
+  'og-humanbased-v2.jpg':
+    'HumanBased wordmark and the line "Technology in service of humanity" centred over Earth at night seen from orbit, with golden city lights.',
+  'og-purposebased-v2.jpg':
+    'The PurposeBased iris logo above the PurposeBased wordmark and the line "Become who you\'re meant to be", over a dark night landscape.',
   'og-about.jpg': 'HumanBased "About" title over a dark control room image with golden light.',
   'og-services.jpg': 'HumanBased "Services" title over three professionals around a golden holographic table in a dark control room.',
   'og-process.jpg': 'HumanBased "Our Process" title over a dark, golden-lit technology scene.',

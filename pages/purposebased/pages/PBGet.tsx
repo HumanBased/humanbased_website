@@ -15,6 +15,7 @@ const PBGet: React.FC = () => {
   usePageSeo({
     title: 'Get PurposeBased',
     description: 'Get the PurposeBased app for iPhone or Android.',
+    canonical: 'https://www.humanbased.org/purposebased/get',
     robots: 'noindex,follow',
   });
 

@@ -55,7 +55,7 @@ const PBStoreChooser: React.FC = () => {
         onClick={() => setOpen((o) => !o)}
       >
         <img
-          src="/images/pb-logo-192.webp"
+          src="/images/pb-logo-iris-192.webp"
           alt=""
           width={48}
           height={48}

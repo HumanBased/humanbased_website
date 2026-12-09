@@ -259,7 +259,7 @@
 .hb-hero-line1 {
   font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(22px, 1.6vw + 8px, 30px);
+  font-size: clamp(25px, 1.6vw + 10px, 34px);
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.96);
 }
@@ -267,14 +267,14 @@
   font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(20px, 1.4vw + 8px, 26px);
+  font-size: clamp(23px, 1.4vw + 10px, 30px);
   line-height: 1.4;
   color: var(--hb-cream);
 }
 .hb-hero-line3 {
   font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   font-weight: 500;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   text-transform: uppercase;
   letter-spacing: 0.22em;

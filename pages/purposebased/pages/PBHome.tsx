@@ -241,7 +241,7 @@ const PBHome: React.FC = () => {
       description:
         'A mobile app that helps you understand yourself, explore career directions and take small real steps. Everything stays on your phone.',
       url: PB_URL,
-      image: 'https://www.humanbased.org/images/og/og-purposebased.jpg',
+      image: 'https://www.humanbased.org/images/og/og-purposebased-v2.jpg',
       applicationCategory: 'LifestyleApplication',
       publisher: {
         '@type': 'Organization',
@@ -712,7 +712,7 @@ const PBHome: React.FC = () => {
         .pbh-hero-how-link {
           background: none; border: 0; padding: 6px 0; cursor: pointer;
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
-          font-size: 13px; letter-spacing: 1.2px; color: var(--pb-gold);
+          font-size: 16px; letter-spacing: 1.2px; color: var(--pb-gold);
           border-bottom: 1px solid rgba(255,200,100,0.4);
         }
         .pbh-hero-how-link:hover { border-bottom-color: var(--pb-gold); }
@@ -851,10 +851,10 @@ const PBHome: React.FC = () => {
         }
 
         .pbh-hero-note {
-          font-size: 12px;
+          font-size: 15px;
           line-height: 1.7;
           color: rgba(255,255,255,0.85);
-          max-width: 440px;
+          max-width: 460px;
           margin: 20px 0 0;
           text-shadow: 0 1px 3px rgba(0,0,0,0.65), 0 2px 12px rgba(0,0,0,0.55);
         }
@@ -1467,7 +1467,7 @@ const PBHome: React.FC = () => {
           .pbh-hero-content { max-width: 680px; }
           .pbh-h1 { font-size: clamp(58px, 5.4vw, 76px); max-width: 760px; margin-bottom: 26px; }
           .pbh-sub { font-size: 17px; line-height: 1.75; max-width: 470px; margin-bottom: 38px; }
-          .pbh-hero-note { font-size: 14px; max-width: 500px; margin-top: 24px; }
+          .pbh-hero-note { font-size: 16px; max-width: 520px; margin-top: 24px; }
         }
         .pbh-pill-body { font-size: 15px; line-height: 1.7; color: #a9bdd6; }
         .pbh-pill-title { font-size: 28px; }
