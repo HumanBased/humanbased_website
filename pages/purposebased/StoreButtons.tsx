@@ -45,9 +45,9 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }
         <span className="pbsb-soon">Android: coming soon</span>
       )}
       <style href="pb-store-buttons" precedence="pb">{`
-        /* Badges are drawn at 3x the old 54px, shrinking on small screens so they never overflow.
+        /* Badges are drawn at 2x the old 54px (Lui: a third smaller than 3x), shrinking on small screens so they never overflow.
            Google's file carries built-in clear space (about 16% of its height on every side), so it is drawn larger and pulled back with equal negative margins to match the Apple badge height. */
-        .pbsb-row { --bh: clamp(58px, 26vw, 162px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+        .pbsb-row { --bh: clamp(40px, 17.5vw, 108px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
         .pbsb-apple img { height: var(--bh) !important; width: auto !important; }
         .pbsb-play-img { max-width: none; height: calc(var(--bh) * 1.4925); margin: calc(var(--bh) * -0.2433); }
         .pbsb-badge { transition: transform 0.2s ease; }

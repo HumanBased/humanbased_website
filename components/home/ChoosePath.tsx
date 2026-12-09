@@ -43,33 +43,18 @@ const ProductCard: React.FC<{
   </li>
 );
 
-// The PurposeBased card art with the caption the Products page overlays on it,
-// at the phone sizes (the home cards are never wider than a phone card).
+// The PurposeBased card art (the iris), same as on the Products page.
 const PurposeBasedMedia: React.FC = () => (
   <>
     <div
       className="hh-product-bg bg-cover bg-center"
-      style={{ backgroundImage: "url('/images/purposebased/pb-card-hero.webp')" }}
+      style={{ backgroundImage: "url('/images/purposebased/pb-card-iris.webp')" }}
       aria-hidden="true"
     />
     <div
-      className="absolute inset-0 bg-gradient-to-t from-[#050509]/85 via-[#050509]/25 to-[#050509]/50"
+      className="absolute inset-0 bg-gradient-to-t from-[#050509]/30 via-transparent to-transparent"
       aria-hidden="true"
     />
-    <div className="absolute inset-0 flex items-start justify-center pt-8" aria-hidden="true">
-      <div className="relative isolate mx-6 max-w-[80%] text-center">
-        <span className="pb-caption-scrim" />
-        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-amber-400/90 hb-caption-halo">
-          Welcome, Seeker
-        </p>
-        <p className="mt-1.5 font-serif text-[23px] font-medium leading-tight text-white hb-caption-halo">
-          You are about to find
-        </p>
-        <p className="mt-[3.75rem] font-serif italic text-[29px] font-medium leading-tight text-[#d8bc6e] hb-caption-halo">
-          your purpose
-        </p>
-      </div>
-    </div>
   </>
 );
 

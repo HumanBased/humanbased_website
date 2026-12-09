@@ -29,13 +29,13 @@ const PurposeBasedDeleteDataPage: React.FC = () => {
                 In the app
               </h2>
               <ol className="list-decimal pl-6 space-y-2 text-sm md:text-base text-white/60">
-                <li>Open the PurposeBased app on your iPhone.</li>
+                <li>Open the PurposeBased app on your iPhone or Android phone.</li>
                 <li>Go to <strong className="text-white/80">Settings</strong>.</li>
                 <li>Tap <strong className="text-white/80">Delete my data</strong>.</li>
                 <li>Confirm with <strong className="text-white/80">Delete everything</strong>.</li>
               </ol>
               <p className="text-sm md:text-base text-white/60 leading-relaxed mt-4">
-                This erases everything the app stores on your phone, including your reminders and profile photo. It cannot remove events the app already added to your phone's calendar, or copies inside existing iPhone backups. It does not remove a profile file you exported yourself, or your Apple subscription. Cancel a subscription in the Settings app on your iPhone, under your Apple Account, then Subscriptions.
+                This erases everything the app stores on your phone, including your reminders and profile photo. It cannot remove events the app already added to your phone's calendar, or copies inside existing iPhone backups. On Android, it cannot remove copies inside existing device backups made outside the app. It does not remove a profile file you exported yourself, or your Apple or Google Play subscription. Cancel an Apple subscription in the Settings app on your iPhone, under your Apple Account, then Subscriptions. Cancel a Google Play subscription on the Google Play subscriptions page.
               </p>
             </div>
 
@@ -46,7 +46,7 @@ const PurposeBasedDeleteDataPage: React.FC = () => {
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
                 Deleting the app from your phone removes its data from the phone. We do not hold a
                 copy, so there is nothing for us to delete. Copies inside your own iPhone or iCloud
-                backups are yours to manage in your iPhone settings. Questions? Write to{' '}
+                backups are yours to manage in your iPhone settings. On Android, copies inside your own device backups are yours to manage in your phone settings. Questions? Write to{' '}
                 <a
                   href="mailto:support@humanbased.org"
                   className="text-amber-400 hover:text-amber-300 underline"
