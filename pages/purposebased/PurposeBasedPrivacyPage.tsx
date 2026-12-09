@@ -31,7 +31,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 Our promise
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                Your answers never leave your phone. We keep nothing, share nothing and sell nothing, and there is no account.
+                Your answers never leave your phone. We keep nothing, share nothing and sell nothing, and there is no account. We don't see or sell your information.
               </p>
             </div>
             <div>
@@ -56,7 +56,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 <li><strong className="text-white/80">Emails you choose to send us.</strong> Feedback opens your own mail app, so you see exactly what is sent. We keep the conversation to help you.</li>
               </ol>
               <p className="text-sm md:text-base text-white/60 leading-relaxed mt-3">
-                No tracking, no analytics, no outside code in the app. We do not use what you enter to train any system.
+                No tracking, no outside code in the app. Nothing about you leaves the app. We do not use what you enter to train any system.
               </p>
             </div>
             <div>
