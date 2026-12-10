@@ -202,6 +202,10 @@ const ProductsPage: React.FC = () => {
                     Understand your patterns. Find your direction. Live with intention.
                   </p>
 
+                  <p className="hb-body hb-body--card">
+                    Get PurposeBased today and find what you should be doing, with total privacy.
+                  </p>
+
                   <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 pt-2">
                     <Link
                       to="/purposebased"
