@@ -201,7 +201,7 @@ const PBStory: React.FC = () => {
             gaps in what already exists.
           </p>
           <p>
-            PurposeBased is an iPhone app. Seven short cards build your picture, career directions
+            PurposeBased comes as mobile and web apps. Seven short cards build your picture, career directions
             grow out of your answers, and missions turn ideas into small real-world tests.
           </p>
           <p>
