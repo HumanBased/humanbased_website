@@ -121,6 +121,7 @@ const AppRoutes = () => {
       <Route path="/purposebased/partners" element={<PurposeBased page="partners" />} />
       <Route path="/purposebased/get" element={<PurposeBased page="get" />} />
       <Route path="/purposebased/new" element={<PurposeBased page="new" />} />
+      <Route path="/purposebased/new/:look" element={<PurposeBased page="new" />} />
       <Route
         path="/purposebased/receivedapplication"
         element={<PurposeBased page="receivedapplication" />}
