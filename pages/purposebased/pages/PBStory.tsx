@@ -202,9 +202,9 @@ const PBStory: React.FC = () => {
             gaps in what already exists.
           </p>
           <p>
-            PurposeBased comes as a mobile or web app.
+            PurposeBased comes as an iPhone and Android app.
           </p>
-          <div className="pbs-platforms" aria-label="Available on iPhone, Android and the web">
+          <div className="pbs-platforms" aria-label="Available on iPhone and Android">
             <img src="/images/pb-logo-iris-192.webp" alt="" width={44} height={44} className="pbs-platforms-logo" />
             <a href={APP_STORE_URL} className="pbs-platform" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>
@@ -214,22 +214,17 @@ const PBStory: React.FC = () => {
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M10 4.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
               Android
             </a>
-            <a href="/purposebased/get" className="pbs-platform">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
-              Web
-            </a>
           </div>
           <p>
-            It helps you find the career that fits who you are, and work worth doing well. Small
-            real-world missions test each direction, so meaning and excellence grow together.
+            A life of meaning comes from pursuing excellence with purpose. That is exactly what
+            PurposeBased helps you find.
           </p>
           <p>
-            Together they help you see who you are and what drives you, where your strengths lie,
-            and what work may fit.
+            The app is one system in five stages: know thyself, explore paths, walk the path, follow
+            your purpose, build a legacy.
           </p>
           <p>
-            Along the way there is a journal, a learn section and a path in five stages, so you
-            always know where you are. Everything stays on your phone, and nothing is collected.
+            Along the way there is a journal and a learn section. Everything stays on your phone, and nothing is collected.
             {/* TODO(Lui): confirm the coach name and timing. It is described as a later version. */}
             A later version will add the Purpose Coach, a coach trained on purpose, meaningful
             careers and talent management. The result is not a test score. It is a living picture
