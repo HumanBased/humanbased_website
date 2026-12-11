@@ -1,5 +1,6 @@
 import React from 'react';
 import { usePageSeo } from '../../../hooks/usePageSeo';
+import { APP_STORE_URL, PLAY_STORE_URL } from '../../../config/site';
 import Journey from '../../../components/motion/Journey';
 import { PB_JOURNEY } from '../../../components/motion/journeys';
 
@@ -201,8 +202,26 @@ const PBStory: React.FC = () => {
             gaps in what already exists.
           </p>
           <p>
-            PurposeBased comes as mobile and web apps. Seven short cards build your picture, career directions
-            grow out of your answers, and missions turn ideas into small real-world tests.
+            PurposeBased comes as a mobile or web app.
+          </p>
+          <div className="pbs-platforms" aria-label="Available on iPhone, Android and the web">
+            <img src="/images/pb-logo-iris-192.webp" alt="" width={44} height={44} className="pbs-platforms-logo" />
+            <a href={APP_STORE_URL} className="pbs-platform" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>
+              iPhone
+            </a>
+            <a href={PLAY_STORE_URL} className="pbs-platform" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M10 4.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+              Android
+            </a>
+            <span className="pbs-platform">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
+              Web
+            </span>
+          </div>
+          <p>
+            Seven short cards build your picture, career directions grow out of your answers, and
+            missions turn ideas into small real-world tests.
           </p>
           <p>
             Together they help you see who you are and what drives you, where your strengths lie,
@@ -315,6 +334,14 @@ const PBStory: React.FC = () => {
       {/* href + precedence: React hoists this into <head>, so the prerendered
           HTML styles the page before its markup paints (no unstyled first frame). */}
       <style href="pb-story" precedence="pb">{`
+        .pbs-platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 22px; }
+        .pbs-platforms-logo { width: 44px; height: 44px; border-radius: 50%; }
+        .pbs-platform { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+          border: 1px solid rgba(255,200,100,0.45); border-radius: 999px; color: #ffc864;
+          font-size: 15px; text-decoration: none; }
+        .pbs-platform svg { width: 18px; height: 18px; }
+        a.pbs-platform:hover { background: rgba(255,200,100,0.08); }
+
         .pbs {
           --pb-gold: #C4A85A;
           --pb-navy: #0d1f3c;
