@@ -214,10 +214,10 @@ const PBStory: React.FC = () => {
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M10 4.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
               Android
             </a>
-            <span className="pbs-platform">
+            <a href="/purposebased/get" className="pbs-platform">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
               Web
-            </span>
+            </a>
           </div>
           <p>
             It helps you find the career that fits who you are, and work worth doing well. Small
