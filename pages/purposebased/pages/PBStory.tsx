@@ -220,8 +220,8 @@ const PBStory: React.FC = () => {
             </span>
           </div>
           <p>
-            Seven short cards build your picture, career directions grow out of your answers, and
-            missions turn ideas into small real-world tests.
+            It helps you find the career that fits who you are, and work worth doing well. Small
+            real-world missions test each direction, so meaning and excellence grow together.
           </p>
           <p>
             Together they help you see who you are and what drives you, where your strengths lie,
