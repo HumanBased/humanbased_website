@@ -4,12 +4,18 @@ import { APP_LIVE, APP_STORE_URL } from '../config/site';
 // Apple's official "Download on the App Store" badge, used unedited from Apple's
 // marketing tools (public/images/badges/download-on-the-app-store-black.svg).
 // If the file is missing the link falls back to plain text, so it never shows a broken image.
-const AppStoreBadge: React.FC<{ height?: number; className?: string }> = ({ height = 44, className }) => {
+const AppStoreBadge: React.FC<{
+  height?: number;
+  className?: string;
+  href?: string;
+  onClick?: () => void;
+}> = ({ height = 44, className, href, onClick }) => {
   const [failed, setFailed] = useState(false);
   if (!APP_LIVE) return null;
   return (
     <a
-      href={APP_STORE_URL}
+      href={href || APP_STORE_URL}
+      onClick={onClick}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

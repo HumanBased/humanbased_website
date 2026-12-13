@@ -24,12 +24,24 @@
           "value": "^(?!.*(facebookexternalhit|facebookcatalog|meta-external|Facebot|[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|Lighthouse|Headless)).*(Android.*Mobile).*$"
         }
       ],
-      "destination": "https://play.google.com/store/apps/details?id=org.humanbased.purposebased",
+      "destination": "https://play.google.com/store/apps/details?id=org.humanbased.purposebased&referrer=utm_source%3Dhumanbased%26utm_medium%3Ddirect%26utm_campaign%3Dpurposebased",
       "statusCode": 302
     },
     {
       "source": "/purposebased/direct",
-      "destination": "/purposebased/get",
+      "has": [
+        {
+          "type": "query",
+          "key": "src",
+          "value": "(?<src>[A-Za-z0-9_-]{1,40})"
+        }
+      ],
+      "destination": "/purposebased/get?src=:src&via=direct",
+      "statusCode": 302
+    },
+    {
+      "source": "/purposebased/direct",
+      "destination": "/purposebased/get?via=direct",
       "statusCode": 302
     },
     {

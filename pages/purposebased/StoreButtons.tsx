@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PLAY_LIVE, PLAY_STORE_URL } from '../../config/site';
+import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, type Medium } from '../../config/storeLinks';
 import AppStoreBadge from '../../components/AppStoreBadge';
 
 // The store badges for the PurposeBased home page. The App Store badge is Apple's own,
@@ -14,14 +15,33 @@ const BADGE_HEIGHT = 54; // fallback size; the real size is set in the CSS below
 // and pulled back with negative margins to match the Apple badge's visible height. The artwork itself is untouched.
 const PLAY_IMG_HEIGHT = 96;
 
-const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => {
+// With `campaign` set (the acquisition pages), links carry the ?src= campaign into the
+// stores' own attribution, and a click sends a consent-gated `store_click` event.
+// Without it, the badges link to the plain store URLs exactly as before.
+const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; campaign?: Medium; place?: string }> = ({
+  className,
+  style,
+  campaign,
+  place,
+}) => {
   const [playFailed, setPlayFailed] = useState(false);
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    if (campaign) setSrc(readSrc());
+  }, [campaign]);
+  const appHref = campaign ? appStoreLink(src, campaign) : undefined;
+  const playHref = campaign ? playLink(src, campaign) : PLAY_STORE_URL;
+  const clicked = (store: 'app_store' | 'google_play') => () => {
+    if (!campaign) return;
+    trackEvent('store_click', { store, src: src || 'none', os: deviceOs(), route: campaign, place: place || 'page' });
+  };
   return (
     <div className={`pbsb-row${className ? ` ${className}` : ''}`} style={style}>
-      <AppStoreBadge height={BADGE_HEIGHT} className="pbsb-badge pbsb-apple" />
+      <AppStoreBadge height={BADGE_HEIGHT} className="pbsb-badge pbsb-apple" href={appHref} onClick={clicked('app_store')} />
       {PLAY_LIVE ? (
         <a
-          href={PLAY_STORE_URL}
+          href={playHref}
+          onClick={clicked('google_play')}
           target="_blank"
           rel="noopener noreferrer"
           className="pbsb-badge"
