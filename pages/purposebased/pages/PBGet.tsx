@@ -381,20 +381,20 @@ const Lighthouse: React.FC<{ lit?: boolean; water?: boolean }> = ({ lit = true, 
 // ---------- content ----------
 
 const LEVELS = [
-  { name: 'Know thyself', img: '/images/how-it-works/step-1-realization.webp', body: 'Short reading questions build a picture of your talents, your values and what drives you.', reward: 'your reading', x: 118, y: 488, lx: 132, ly: 52, la: 'start' as const },
-  { name: 'Explore paths', img: '/images/how-it-works/step-2-search.webp', body: 'Browse careers, react to each one and see how well it fits.', reward: 'your shortlist', x: 286, y: 402, lx: 254, ly: 0, la: 'end' as const },
-  { name: 'Walk the path', img: '/images/how-it-works/step-4-conquest.webp', body: 'Missions turn a direction into a small real-world test, so you try it before you commit.', reward: 'your first mission', x: 112, y: 304, lx: 144, ly: 0, la: 'start' as const },
-  { name: 'Follow your purpose', img: '/images/how-it-works/step-3-discovery.webp', body: 'Path stages, an action plan and a weekly review keep you moving.', reward: 'your action plan', x: 278, y: 212, lx: 246, ly: 0, la: 'end' as const },
-  { name: 'Build a legacy', img: '/images/how-it-works/step-5-tend.webp', body: 'Work done with excellence outlives the person who did it.', reward: 'your legacy', x: 252, y: 128, lx: 152, ly: 0, la: 'end' as const },
+  { name: 'Know thyself', img: '/images/how-it-works/step-1-realization.webp', body: 'Short reading questions build a picture of your talents, your values and what drives you.', reward: 'your reading', x: 118, y: 312.3, lx: 150, ly: 15, la: 'start' as const },
+  { name: 'Explore paths', img: '/images/how-it-works/step-2-search.webp', body: 'Browse careers, react to each one and see how well it fits.', reward: 'your shortlist', x: 286, y: 257.3, lx: 254, ly: 0, la: 'end' as const },
+  { name: 'Walk the path', img: '/images/how-it-works/step-4-conquest.webp', body: 'Missions turn a direction into a small real-world test, so you try it before you commit.', reward: 'your first mission', x: 112, y: 194.6, lx: 144, ly: 0, la: 'start' as const },
+  { name: 'Follow your purpose', img: '/images/how-it-works/step-3-discovery.webp', body: 'Path stages, an action plan and a weekly review keep you moving.', reward: 'your action plan', x: 278, y: 135.7, lx: 246, ly: 0, la: 'end' as const },
+  { name: 'Build a legacy', img: '/images/how-it-works/step-5-tend.webp', body: 'Work done with excellence outlives the person who did it.', reward: 'your legacy', x: 252, y: 81.9, lx: 152, ly: 0, la: 'end' as const },
 ];
 const SEGS = [
-  'M66,566C66,536 88,506 118,488',
-  'M118,488C150,440 256,466 286,402',
-  'M286,402C312,348 170,352 112,304',
-  'M112,304C58,260 232,262 278,212',
-  'M278,212C306,176 286,148 252,128',
+  'M66,362.2C66,343 88,323.8 118,312.3',
+  'M118,312.3C150,281.6 256,298.2 286,257.3',
+  'M286,257.3C312,222.7 170,225.3 112,194.6',
+  'M112,194.6C58,166.4 232,167.7 278,135.7',
+  'M278,135.7C306,112.6 286,94.7 252,81.9',
 ];
-const COAST = 'M400,585C372,548 394,506 364,474C338,446 356,412 340,386C322,356 374,336 368,300C362,268 332,262 332,232C332,200 374,178 358,142C346,112 330,86 290,72C250,58 210,46 170,54C130,62 120,82 84,88C50,94 30,80 0,86';
+const COAST = 'M400,374.4C372,350.7 394,323.8 364,303.4C338,285.4 356,263.7 340,247C322,227.8 374,215 368,192C362,171.5 332,167.7 332,148.5C332,128 374,113.9 358,90.9C346,71.7 330,55 290,46.1C250,37.1 210,29.4 170,34.6C130,39.7 120,52.5 84,56.3C50,60.2 30,51.2 0,55';
 
 type Q = { q: string; options: string[]; answer: number; note: string };
 const QUIZ: Q[] = [
@@ -429,21 +429,14 @@ const QUIZ: Q[] = [
     note: 'The world needs you to find yours. That line is why PurposeBased exists.',
   },
 ];
-const RANKS = [
-  { min: 5, title: 'Oracle', line: 'A perfect score. Delphi would approve.' },
-  { min: 4, title: 'Sage', line: 'The old advice sits well with you.' },
-  { min: 2, title: 'Explorer', line: 'You know the ground. Now walk it.' },
-  { min: 0, title: 'Seeker', line: 'Every path starts with a question.' },
-];
-
 const FAQ = [
-  { q: 'Is it free?', a: 'Yes. The free plan has more than enough to help you find your purpose. Blissed adds premium features if you want to go further, and it supports our work. You’ll see its price in the store, in your currency, and it’s lower in countries with smaller economies.' },
+  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off.` },
   { q: 'Do I need an account?', a: 'No. There’s no account. Your answers stay on your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us.', open: true },
-  { q: 'Is this a personality test?', a: 'No. A test gives you a box. PurposeBased gives you a map of your world and a path to walk in it.' },
-  { q: 'Which phones does it run on?', a: 'iPhone and Android. A web version comes later.' },
-  { q: 'I already have a career. Is it for me?', a: 'Yes, if you suspect something could fit you better, or you’d like to do what you do with more meaning.' },
+  { q: 'Is this a personality test?', a: 'It’s much more than that. PurposeBased brings together the principles behind the best-known personality tests, which gives you a map to understand who you are. Then it adds a guide and a GPS: directions that fit you, and small real-world steps to get there. Think of it as the next evolution of the personality test.' },
+  { q: 'Which phones does it run on?', a: 'It works on every phone, iPhone or Android, and it was designed for mobile first. A web version is coming too, for anyone who’d rather use it on a computer.' },
+  { q: 'Why would I need a tool like this?', a: 'These days many of us are thinking about changing careers, to adapt to the technological revolution, to find more meaning, or because our interests have changed. Either way, it’s worth knowing where your talents could be put to better use, if that means a more successful and meaningful life. Give it a try. Most of the features are free.' },
   { q: 'What’s the user’s manual?', a: 'A short guide that comes with the app, so you know what each part is for and get the most out of it from day one.' },
-  { q: 'What if I can’t afford it?', a: 'Write to us. We run a scholarship fund, and students and seniors get 50% off with proof of status.' },
+  { q: 'What if I can’t afford it?', a: 'Write to us. We run a scholarship fund, and students, seniors and unemployed people get 50% off with proof of status.' },
 ];
 
 const reducedMotion = () =>
@@ -496,13 +489,15 @@ const CAREERS: Record<Pick, { name: string; task: string; note: string }> = {
   },
 };
 
-const COMPARE: [string, string, string][] = [
-  ['Everyday work', 'Drawings, client meetings and site visits', 'Concepts, layouts and rounds of client feedback'],
-  ['Getting in', 'A degree from an accredited architecture programme, about three years of paid internship and a licensing exam', 'Usually a bachelor’s degree, and a strong portfolio'],
-  ['Pay (estimate)', 'About $99,000 a year', 'About $63,000 a year'],
-  ['Where you’d work', 'Mostly offices, with visits to construction sites', 'Design studios, advertising and in-house teams'],
-  ['Working independently', 'About 14% are self-employed', 'About 20% are self-employed'],
+type Tone = 'good' | 'trade' | 'plain';
+const COMPARE: { k: string; a: string; b: string; ta: Tone; tb: Tone }[] = [
+  { k: 'Everyday work', a: 'Drawings, client meetings and site visits', b: 'Concepts, layouts and rounds of client feedback', ta: 'plain', tb: 'plain' },
+  { k: 'Getting in', a: 'A degree from an accredited architecture programme, about three years of paid internship and a licensing exam', b: 'Usually a bachelor’s degree, and a strong portfolio', ta: 'trade', tb: 'good' },
+  { k: 'Pay (estimate)', a: 'About $99,000 a year', b: 'About $63,000 a year', ta: 'good', tb: 'trade' },
+  { k: 'Where you’d work', a: 'Mostly offices, with visits to construction sites', b: 'Design studios, advertising and in-house teams', ta: 'plain', tb: 'plain' },
+  { k: 'Working independently', a: 'About 14% are self-employed', b: 'About 20% are self-employed', ta: 'trade', tb: 'good' },
 ];
+const TONE_WORD: Record<Tone, string> = { good: 'Advantage: ', trade: 'Trade-off: ', plain: '' };
 
 const INK = '#0A1628';
 
@@ -691,7 +686,10 @@ const CareerExample: React.FC = () => {
             <span className="pbg-card-name">{CAREERS[id].name}</span>
           </span>
           <span className="pbg-card-task">{CAREERS[id].task}</span>
-          <span className="pbg-card-cta">{pick === id ? 'Your pick' : pick ? 'Pick this one instead' : 'Tap to pick this one'}</span>
+          <span className="pbg-card-cta">
+            {pick === id && <TickMark />}
+            {pick === id ? 'Your pick' : pick ? 'Pick this one instead' : 'Pick this one and compare'}
+          </span>
         </span>
         <span className="pbg-card-tick" aria-hidden="true"><TickMark /></span>
         {pick === id && <span className="pbg-card-pop" aria-hidden="true" />}
@@ -704,20 +702,25 @@ const CareerExample: React.FC = () => {
       <h2 className="pbg-h2 pbg-center pbg-r">
         You love design. <em>But what would you love designing?</em>
       </h2>
-      <div className="pbg-cards pbg-r">
-        {card('architect', 'A', ArtArchitect)}
-        {card('designer', 'B', ArtDesigner)}
-      </div>
       <p className="pbg-ask pbg-r">Which one would you keep working on after everyone else went home?</p>
       <div className="pbg-support pbg-r">
         <p className="pbg-support-lead">Two creative careers. Two very different working lives.</p>
         <p>Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.</p>
+        <p className="pbg-support-feature">This is one of the app’s features. Pick a career to compare the two, side by side.</p>
+      </div>
+      <div className={`pbg-cards${pick ? ' has-pick' : ''}`}>
+        {card('architect', 'A', ArtArchitect)}
+        {card('designer', 'B', ArtDesigner)}
       </div>
       <div ref={revealRef} aria-live="polite">
         {pick && (
           <div className="pbg-reveal" key={pick}>
             <p className="pbg-reveal-k">You picked the {CAREERS[pick].name.toLowerCase()}</p>
             <p className="pbg-reveal-note">{CAREERS[pick].note}</p>
+            <p className="pbg-legend" aria-hidden="true">
+              <span><i className="is-good" />Advantage</span>
+              <span><i className="is-trade" />Trade-off</span>
+            </p>
             <table className="pbg-cmp">
               <caption>The two careers, side by side</caption>
               <thead>
@@ -727,12 +730,12 @@ const CareerExample: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {COMPARE.map(([k, a, b]) => (
-                  <React.Fragment key={k}>
-                    <tr className="pbg-cmp-k"><th colSpan={2} scope="colgroup">{k}</th></tr>
+                {COMPARE.map((row) => (
+                  <React.Fragment key={row.k}>
+                    <tr className="pbg-cmp-k"><th colSpan={2} scope="colgroup">{row.k}</th></tr>
                     <tr className="pbg-cmp-v">
-                      <td className={pick === 'architect' ? 'is-pick' : undefined}>{a}</td>
-                      <td className={pick === 'designer' ? 'is-pick' : undefined}>{b}</td>
+                      <td><span className={`pbg-tone is-${row.ta}`}><span className="pbg-sr">{TONE_WORD[row.ta]}</span>{row.a}</span></td>
+                      <td><span className={`pbg-tone is-${row.tb}`}><span className="pbg-sr">{TONE_WORD[row.tb]}</span>{row.b}</span></td>
                     </tr>
                   </React.Fragment>
                 ))}
@@ -863,8 +866,8 @@ const LevelMap: React.FC = () => {
   const [nudge, setNudge] = useState(0);
   const done = lit === 5;
   const rnd = seeded(7);
-  const stipple = useRef(range(70).map(() => [f(20 + rnd() * 300), f(130 + rnd() * 440), f(0.6 + rnd() * 0.6)])).current;
-  const waves = useRef(range(26).map(() => [f(rnd() * 400), f(rnd() * 590), f(8 + rnd() * 9)])).current;
+  const stipple = useRef(range(70).map(() => [f(20 + rnd() * 300), f(84 + rnd() * 280), f(0.6 + rnd() * 0.6)])).current;
+  const waves = useRef(range(26).map(() => [f(rnd() * 400), f(rnd() * 378), f(8 + rnd() * 9)])).current;
 
   const tap = (k: number) => {
     if (k <= lit + 1) {
@@ -898,7 +901,17 @@ const LevelMap: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 -36 400 626" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to a lighthouse">
+      <div className="pbg-act">
+        {done ? (
+          <p className="pbg-act-done">All five lamps lit.</p>
+        ) : (
+          <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn" onClick={() => tap(lit + 1)}>
+            {lit === 4 ? 'Light the lighthouse' : `Light lamp ${lit + 1}`}
+          </button>
+        )}
+      </div>
+
+      <svg viewBox="0 -36 400 416" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to a lighthouse">
         <defs>
           <radialGradient id="pbg-halo">
             <stop offset="0" stopColor="#FFE9A8" stopOpacity=".95" />
@@ -923,7 +936,7 @@ const LevelMap: React.FC = () => {
             <path key={k} d={`M${x},${y}q${f(w / 4)},-3 ${f(w / 2)},0t${f(w / 2)},0`} />
           ))}
           <g className="pbg-map-glow-rings">
-            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="13" r={r} />)}
+            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="-6" r={r} />)}
           </g>
         </g>
         <path d={COAST} className="pbg-map-coast" />
@@ -933,11 +946,11 @@ const LevelMap: React.FC = () => {
           {stipple.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} />)}
         </g>
         <g className="pbg-map-contour">
-          <path d="M20,540C60,520 40,470 70,440C100,410 60,380 50,350" />
-          <path d="M196,560C230,540 300,548 330,510" />
-          <path d="M170,400C190,380 222,392 232,372" />
-          <path d="M150,236C176,224 200,238 222,224" />
-          <path d="M30,246C52,226 40,196 66,176C88,160 80,140 104,132" />
+          <path d="M20,345.6C60,332.8 40,300.8 70,281.6C100,262.4 60,243.2 50,224" />
+          <path d="M196,358.4C230,345.6 300,350.7 330,326.4" />
+          <path d="M170,256C190,243.2 222,250.9 232,238.1" />
+          <path d="M150,151C176,143.4 200,152.3 222,143.4" />
+          <path d="M30,157.4C52,144.6 40,125.4 66,112.6C88,102.4 80,89.6 104,84.5" />
         </g>
 
         {/* the path */}
@@ -945,8 +958,8 @@ const LevelMap: React.FC = () => {
         {SEGS.map((d, i) => (
           <path key={i} d={d} pathLength={1} className={`pbg-map-path-lit${lit > i ? ' is-on' : ''}`} />
         ))}
-        <circle cx="66" cy="566" r="4" className="pbg-map-start" />
-        <text x="78" y="571" className="pbg-map-you">You’re here</text>
+        <circle cx="66" cy="362.2" r="4" className="pbg-map-start" />
+        <text x="78" y="366.500" className="pbg-map-you">You’re here</text>
 
         {/* the lighthouse on the headland */}
         <g
@@ -959,18 +972,18 @@ const LevelMap: React.FC = () => {
         >
           {done && (
             <g className="pbg-map-beams">
-              <circle cx="196" cy="13" r="70" fill="url(#pbg-halo)" />
-              <path d="M196,13L-10,-22L-10,30Z" fill="url(#pbg-mapbeam)" />
-              <path d="M196,13L410,-10L410,44Z" fill="url(#pbg-mapbeam2)" />
+              <circle cx="196" cy="-6" r="58" fill="url(#pbg-halo)" />
+              <path d="M196,-6L-10,-34L-10,10Z" fill="url(#pbg-mapbeam)" />
+              <path d="M196,-6L410,-26L410,22Z" fill="url(#pbg-mapbeam2)" />
               <g className="pbg-map-rays" stroke="#E7BE5F" strokeWidth="1" fill="none">
-                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-12V-19' : 'M0,-12V-26'} transform={`translate(196 13) rotate(${15 * i})`} />)}
+                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-10V-15' : 'M0,-10V-20'} transform={`translate(196 -6) rotate(${15 * i})`} />)}
               </g>
             </g>
           )}
-          <g transform="translate(196,110) scale(.56)">
+          <g transform="translate(196,70) scale(.44)">
             <Lighthouse lit={done} />
           </g>
-          <rect x="158" y="-18" width="76" height="134" fill="transparent" />
+          <rect x="162" y="-30" width="68" height="106" fill="transparent" />
         </g>
 
         {/* the lamps */}
@@ -981,7 +994,7 @@ const LevelMap: React.FC = () => {
             <g key={k}>
               <g className={`pbg-map-label is-${state}`}>
                 <text x={l.lx} y={l.y - 7 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-lvl">Level {k}</text>
-                <text x={l.lx} y={l.y + 11 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-name">{l.name}</text>
+                <text x={l.lx} y={l.y + 9 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-name">{l.name}</text>
               </g>
               <g
                 className={`pbg-node is-${state}${open === k ? ' is-open' : ''}${nudge === k ? ' is-nudge' : ''}`}
@@ -993,7 +1006,7 @@ const LevelMap: React.FC = () => {
                 onClick={() => tap(k)}
                 onKeyDown={onKey(k)}
               >
-                <g className="pbg-node-in">
+                <g className="pbg-node-in" transform="scale(.86)">
                   <circle r="40" fill="url(#pbg-halo)" className="pbg-node-halo" />
                   <g className="pbg-node-rays">
                     {range(16).map((r) => <path key={r} d={r % 2 ? 'M0,-25V-29' : 'M0,-25V-33'} transform={`rotate(${22.5 * r})`} />)}
@@ -1023,11 +1036,7 @@ const LevelMap: React.FC = () => {
               <svg viewBox="-14 -14 28 28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">{BADGES[open - 1]}</svg>
               <span>Reward: <strong>{lv.reward}</strong></span>
             </p>
-            {open < 5 ? (
-              <button type="button" className="pbg-btn" onClick={() => tap(open + 1)}>
-                {open + 1 > lit ? (open === 4 ? 'Light the lighthouse' : `Light lamp ${open + 1}`) : `Open level ${open + 1}`}
-              </button>
-            ) : (
+            {open === 5 && (
               <p className="pbg-level-final">
                 Five lamps lit, and the lighthouse with them. This is the path the app walks with you, one level at a time.
               </p>
@@ -1036,9 +1045,8 @@ const LevelMap: React.FC = () => {
         ) : (
           <>
             <p className="pbg-level-k">Five lamps, one lighthouse</p>
-            <h3 className="pbg-level-name">Tap the first lamp to begin.</h3>
+            <h3 className="pbg-level-name">Light the first lamp to begin.</h3>
             <p className="pbg-level-body">Each level lights the next stretch of the path and leaves you with a reward.</p>
-            <button type="button" className="pbg-btn" onClick={() => tap(1)}>Light lamp 1</button>
           </>
         )}
       </div>
@@ -1116,7 +1124,7 @@ const Quiz: React.FC = () => {
   const [done, setDone] = useState(false);
   const score = results.filter((r) => r === true).length;
   const item = QUIZ[idx];
-  const rank = RANKS.find((r) => score >= r.min) || RANKS[RANKS.length - 1];
+
 
   const pick = (oi: number) => {
     if (choice !== null) return;
@@ -1200,7 +1208,7 @@ const Quiz: React.FC = () => {
                 <p className="pbg-q-verdict">{choice === item.answer ? (streak > 1 ? `Right. ${streak} in a row.` : 'Right.') : 'Not quite.'}</p>
                 <p className="pbg-q-note">{item.note}</p>
                 <button type="button" className="pbg-btn pbg-btn-gold" onClick={next}>
-                  {idx + 1 < QUIZ.length ? 'Next question' : 'See your rank'}
+                  {idx + 1 < QUIZ.length ? 'Next question' : 'See your result'}
                 </button>
               </>
             )}
@@ -1213,9 +1221,10 @@ const Quiz: React.FC = () => {
             <MBurst24 />
             <span>{score}<small>of {QUIZ.length}</small></span>
           </div>
-          <p className="pbg-q-k">Your rank</p>
-          <p className="pbg-result-rank">{rank.title}</p>
-          <p className="pbg-result-line">{rank.line} Best streak: {best}.</p>
+          <p className="pbg-result-lead">
+            You’re tapping into something many philosophies and traditions have said for centuries: a strong sense of
+            purpose is at the heart of a good life.
+          </p>
           <p className="pbg-result-copy">
             Knowing the quotes is easy. Knowing yourself takes a little longer, and that’s what the app’s for.
           </p>
@@ -1355,7 +1364,7 @@ const PBGet: React.FC = () => {
         <Bg id="a" cls="pbg-m-a" speed={0.05} />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
-          <p className="pbg-label pbg-center">Try one now</p>
+          <p className="pbg-label pbg-center">Try it now</p>
           <CareerExample />
         </div>
       </section>
@@ -1394,7 +1403,6 @@ const PBGet: React.FC = () => {
 
       {/* 5. WHY PURPOSE MATTERS */}
       <section className="pbg-sec pbg-why">
-        <Bg id="d" cls="pbg-m-d" speed={-0.05} motion="back" />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
           <h2 className="pbg-label pbg-center">Why purpose matters</h2>
@@ -1472,7 +1480,7 @@ const PBGet: React.FC = () => {
             <p>
               Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. The
               highest is around {PRICE_HIGHEST_PER_WEEK} a week, and our offers stack: take the yearly plan and qualify as a
-              student or senior, and the whole premium app comes to as little as about {PRICE_LOWEST_PER_WEEK} a week. Just
+              student, senior or unemployed person, and the whole premium app comes to as little as about {PRICE_LOWEST_PER_WEEK} a week. Just
               press your store to see your price.
             </p>
             <div className="pbg-mini">
@@ -1527,8 +1535,6 @@ const PBGet: React.FC = () => {
       <section className="pbg-refs">
         <div className="pbg-col">
           <p className="pbg-label">References</p>
-          <p>Durant, W. (1926). <i>The story of philosophy</i>. Simon &amp; Schuster.</p>
-          <p>Frankl, V. E. (2006). <i>Man’s search for meaning</i> (I. Lasch, Trans.). Beacon Press. (Original work published 1946)</p>
           <p>
             Hill, P. L., Turiano, N. A., Mroczek, D. K., &amp; Burrow, A. L. (2016). The value of a purposeful life: Sense of
             purpose predicts greater income and net worth. <i>Journal of Research in Personality, 65</i>, 38-42.
@@ -1538,11 +1544,6 @@ const PBGet: React.FC = () => {
             Harvard Graduate School of Education.{' '}
             <a href="https://mcc.gse.harvard.edu/reports/on-edge" target="_blank" rel="noopener noreferrer">https://mcc.gse.harvard.edu/reports/on-edge</a>
           </p>
-          <p>Nietzsche, F. (1997). <i>Twilight of the idols</i> (R. Polt, Trans.). Hackett. (Original work published 1889)</p>
-          <p>
-            Pausanias. (1935). <i>Description of Greece</i> (W. H. S. Jones, Trans.; Vol. 4, Book 10.24.1). Harvard University
-            Press. (Original work written ca. 150 CE)
-          </p>
           <p>
             U.S. Bureau of Labor Statistics. (2025). Architects. In <i>Occupational outlook handbook</i>.{' '}
             <a href="https://www.bls.gov/ooh/architecture-and-engineering/architects.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/ooh/architecture-and-engineering/architects.htm</a>
@@ -1550,9 +1551,6 @@ const PBGet: React.FC = () => {
           <p>
             U.S. Bureau of Labor Statistics. (2025). Graphic designers. In <i>Occupational outlook handbook</i>.{' '}
             <a href="https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm</a>
-          </p>
-          <p className="pbg-refs-note">
-            Note: “The two most important days in your life” is widely attributed to Mark Twain; no original source has been found.
           </p>
         </div>
       </section>
@@ -1596,7 +1594,6 @@ const PBGet: React.FC = () => {
         .pbg-m-a { width: 620px; height: 620px; right: -350px; top: 150px; }
         .pbg-m-b { width: 600px; height: 600px; left: -330px; top: 10px; }
         .pbg-m-c { width: 620px; height: 620px; right: -320px; top: 60px; }
-        .pbg-m-d { width: 640px; height: 640px; left: 50%; margin-left: -320px; top: -30px; opacity: calc(var(--mand-op) * .75); }
         .pbg-m-e { width: 600px; height: 600px; left: -320px; top: -40px; }
         .pbg-m-f { width: 620px; height: 620px; right: -330px; top: 10px; }
         .pbg-m-g { width: 600px; height: 600px; left: -330px; top: 60px; }
@@ -1635,7 +1632,7 @@ const PBGet: React.FC = () => {
         /* 1. hero: the night nav dawns into the paper */
         .pbg-hero { position: relative; padding: 0 0 8px; }
         .pbg-sky { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--hh) + 30px); overflow: hidden;
-          -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+          -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 9%, #000 24%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 9%, #000 24%, #000 80%, transparent 100%); }
         .pbg-sky::before { content: ''; position: absolute; inset: 0;
           background: linear-gradient(180deg, rgba(10,22,40,0) 0, rgba(10,22,40,0) calc(var(--hh) * .34), rgba(226,170,110,.5) calc(var(--hh) * .57), #F1CF9E calc(var(--hh) * .72), #F9EACD calc(var(--hh) * .85), var(--paper) var(--hh)); }
         .pbg-hero-img { position: absolute; left: 50%; top: 0; width: min(100%, 1920px); height: calc(var(--hh) * .85); transform: translateX(-50%);
@@ -1705,35 +1702,47 @@ const PBGet: React.FC = () => {
         .pbg-card:nth-child(2) .pbg-card-l { animation-delay: -1.300s; }
         .pbg-card-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 27px; line-height: 1.08; color: var(--ink); }
         .pbg-card-task { display: block; font-size: 16px; line-height: 1.5; color: var(--body); }
-        .pbg-card-cta { margin-top: auto; padding-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--goldtxt); }
+        .pbg-card-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 10px 16px; border-radius: 999px; font-size: 16.500px; font-weight: 700; letter-spacing: .01em; color: #0A1628; background: linear-gradient(180deg, #F3DA92, #CDA94F); border: 1px solid #A47A1E; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9); animation: pbg-cta2 2.400s ease-out infinite; transition: background .3s ease, color .3s ease; }
+        .pbg-card-cta svg { width: 18px; height: 18px; flex: none; }
+        .pbg-card:nth-child(2) .pbg-card-cta { animation-delay: -1.200s; }
+        .pbg-cards.has-pick .pbg-card-cta { animation: none; }
+        @keyframes pbg-cta2 { 0% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9), 0 0 0 0 rgba(214,174,82,.6); } 70%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9), 0 0 0 12px rgba(214,174,82,0); } }
         .pbg-card-tick { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #FFFDF6; background: var(--ink); box-shadow: 0 0 0 3px #F3D98C, 0 8px 18px -6px rgba(10,22,40,.7); transform: scale(0); opacity: 0; transition: transform .45s cubic-bezier(.3,1.700,.5,1), opacity .2s ease; }
         .pbg-card-tick svg { width: 20px; height: 20px; }
         .pbg-card.is-picked { border-color: #B8923A; box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(226,190,100,.55), 0 0 46px -4px rgba(236,200,110,.8), 0 26px 46px -34px rgba(10,22,40,.55); animation: pbg-burst .6s cubic-bezier(.3,1.500,.5,1) both; }
         .pbg-card.is-picked .pbg-card-tick { transform: scale(1); opacity: 1; }
         .pbg-card.is-picked .pbg-card-l, .pbg-card.is-other .pbg-card-l { animation: none; }
-        .pbg-card.is-picked .pbg-card-cta { color: var(--ink); }
+        .pbg-card.is-picked .pbg-card-cta { color: #FFFDF6; background: var(--ink); border-color: var(--ink); box-shadow: none; }
         .pbg-card.is-other .pbg-card-art { opacity: .6; transition: opacity .5s ease; }
-        .pbg-card.is-other .pbg-card-cta { color: var(--muted); }
+        .pbg-card.is-other .pbg-card-cta { color: var(--ink); background: var(--card); border-color: var(--ink); box-shadow: none; }
         .pbg-card-pop { position: absolute; inset: -2px; border-radius: 23px; border: 2px solid #E9C66C; pointer-events: none; animation: pbg-cardpop .75s ease-out both; }
         @keyframes pbg-cardpop { 0% { transform: scale(.98); opacity: 1; } 100% { transform: scale(1.060, 1.080); opacity: 0; } }
-        .pbg-ask { margin-top: 30px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 27px; line-height: 1.18; color: var(--ink); text-wrap: balance; }
-        .pbg-support { max-width: 34em; margin: 18px auto 0; text-align: center; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
-        .pbg-support-lead { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+        .pbg-ask { margin-top: 4px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 28px; line-height: 1.16; color: var(--ink); text-wrap: balance; }
+        .pbg-support { max-width: 36em; margin: 18px auto 24px; text-align: center; font-size: 17px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+        .pbg-support-lead { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 23px; line-height: 1.2; color: var(--ink); margin-bottom: 8px; text-wrap: balance; }
+        .pbg-support-feature { margin-top: 16px; padding: 13px 18px; border-radius: 16px; font-weight: 600; color: var(--ink); background: linear-gradient(180deg, rgba(240,212,136,.42), rgba(240,212,136,.2)); border: 1px solid rgba(164,122,30,.55); }
         .pbg-reveal { position: relative; max-width: 760px; margin: 28px auto 0; padding: 26px 18px 26px; border-radius: 24px; background: var(--card); border: 1px solid rgba(196,168,90,.6); box-shadow: inset 0 1px 0 #fff, 0 0 0 5px rgba(196,168,90,.12), 0 34px 60px -42px rgba(10,22,40,.6); text-align: center; animation: pbg-rise .6s ease both; }
         .pbg-reveal > * { animation: pbg-rise .6s ease both; }
         .pbg-reveal > *:nth-child(2) { animation-delay: .08s; } .pbg-reveal > *:nth-child(3) { animation-delay: .18s; } .pbg-reveal > *:nth-child(4) { animation-delay: .26s; } .pbg-reveal > *:nth-child(5) { animation-delay: .34s; } .pbg-reveal > *:nth-child(6) { animation-delay: .42s; }
         .pbg-reveal-k { font-size: 11.500px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--goldtxt); }
         .pbg-reveal-note { margin: 10px auto 0; max-width: 26em; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 23px; line-height: 1.26; color: var(--ink); text-wrap: pretty; }
-        .pbg-cmp { width: 100%; margin-top: 22px; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
+        .pbg-cmp { width: 100%; margin-top: 10px; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
         .pbg-cmp caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         .pbg-cmp thead th { padding: 11px 10px 10px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 19px; font-weight: 600; line-height: 1.1; color: var(--ink); vertical-align: bottom; border-bottom: 1px solid var(--ink); border-radius: 12px 12px 0 0; }
         .pbg-cmp-k th { padding: 14px 10px 2px; font-size: 10.500px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--goldtxt); text-align: center; }
         .pbg-cmp-k th::before, .pbg-cmp-k th::after { content: ''; display: inline-block; vertical-align: middle; width: 18px; height: 1px; margin: 0 8px; background: var(--gold); opacity: .7; }
-        .pbg-cmp-v td { padding: 6px 10px 14px; font-size: 14.500px; line-height: 1.42; color: var(--body); vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+        .pbg-cmp-v td { height: 1px; padding: 4px 3px 12px; font-size: 14.500px; line-height: 1.42; color: var(--body); vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
         .pbg-cmp tbody tr:last-child td { border-bottom: 0; }
-        .pbg-cmp .is-pick { color: var(--ink); background: rgba(240,212,136,.2); }
+        .pbg-tone { display: block; height: 100%; padding: 8px 10px; border-radius: 10px; }
+        .pbg-tone.is-good { background: #E3F1E6; color: #1F5130; }
+        .pbg-tone.is-trade { background: #FBE3DD; color: #7A2E1E; }
+        .pbg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .pbg-legend { display: flex; justify-content: center; gap: 22px; margin-top: 20px; font-size: 13.500px; font-weight: 600; color: var(--ink); }
+        .pbg-legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .pbg-legend i { width: 13px; height: 13px; border-radius: 50%; }
+        .pbg-legend i.is-good { background: #BFE0C7; border: 1px solid #1F5130; }
+        .pbg-legend i.is-trade { background: #F6C4B8; border: 1px solid #7A2E1E; }
         .pbg-cmp thead th.is-pick { background: linear-gradient(180deg, rgba(240,212,136,.5), rgba(240,212,136,.2)); }
-        .pbg-cmp tbody tr:last-child td.is-pick { border-radius: 0 0 12px 12px; }
         .pbg-cmp-src { margin-top: 14px; font-size: 12.500px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
         .pbg-reveal-clue { margin: 20px auto 20px; max-width: 24em; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.24; color: var(--ink); text-wrap: balance; }
 
@@ -1754,7 +1763,11 @@ const PBGet: React.FC = () => {
         .pbg-xp-bar { position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: rgba(10,22,40,.08); overflow: hidden; }
         .pbg-xp-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #D9B45C, #F3D98C 60%, #FFF1BE); box-shadow: 0 0 12px rgba(240,208,120,.9); transition: width .9s cubic-bezier(.2,.8,.2,1); }
         .pbg-xp-bar i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--card); opacity: .9; }
-        .pbg-map { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 16px; overflow: hidden; }
+        .pbg-act { margin-top: 12px; min-height: 52px; display: grid; place-items: center; }
+        .pbg .pbg-act-btn { min-height: 52px; padding: 13px 34px; font-size: 16.500px; animation: pbg-cta 2.400s ease-out infinite; }
+        .pbg-act-done { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 23px; color: var(--goldbig); }
+        @keyframes pbg-cta { 0% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 0 rgba(214,174,82,.55); } 70%, 100% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 13px rgba(214,174,82,0); } }
+        .pbg-map { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 16px; overflow: hidden; }
         .pbg-map-sea { fill: rgba(140,170,180,.16); }
         .pbg-map-waves path { fill: none; stroke: var(--ink); stroke-width: .8; opacity: .22; stroke-linecap: round; }
         .pbg-map-glow-rings circle { fill: none; stroke: #E0B552; stroke-width: 1; opacity: 0; transition: opacity 1.4s ease; }
@@ -1769,7 +1782,7 @@ const PBGet: React.FC = () => {
         .pbg-map-start { fill: var(--amber); }
         .pbg-map-you { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 11px; letter-spacing: .08em; fill: var(--muted); }
         .pbg-map-lvl { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; fill: var(--goldtxt); }
-        .pbg-map-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 19px; font-weight: 600; fill: var(--ink); }
+        .pbg-map-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17.500px; font-weight: 600; fill: var(--ink); }
         .pbg-map-label { transition: opacity .5s ease; }
         .pbg-map-label.is-locked { opacity: .5; }
         .pbg-map-lh { cursor: pointer; outline: none; }
@@ -1797,7 +1810,7 @@ const PBGet: React.FC = () => {
         .pbg-node.is-lit .pbg-node-num { fill: #0A1628; }
         .pbg-node.is-open .pbg-node-disc { stroke-width: 2.2; }
         .pbg-node:focus-visible .pbg-node-disc { stroke: var(--amber); stroke-width: 2.6; }
-        .pbg-node.is-nudge .pbg-node-in { animation: pbg-shake .45s ease; }
+        .pbg-node.is-nudge .pbg-node-halo, .pbg-node.is-nudge .pbg-node-disc, .pbg-node.is-nudge .pbg-node-ring, .pbg-node.is-nudge .pbg-node-num { animation: pbg-shake .45s ease; }
         @keyframes pbg-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
         .pbg-map-hint { min-height: 22px; margin-top: 4px; text-align: center; font-size: 13.5px; color: var(--amber); }
         .pbg-level { margin: 4px 6px 0; padding: 20px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, rgba(196,168,90,.13), rgba(196,168,90,.04)); border: 1px solid rgba(196,168,90,.5); text-align: center; animation: pbg-rise .5s ease both; }
@@ -1927,8 +1940,7 @@ const PBGet: React.FC = () => {
         .pbg-result-medal svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #F3C96B; opacity: .9; animation: pbg-turn 90s linear infinite; }
         .pbg-result-medal span { position: relative; width: 74px; height: 74px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #FFF4CC, #DDB552 75%); color: #0A1628; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 36px; font-weight: 600; line-height: .8; font-variant-numeric: lining-nums; box-shadow: 0 0 40px rgba(243,201,107,.7); }
         .pbg-result-medal small { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .08em; margin-top: 5px; }
-        .pbg-result-rank { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 50px; font-weight: 600; line-height: 1; color: #FFF1BE; margin-top: 6px; text-shadow: 0 0 30px rgba(243,201,107,.55); }
-        .pbg-result-line { margin-top: 8px; font-size: 14.5px; color: #C9C5B6; }
+        .pbg-result-lead { margin-top: 6px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 25px; line-height: 1.22; color: #FFF1BE; text-wrap: balance; }
         .pbg-result-copy { margin: 18px 0 22px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 22px; line-height: 1.28; color: #FFF8E4; text-wrap: balance; }
         .pbg-quiz .pbsb-soon { color: #C9C5B6; }
         .pbg-quiz-foot { margin-top: 16px; text-align: center; font-size: 12.5px; color: #9AA3B2; }
@@ -1993,9 +2005,9 @@ const PBGet: React.FC = () => {
         .pbg-refs { position: relative; z-index: 2; padding: 34px 0 30px; border-top: 1px solid var(--line); }
         .pbg-refs p { font-size: 12.5px; line-height: 1.55; color: var(--muted); padding-left: 2em; text-indent: -2em; margin-bottom: 8px; overflow-wrap: anywhere; }
         .pbg-refs p.pbg-label { padding-left: 0; text-indent: 0; font-size: 11px; color: var(--goldtxt); margin-bottom: 14px; }
-        .pbg-refs p.pbg-refs-note { padding-left: 0; text-indent: 0; margin-top: 14px; }
         .pbg-refs a { color: inherit; }
-        .pbg-dusk { height: 260px; background: linear-gradient(180deg, rgba(10,22,40,0) 0, var(--dusk1) 26%, var(--dusk2) 52%, var(--dusk3) 76%, #0A1628 100%); }
+        /* the page ends by fading into the footer's own navy (#08182A in PBFooter.tsx), with no edge */
+        .pbg-dusk { position: relative; z-index: 3; height: 300px; margin-bottom: -1px; background: linear-gradient(180deg, rgba(253,250,243,0) 0, rgba(243,211,162,.55) 14%, rgba(214,160,128,.8) 30%, #9C7480 44%, #5A4F70 57%, #2C3557 69%, #14233F 80%, #0B1B30 90%, #08182A 100%); }
         @keyframes pbg-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
         @media (min-width: 700px) {
@@ -2008,7 +2020,7 @@ const PBGet: React.FC = () => {
           .pbg-tiers { grid-template-columns: 1fr 1fr; }
           .pbg-reveal { padding: 34px 34px 32px; }
           .pbg-cmp thead th { font-size: 23px; padding: 12px 16px; }
-          .pbg-cmp-v td { font-size: 16px; padding: 6px 16px 16px; }
+          .pbg-cmp-v td { font-size: 16px; padding: 4px 6px 14px; }
           .pbg-price, .pbg-manual { max-width: 600px; margin-left: auto; margin-right: auto; }
         }
         @media (min-width: 760px) {
@@ -2017,7 +2029,8 @@ const PBGet: React.FC = () => {
           .pbg-sec-first { padding-top: 56px; }
           .pbg-h2 { font-size: 42px; }
           .pbg-lead { font-size: 19px; }
-          .pbg-ask { font-size: 32px; }
+          .pbg-ask { font-size: 34px; }
+          .pbg-support-feature { display: inline-block; }
           .pbg-final-h { font-size: 54px; }
           .pbg-hero-img { background-position: 50% 42%; -webkit-mask-image: var(--fy), var(--fx); mask-image: var(--fy), var(--fx); -webkit-mask-composite: source-in; mask-composite: intersect; }
           .pbg-hero-rings { width: 860px; height: 860px; left: calc(31% - 430px); top: -190px; }
@@ -2026,7 +2039,6 @@ const PBGet: React.FC = () => {
           .pbg-m-a { right: 50%; margin-right: -760px; width: 700px; height: 700px; top: -120px; }
           .pbg-m-b { left: 50%; margin-left: -780px; width: 700px; height: 700px; top: -60px; }
           .pbg-m-c { right: 50%; margin-right: -700px; width: 680px; height: 680px; }
-          .pbg-m-d { width: 900px; height: 900px; margin-left: -450px; top: -120px; }
           .pbg-m-e { left: 50%; margin-left: -700px; width: 660px; height: 660px; }
           .pbg-m-f { right: 50%; margin-right: -760px; width: 680px; height: 680px; }
           .pbg-m-g { left: 50%; margin-left: -720px; width: 680px; height: 680px; }
