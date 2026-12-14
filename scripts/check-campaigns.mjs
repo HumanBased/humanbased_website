@@ -1,10 +1,10 @@
 // Checks config/campaigns.json: every src is already clean (lowercase letters,
-// digits, - and _, at most 30 characters), unique after cleaning, and its
+// digits, - and _, at most 24 characters), unique after cleaning, and its
 // destination is one of our two routes with that same src and an allowed variant.
 import { readFileSync } from 'node:fs';
 
 const VARIANTS = ['short'];
-const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
 const { campaigns } = JSON.parse(readFileSync(new URL('../config/campaigns.json', import.meta.url), 'utf8'));
 const seen = new Map();
 const problems = [];

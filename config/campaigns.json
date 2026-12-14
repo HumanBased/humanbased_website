@@ -1,5 +1,5 @@
 {
-  "note": "QR and campaign registry for /purposebased/get and /purposebased/direct. IDs are lowercase letters, digits, - and _, at most 30 characters, unique after cleaning. c01 is a placeholder for one campus and b01 for one board; no partnership implied. Checked by scripts/check-campaigns.mjs.",
+  "note": "QR and campaign registry for /purposebased/get and /purposebased/direct. IDs are lowercase letters, digits, - and _, at most 24 characters, unique after cleaning. c01 is a placeholder for one campus and b01 for one board; no partnership implied. Checked by scripts/check-campaigns.mjs.",
   "campaigns": [
     { "src": "c01_b01_fit_a", "placement": "Campus c01, board b01", "creative": "Fit headline", "page": "control", "destination": "https://www.humanbased.org/purposebased/get?src=c01_b01_fit_a", "release": null, "qa": "routing tested in preview" },
     { "src": "c01_b01_degree_a", "placement": "Campus c01, board b01", "creative": "Degree headline", "page": "control", "destination": "https://www.humanbased.org/purposebased/get?src=c01_b01_degree_a", "release": null, "qa": "routing tested in preview" },
