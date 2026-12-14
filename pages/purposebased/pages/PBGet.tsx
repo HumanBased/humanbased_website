@@ -10,8 +10,6 @@ import { appStoreLink, deviceOs, playLink, readSrc, trackEvent } from '../../../
 
 // TODO(Lui): prices being fine-tuned
 const PRICE_HIGHEST_PER_WEEK = '€4';
-// TODO(Lui): prices being fine-tuned
-const PRICE_LOWEST_PER_WEEK = '€1.15';
 
 // ---------- small geometry helpers ----------
 
@@ -381,20 +379,20 @@ const Lighthouse: React.FC<{ lit?: boolean; water?: boolean }> = ({ lit = true, 
 // ---------- content ----------
 
 const LEVELS = [
-  { name: 'Know thyself', img: '/images/how-it-works/step-1-realization.webp', body: 'Short reading questions build a picture of your talents, your values and what drives you.', reward: 'your reading', x: 118, y: 312.3, lx: 150, ly: 15, la: 'start' as const },
-  { name: 'Explore paths', img: '/images/how-it-works/step-2-search.webp', body: 'Browse careers, react to each one and see how well it fits.', reward: 'your shortlist', x: 286, y: 257.3, lx: 254, ly: 0, la: 'end' as const },
-  { name: 'Walk the path', img: '/images/how-it-works/step-4-conquest.webp', body: 'Missions turn a direction into a small real-world test, so you try it before you commit.', reward: 'your first mission', x: 112, y: 194.6, lx: 144, ly: 0, la: 'start' as const },
-  { name: 'Follow your purpose', img: '/images/how-it-works/step-3-discovery.webp', body: 'Path stages, an action plan and a weekly review keep you moving.', reward: 'your action plan', x: 278, y: 135.7, lx: 246, ly: 0, la: 'end' as const },
-  { name: 'Build a legacy', img: '/images/how-it-works/step-5-tend.webp', body: 'Work done with excellence outlives the person who did it.', reward: 'your legacy', x: 252, y: 81.9, lx: 152, ly: 0, la: 'end' as const },
+  { name: 'Know thyself', img: '/images/how-it-works/step-1-realization.webp', body: 'Short reading questions build a picture of your talents, your values and what drives you.', reward: 'your reading', x: 118, y: 234.2, lx: 148, ly: 9, la: 'start' as const },
+  { name: 'Explore paths', img: '/images/how-it-works/step-2-search.webp', body: 'Browse careers, react to each one and see how well it fits.', reward: 'your shortlist', x: 286, y: 193, lx: 254, ly: 0, la: 'end' as const },
+  { name: 'Walk the path', img: '/images/how-it-works/step-4-conquest.webp', body: 'Missions turn a direction into a small real-world test, so you try it before you commit.', reward: 'your first mission', x: 112, y: 145.9, lx: 144, ly: 0, la: 'start' as const },
+  { name: 'Follow your purpose', img: '/images/how-it-works/step-3-discovery.webp', body: 'Path stages, an action plan and a weekly review keep you moving.', reward: 'your action plan', x: 278, y: 101.8, lx: 246, ly: 0, la: 'end' as const },
+  { name: 'Build a legacy', img: '/images/how-it-works/step-5-tend.webp', body: 'Work done with excellence outlives the person who did it.', reward: 'your legacy', x: 252, y: 61.4, lx: 152, ly: 0, la: 'end' as const },
 ];
 const SEGS = [
-  'M66,362.2C66,343 88,323.8 118,312.3',
-  'M118,312.3C150,281.6 256,298.2 286,257.3',
-  'M286,257.3C312,222.7 170,225.3 112,194.6',
-  'M112,194.6C58,166.4 232,167.7 278,135.7',
-  'M278,135.7C306,112.6 286,94.7 252,81.9',
+  'M66,271.6C66,257.2 88,242.9 118,234.2',
+  'M118,234.2C150,211.2 256,223.6 286,193',
+  'M286,193C312,167 170,169 112,145.9',
+  'M112,145.9C58,124.8 232,125.8 278,101.8',
+  'M278,101.8C306,84.4 286,71 252,61.4',
 ];
-const COAST = 'M400,374.4C372,350.7 394,323.8 364,303.4C338,285.4 356,263.7 340,247C322,227.8 374,215 368,192C362,171.5 332,167.7 332,148.5C332,128 374,113.9 358,90.9C346,71.7 330,55 290,46.1C250,37.1 210,29.4 170,34.6C130,39.7 120,52.5 84,56.3C50,60.2 30,51.2 0,55';
+const COAST = 'M400,280.8C372,263 394,242.9 364,227.5C338,214 356,197.8 340,185.2C322,170.9 374,161.2 368,144C362,128.6 332,125.8 332,111.4C332,96 374,85.4 358,68.2C346,53.8 330,41.2 290,34.6C250,27.8 210,22 170,26C130,29.8 120,39.4 84,42.2C50,45.2 30,38.4 0,41.2';
 
 type Q = { q: string; options: string[]; answer: number; note: string };
 const QUIZ: Q[] = [
@@ -429,14 +427,23 @@ const QUIZ: Q[] = [
     note: 'The world needs you to find yours. That line is why PurposeBased exists.',
   },
 ];
-const FAQ = [
-  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off.` },
+const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
+  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
   { q: 'Do I need an account?', a: 'No. There’s no account. Your answers stay on your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us.', open: true },
   { q: 'Is this a personality test?', a: 'It’s much more than that. PurposeBased brings together the principles behind the best-known personality tests, which gives you a map to understand who you are. Then it adds a guide and a GPS: directions that fit you, and small real-world steps to get there. Think of it as the next evolution of the personality test.' },
   { q: 'Which phones does it run on?', a: 'It works on every phone, iPhone or Android, and it was designed for mobile first. A web version is coming too, for anyone who’d rather use it on a computer.' },
   { q: 'Why would I need a tool like this?', a: 'These days many of us are thinking about changing careers, to adapt to the technological revolution, to find more meaning, or because our interests have changed. Either way, it’s worth knowing where your talents could be put to better use, if that means a more successful and meaningful life. Give it a try. Most of the features are free.' },
   { q: 'What’s the user’s manual?', a: 'A short guide that comes with the app, so you know what each part is for and get the most out of it from day one.' },
-  { q: 'What if I can’t afford it?', a: 'Write to us. We run a scholarship fund, and students, seniors and unemployed people get 50% off with proof of status.' },
+  {
+    q: 'What if I can’t afford it?',
+    a: (
+      <>
+        <a href="mailto:support@humanbased.org?subject=Scholarship%20application">Write to us</a> with your story. Our
+        scholarship fund gives free premium access to people who need it. We’re a social enterprise, and our measure of
+        success is social impact.
+      </>
+    ),
+  },
 ];
 
 const reducedMotion = () =>
@@ -866,8 +873,8 @@ const LevelMap: React.FC = () => {
   const [nudge, setNudge] = useState(0);
   const done = lit === 5;
   const rnd = seeded(7);
-  const stipple = useRef(range(70).map(() => [f(20 + rnd() * 300), f(84 + rnd() * 280), f(0.6 + rnd() * 0.6)])).current;
-  const waves = useRef(range(26).map(() => [f(rnd() * 400), f(rnd() * 378), f(8 + rnd() * 9)])).current;
+  const stipple = useRef(range(70).map(() => [f(20 + rnd() * 300), f(62 + rnd() * 210), f(0.6 + rnd() * 0.6)])).current;
+  const waves = useRef(range(26).map(() => [f(rnd() * 400), f(rnd() * 284), f(8 + rnd() * 9)])).current;
 
   const tap = (k: number) => {
     if (k <= lit + 1) {
@@ -888,6 +895,18 @@ const LevelMap: React.FC = () => {
   };
   const lv = open ? LEVELS[open - 1] : null;
 
+  const action = (
+    <div className="pbg-act">
+      {done ? (
+        <p className="pbg-act-done">All five lamps lit.</p>
+      ) : (
+        <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn" onClick={() => tap(lit + 1)}>
+          {lit === 4 ? 'Light the lighthouse' : `Light lamp ${lit + 1}`}
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <div className={`pbg-map-card${done ? ' is-done' : ''}`}>
       <div className="pbg-xp">
@@ -901,17 +920,9 @@ const LevelMap: React.FC = () => {
         </div>
       </div>
 
-      <div className="pbg-act">
-        {done ? (
-          <p className="pbg-act-done">All five lamps lit.</p>
-        ) : (
-          <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn" onClick={() => tap(lit + 1)}>
-            {lit === 4 ? 'Light the lighthouse' : `Light lamp ${lit + 1}`}
-          </button>
-        )}
-      </div>
+      {action}
 
-      <svg viewBox="0 -36 400 416" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to a lighthouse">
+      <svg viewBox="0 -36 400 318" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to a lighthouse">
         <defs>
           <radialGradient id="pbg-halo">
             <stop offset="0" stopColor="#FFE9A8" stopOpacity=".95" />
@@ -936,7 +947,7 @@ const LevelMap: React.FC = () => {
             <path key={k} d={`M${x},${y}q${f(w / 4)},-3 ${f(w / 2)},0t${f(w / 2)},0`} />
           ))}
           <g className="pbg-map-glow-rings">
-            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="-6" r={r} />)}
+            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="-13.700" r={r} />)}
           </g>
         </g>
         <path d={COAST} className="pbg-map-coast" />
@@ -946,11 +957,11 @@ const LevelMap: React.FC = () => {
           {stipple.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} />)}
         </g>
         <g className="pbg-map-contour">
-          <path d="M20,345.6C60,332.8 40,300.8 70,281.6C100,262.4 60,243.2 50,224" />
-          <path d="M196,358.4C230,345.6 300,350.7 330,326.4" />
-          <path d="M170,256C190,243.2 222,250.9 232,238.1" />
-          <path d="M150,151C176,143.4 200,152.3 222,143.4" />
-          <path d="M30,157.4C52,144.6 40,125.4 66,112.6C88,102.4 80,89.6 104,84.5" />
+          <path d="M20,259.2C60,249.6 40,225.6 70,211.2C100,196.8 60,182.4 50,168" />
+          <path d="M196,268.8C230,259.2 300,263 330,244.8" />
+          <path d="M170,192C190,182.4 222,188.2 232,178.6" />
+          <path d="M150,113.2C176,107.6 200,114.2 222,107.6" />
+          <path d="M30,118.1C52,108.4 40,94.1 66,84.4C88,76.8 80,67.2 104,63.4" />
         </g>
 
         {/* the path */}
@@ -958,8 +969,8 @@ const LevelMap: React.FC = () => {
         {SEGS.map((d, i) => (
           <path key={i} d={d} pathLength={1} className={`pbg-map-path-lit${lit > i ? ' is-on' : ''}`} />
         ))}
-        <circle cx="66" cy="362.2" r="4" className="pbg-map-start" />
-        <text x="78" y="366.500" className="pbg-map-you">You’re here</text>
+        <circle cx="66" cy="271.700" r="4" className="pbg-map-start" />
+        <text x="78" y="275.500" className="pbg-map-you">You’re here</text>
 
         {/* the lighthouse on the headland */}
         <g
@@ -972,18 +983,18 @@ const LevelMap: React.FC = () => {
         >
           {done && (
             <g className="pbg-map-beams">
-              <circle cx="196" cy="-6" r="58" fill="url(#pbg-halo)" />
-              <path d="M196,-6L-10,-34L-10,10Z" fill="url(#pbg-mapbeam)" />
-              <path d="M196,-6L410,-26L410,22Z" fill="url(#pbg-mapbeam2)" />
+              <circle cx="196" cy="-13.700" r="50" fill="url(#pbg-halo)" />
+              <path d="M196,-13.700L-10,-36L-10,2Z" fill="url(#pbg-mapbeam)" />
+              <path d="M196,-13.700L410,-30L410,12Z" fill="url(#pbg-mapbeam2)" />
               <g className="pbg-map-rays" stroke="#E7BE5F" strokeWidth="1" fill="none">
-                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-10V-15' : 'M0,-10V-20'} transform={`translate(196 -6) rotate(${15 * i})`} />)}
+                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-9V-13' : 'M0,-9V-17'} transform={`translate(196 -13.700) rotate(${15 * i})`} />)}
               </g>
             </g>
           )}
-          <g transform="translate(196,70) scale(.44)">
+          <g transform="translate(196,52) scale(.38)">
             <Lighthouse lit={done} />
           </g>
-          <rect x="162" y="-30" width="68" height="106" fill="transparent" />
+          <rect x="166" y="-34" width="60" height="92" fill="transparent" />
         </g>
 
         {/* the lamps */}
@@ -993,8 +1004,7 @@ const LevelMap: React.FC = () => {
           return (
             <g key={k}>
               <g className={`pbg-map-label is-${state}`}>
-                <text x={l.lx} y={l.y - 7 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-lvl">Level {k}</text>
-                <text x={l.lx} y={l.y + 9 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-name">{l.name}</text>
+                <text x={l.lx} y={l.y + 5.500 + (l.ly || 0)} textAnchor={l.la} className="pbg-map-name">{l.name}</text>
               </g>
               <g
                 className={`pbg-node is-${state}${open === k ? ' is-open' : ''}${nudge === k ? ' is-nudge' : ''}`}
@@ -1006,7 +1016,7 @@ const LevelMap: React.FC = () => {
                 onClick={() => tap(k)}
                 onKeyDown={onKey(k)}
               >
-                <g className="pbg-node-in" transform="scale(.86)">
+                <g className="pbg-node-in" transform="scale(.76)">
                   <circle r="40" fill="url(#pbg-halo)" className="pbg-node-halo" />
                   <g className="pbg-node-rays">
                     {range(16).map((r) => <path key={r} d={r % 2 ? 'M0,-25V-29' : 'M0,-25V-33'} transform={`rotate(${22.5 * r})`} />)}
@@ -1023,6 +1033,7 @@ const LevelMap: React.FC = () => {
         })}
       </svg>
 
+      {done === false && action}
       <p className="pbg-map-hint" role="status" aria-live="polite">{hint}</p>
 
       <div className="pbg-level" key={open}>
@@ -1237,7 +1248,7 @@ const Quiz: React.FC = () => {
   );
 };
 
-const FaqItem: React.FC<{ q: string; a: string; startOpen?: boolean }> = ({ q, a, startOpen = false }) => {
+const FaqItem: React.FC<{ q: string; a: React.ReactNode; startOpen?: boolean }> = ({ q, a, startOpen = false }) => {
   const [open, setOpen] = useState(startOpen);
   return (
     <div className={`pbg-faq-item${open ? ' is-open' : ''}`}>
@@ -1464,7 +1475,7 @@ const PBGet: React.FC = () => {
               <h3 className="pbg-tier-name">Based</h3>
               <p className="pbg-tier-note">Free, always</p>
               <ul className="pbg-tier-list">
-                {['Reading questions', 'Card summaries', 'Browse careers', 'Reward ladder', '5 reactions a day', 'One-line head start', 'Lessons and quizzes', 'One active mission', 'Journal', 'Share cards', 'Reminders'].map((t) => <li key={t}>{t}</li>)}
+                {['Your purpose sentence', 'Reading questions and card summaries', 'Browse and compare careers: pay, entry and a typical day', 'Your head start for each career, in one line', 'Reward ladder', '5 career reactions a day', 'One mission at a time', 'Lessons and quizzes', 'Journal', 'Share cards', 'Reminders'].map((t) => <li key={t}>{t}</li>)}
               </ul>
             </div>
             <div className="pbg-tier pbg-tier-featured pbg-r">
@@ -1472,16 +1483,14 @@ const PBGet: React.FC = () => {
               <h3 className="pbg-tier-name">Blissed</h3>
               <p className="pbg-tier-note">Everything in Based, plus:</p>
               <ul className="pbg-tier-list">
-                {['Deeper profile', 'Top five directions', 'Fit numbers', 'Edit your criteria', 'Day-to-day check', 'Path stages and action plan', 'Full “what we learned”', 'Weekly review', 'No waiting between cards', 'Several missions', 'Unlimited reactions with the ruled-out list', 'Head start in detail'].map((t) => <li key={t}>{t}</li>)}
+                {['Weekly review: your week on one page', 'Your top five directions', 'Fit numbers for every career', 'Path stages and an action plan', 'A deeper profile', 'Day-to-day check', 'Several missions at the same time', 'No waiting between cards', 'Unlimited career reactions, and the careers you ruled out', 'Everything the app has learned about you', 'Your head start and pull, in detail', 'Edit your criteria'].map((t) => <li key={t}>{t}</li>)}
               </ul>
             </div>
           </div>
           <div className="pbg-price pbg-r">
             <p>
               Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. The
-              highest is around {PRICE_HIGHEST_PER_WEEK} a week, and our offers stack: take the yearly plan and qualify as a
-              student, senior or unemployed person, and the whole premium app comes to as little as about {PRICE_LOWEST_PER_WEEK} a week. Just
-              press your store to see your price.
+              highest is around {PRICE_HIGHEST_PER_WEEK} a week. Just press your store to see your price.
             </p>
             <div className="pbg-mini">
               <a href={appStoreLink(src, 'landing')} onClick={storeClick('app_store')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on the App Store">
@@ -1497,10 +1506,23 @@ const PBGet: React.FC = () => {
                 Google Play
               </a>
             </div>
+            <p className="pbg-price-more">
+              Students, seniors and unemployed people get 50% off.{' '}
+              <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">Email us</a> proof of your status
+              and we’ll send you a discount code.
+            </p>
+            <p className="pbg-price-more">
+              Can’t afford it at all?{' '}
+              <a href="mailto:support@humanbased.org?subject=Scholarship%20application">Write to us</a> with your story and
+              apply for free premium access through our scholarship fund.
+            </p>
+            <p className="pbg-price-more">
+              We do this because we’re a social enterprise. Our measure of success is social impact, and in our
+              humanitarian cause of human development, we want PurposeBased to be within everyone’s reach.
+            </p>
             <p className="pbg-price-fund">
-              And if even that’s too much right now, keep your money.{' '}
-              <a href="mailto:support@humanbased.org?subject=Scholarship%20request">Write to us</a>: our scholarship fund is
-              there for exactly this.
+              When you use our products and services, you’re not only investing in yourself. You’re investing in a greater
+              cause, and indirectly helping other people grow. Thank you for your support.
             </p>
           </div>
           <p className="pbg-manual pbg-r">Every plan comes with a user’s manual, so you get the most out of the app from day one.</p>
@@ -1763,7 +1785,7 @@ const PBGet: React.FC = () => {
         .pbg-xp-bar { position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: rgba(10,22,40,.08); overflow: hidden; }
         .pbg-xp-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #D9B45C, #F3D98C 60%, #FFF1BE); box-shadow: 0 0 12px rgba(240,208,120,.9); transition: width .9s cubic-bezier(.2,.8,.2,1); }
         .pbg-xp-bar i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--card); opacity: .9; }
-        .pbg-act { margin-top: 12px; min-height: 52px; display: grid; place-items: center; }
+        .pbg-act { margin-top: 10px; min-height: 52px; display: grid; place-items: center; }
         .pbg .pbg-act-btn { min-height: 52px; padding: 13px 34px; font-size: 16.500px; animation: pbg-cta 2.400s ease-out infinite; }
         .pbg-act-done { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 23px; color: var(--goldbig); }
         @keyframes pbg-cta { 0% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 0 rgba(214,174,82,.55); } 70%, 100% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 13px rgba(214,174,82,0); } }
@@ -1782,7 +1804,7 @@ const PBGet: React.FC = () => {
         .pbg-map-start { fill: var(--amber); }
         .pbg-map-you { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 11px; letter-spacing: .08em; fill: var(--muted); }
         .pbg-map-lvl { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; fill: var(--goldtxt); }
-        .pbg-map-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17.500px; font-weight: 600; fill: var(--ink); }
+        .pbg-map-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17px; font-weight: 600; fill: var(--ink); }
         .pbg-map-label { transition: opacity .5s ease; }
         .pbg-map-label.is-locked { opacity: .5; }
         .pbg-map-lh { cursor: pointer; outline: none; }
@@ -1971,14 +1993,15 @@ const PBGet: React.FC = () => {
         .pbg-tier-list li:last-child { border-bottom: 0; }
         .pbg-price { margin-top: 26px; text-align: center; }
         .pbg-price p { font-size: 16.5px; text-wrap: pretty; }
-        .pbg-price .pbg-price-fund { margin-top: 20px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 22px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+        .pbg-price .pbg-price-more { margin-top: 14px; }
+        .pbg .pbg-price-more a, .pbg .pbg-faq-a a { color: var(--goldtxt); font-weight: 600; }
+        .pbg-price .pbg-price-fund { margin: 26px auto 0; padding: 22px 6px 0; max-width: 24em; border-top: 1px solid var(--gold); font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 23px; line-height: 1.28; color: var(--ink); text-wrap: balance; }
         .pbg-mini { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
         .pbg .pbg-mini-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
         .pbg .pbg-mini-btn:hover { background: var(--ink); color: #FFFDF6; transform: translateY(-2px); }
         .pbg-mini-btn svg { width: 18px; height: 18px; flex: none; }
         .pbg-manual { margin-top: 26px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 21px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
         .pbg-tier-art { --mw: 1.7; }
-        .pbg .pbg-price-fund a { color: var(--goldtxt); font-weight: 600; }
 
         /* 9. faq */
         .pbg-faq { border-top: 1px solid var(--line); }
