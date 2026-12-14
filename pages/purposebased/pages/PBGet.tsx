@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
-import { appStoreLink, deviceOs, playLink, readSrc, trackEvent } from '../../../config/storeLinks';
+import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, useCampaign } from '../../../config/storeLinks';
 
 // /purposebased/get: the one page every ad, QR code and printed card lands on.
 // Campaigns arrive as ?src=<campaign>; the store buttons carry it into the stores' own
@@ -1267,7 +1267,7 @@ const FaqItem: React.FC<{ q: string; a: React.ReactNode; startOpen?: boolean }> 
 
 const PBGet: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [src, setSrc] = useState('');
+  const { src, variant } = useCampaign();
   usePageSeo({
     title: 'Which careers fit you? | PurposeBased',
     description: 'Discover your strengths, explore 200+ careers and try a real task before you choose.',
@@ -1275,8 +1275,12 @@ const PBGet: React.FC = () => {
     robots: 'noindex,follow',
   });
 
+  // Visitors sent here by /purposebased/direct (desktop, tablet or unclear device):
+  // recorded as a fallback, never as a store click or an install. Consent-gated.
   useEffect(() => {
-    setSrc(readSrc());
+    if (new URLSearchParams(window.location.search).get('via') === 'direct') {
+      trackEvent('direct_fallback', { src: readSrc() || 'none', os: deviceOs() });
+    }
   }, []);
   const storeClick = (store: 'app_store' | 'google_play') => () => {
     trackEvent('store_click', { store, src: src || 'none', os: deviceOs(), route: 'landing', place: 'plans' });
@@ -1493,13 +1497,13 @@ const PBGet: React.FC = () => {
               highest is around {PRICE_HIGHEST_PER_WEEK} a week. Just press your store to see your price.
             </p>
             <div className="pbg-mini">
-              <a href={appStoreLink(src, 'landing')} onClick={storeClick('app_store')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on the App Store">
+              <a href={appStoreLink(src, 'landing', variant)} onClick={storeClick('app_store')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on the App Store">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
                   <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
                 </svg>
                 App Store
               </a>
-              <a href={playLink(src, 'landing')} onClick={storeClick('google_play')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on Google Play">
+              <a href={playLink(src, 'landing', variant)} onClick={storeClick('google_play')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on Google Play">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
                   <path d="M4.5,2.8V21.2L20.5,12ZM4.5,2.8L14.6,15.4M4.5,21.2L14.6,8.6" />
                 </svg>

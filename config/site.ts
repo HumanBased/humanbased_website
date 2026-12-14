@@ -11,13 +11,10 @@ export const TEAM_PHOTOS: Record<string, boolean> = __TEAM_PHOTOS__;
 
 export const SUPPORT_EMAIL = 'support@humanbased.org';
 
-// The App Store link. Every PurposeBased button and status reads from here. Empty means
-// "Coming to the App Store"; with a link they all say "Download on the App Store" and open it.
-export const APP_STORE_ID = '6829090247';
-export const APP_STORE_URL = 'https://apps.apple.com/app/purposebased/id6829090247';
-// Google Play link: Android is not live yet. Paste the link between the quotes when it is.
-// While it is empty the Android option shows "Coming soon" and is not a link.
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=org.humanbased.purposebased';
+// Store links live in config/stores.ts (shared with the /purposebased/direct server
+// route). Empty means "coming soon"; with a link every button opens it.
+import { APP_STORE_ID, APP_STORE_URL, PLAY_STORE_URL } from './stores';
+export { APP_STORE_ID, APP_STORE_URL, PLAY_STORE_URL };
 export const PLAY_LIVE = PLAY_STORE_URL !== '';
 export const APP_LIVE = APP_STORE_URL !== '';
 export const APP_STORE_LABEL = APP_LIVE ? 'Download on the App Store' : 'Coming to the App Store';

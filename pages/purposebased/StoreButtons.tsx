@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { PLAY_LIVE, PLAY_STORE_URL } from '../../config/site';
-import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, type Medium } from '../../config/storeLinks';
+import { appStoreLink, deviceOs, playLink, trackEvent, useCampaign, type Medium } from '../../config/storeLinks';
 import AppStoreBadge from '../../components/AppStoreBadge';
 
 // The store badges for the PurposeBased home page. The App Store badge is Apple's own,
@@ -25,12 +25,9 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; 
   place,
 }) => {
   const [playFailed, setPlayFailed] = useState(false);
-  const [src, setSrc] = useState('');
-  useEffect(() => {
-    if (campaign) setSrc(readSrc());
-  }, [campaign]);
-  const appHref = campaign ? appStoreLink(src, campaign) : undefined;
-  const playHref = campaign ? playLink(src, campaign) : PLAY_STORE_URL;
+  const { src, variant } = useCampaign();
+  const appHref = campaign ? appStoreLink(src, campaign, variant) : undefined;
+  const playHref = campaign ? playLink(src, campaign, variant) : PLAY_STORE_URL;
   const clicked = (store: 'app_store' | 'google_play') => () => {
     if (!campaign) return;
     trackEvent('store_click', { store, src: src || 'none', os: deviceOs(), route: campaign, place: place || 'page' });
