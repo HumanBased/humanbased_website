@@ -4,11 +4,11 @@ import StoreButtons from '../StoreButtons';
 import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, useCampaign } from '../../../config/storeLinks';
 
 // One real screen from the app, shown on the short page (?v=short) only.
-// TODO(Lui): add a current screenshot of the native app (for example a career page)
-// to public/images/purposebased/ and set its path here. Empty hides the section.
-const APP_SCREEN_SRC = '';
-const APP_SCREEN_ALT = 'A career page in the PurposeBased app';
-const APP_SCREEN_CAPTION = 'A career page in the app: the everyday work, what it takes to get in and estimated pay.';
+// Store screenshot 02 (store-v18, ci-screens branch of purposebased-swift): the Careers screen.
+// Empty hides the section.
+const APP_SCREEN_SRC = '/images/purposebased/app-screen-careers.webp';
+const APP_SCREEN_ALT = 'The Careers screen in the PurposeBased app, with your paths, fit percentages and the careers best for you';
+const APP_SCREEN_CAPTION = 'Inside the app: every career with how well it fits you, the pay and a normal day.';
 
 // /purposebased/get: the one page every ad, QR code and printed card lands on.
 // Campaigns arrive as ?src=<campaign>; the store buttons carry it into the stores' own
@@ -1386,7 +1386,7 @@ const PBGet: React.FC = () => {
         <section className="pbg-only-short pbg-sec pbg-screen-sec">
           <div className="pbg-col">
             <figure className="pbg-screen">
-              <img src={APP_SCREEN_SRC} alt={APP_SCREEN_ALT} width={390} height={844} loading="lazy" decoding="async" />
+              <img src={APP_SCREEN_SRC} alt={APP_SCREEN_ALT} width={645} height={1398} loading="lazy" decoding="async" />
               <figcaption>{APP_SCREEN_CAPTION}</figcaption>
             </figure>
           </div>
@@ -1704,7 +1704,7 @@ const PBGet: React.FC = () => {
         .pbg-short-cta .pbg-small { font-size: 14px; line-height: 1.5; color: #4a5568; margin: 14px 0 0; }
         .pbg-short-cta-line { font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.3; color: #0A1628; margin: 0 0 18px; }
         .pbg-screen { margin: 0 auto; max-width: 280px; text-align: center; }
-        .pbg-screen img { width: 100%; height: auto; border-radius: 34px; border: 8px solid #0A1628; box-shadow: 0 24px 60px rgba(10,22,40,.25); }
+        .pbg-screen img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 24px 60px rgba(10,22,40,.22); }
         .pbg-screen figcaption { font-size: 14px; line-height: 1.5; color: #4a5568; margin-top: 14px; }
         .pbg-mw1 { stroke-width: 0.45px; } .pbg-mw2 { stroke-width: 0.6px; } .pbg-mw3 { stroke-width: 0.8px; }
         .pbg-hero-rings .pbg-mw1 { stroke-width: 0.72px; } .pbg-hero-rings .pbg-mw2 { stroke-width: 0.96px; } .pbg-hero-rings .pbg-mw3 { stroke-width: 1.28px; }

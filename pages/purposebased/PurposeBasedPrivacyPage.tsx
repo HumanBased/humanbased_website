@@ -64,7 +64,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 Scholarship and discount requests
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                If you ask for a scholarship or a student or senior discount, you may send us proof of your situation by email. We use it only to check your request. We delete it as soon as we have confirmed it, and never keep it longer than 6 months. You can ask us to delete it sooner. Legal basis: your request and our legitimate interest in checking it.
+                If you ask for a scholarship or a student, senior or unemployed discount, you may send us proof of your situation by email. We use it only to check your request. We delete it as soon as we have confirmed it, and never keep it longer than 6 months. You can ask us to delete it sooner. Legal basis: your request and our legitimate interest in checking it.
               </p>
             </div>
 

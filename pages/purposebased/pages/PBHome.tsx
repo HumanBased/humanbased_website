@@ -118,8 +118,8 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: 'Can I get PurposeBased for free if I can\'t afford it?',
     a: (
       <p>
-        Possibly, if cost is in the way. We have a scholarship fund, and we offer student and senior
-        discounts of 50% with proof of status. Email us at{' '}
+        Possibly, if cost is in the way. We have a scholarship fund, and we offer student, senior and
+        unemployed discounts of 50% with proof of status. Email us at{' '}
         <a href="mailto:support@humanbased.org?subject=Scholarship%20request">support@humanbased.org</a>
         , tell us about your situation, and we'll get back to you. We decide each request ourselves
         and can't promise to grant every one.
@@ -518,7 +518,7 @@ const PBHome: React.FC = () => {
           </div>
 
           <p className="pbh-links" style={{ display: 'block' }}>
-            Scholarships, student and senior discounts: <Link to="/purposebased#scholarship">see how to ask.</Link>
+            Scholarships, student, senior and unemployed discounts: <Link to="/purposebased#scholarship">see how to ask.</Link>
           </p>
         </div>
       </section>
@@ -535,7 +535,7 @@ const PBHome: React.FC = () => {
               We believe everyone should know their purpose. That is why Based is free, and why Blissed costs less in countries with smaller economies. We also built a scholarship fund for people who need it. If PurposeBased is out of reach right now, write to us and tell us a little about your situation. We read every message.
             </p>
             <p className="pbh-pill-body" style={{ marginTop: 14 }}>
-              We also offer student and senior discounts of 50%. With proof of status, we can give you access at half price. We delete the proof once we have confirmed it.
+              We also offer student, senior and unemployed discounts of 50%. With proof of status, we can give you access at half price. We delete the proof once we have confirmed it.
             </p>
             <p className="pbh-pill-body" style={{ marginTop: 14 }}>
               We decide each scholarship and discount request ourselves, and we may not be able to grant every one.
