@@ -3,6 +3,13 @@ import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
 import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, useCampaign } from '../../../config/storeLinks';
 
+// One real screen from the app, shown on the short page (?v=short) only.
+// TODO(Lui): add a current screenshot of the native app (for example a career page)
+// to public/images/purposebased/ and set its path here. Empty hides the section.
+const APP_SCREEN_SRC = '';
+const APP_SCREEN_ALT = 'A career page in the PurposeBased app';
+const APP_SCREEN_CAPTION = 'A career page in the app: the everyday work, what it takes to get in and estimated pay.';
+
 // /purposebased/get: the one page every ad, QR code and printed card lands on.
 // Campaigns arrive as ?src=<campaign>; the store buttons carry it into the stores' own
 // attribution (config/storeLinks.ts). Light ivory paper, navy ink, warm gold. The dark
@@ -1374,6 +1381,18 @@ const PBGet: React.FC = () => {
         </div>
       </section>
 
+      {/* 1b. ONE REAL SCREEN (short page only, shown once APP_SCREEN_SRC is set) */}
+      {APP_SCREEN_SRC && (
+        <section className="pbg-only-short pbg-sec pbg-screen-sec">
+          <div className="pbg-col">
+            <figure className="pbg-screen">
+              <img src={APP_SCREEN_SRC} alt={APP_SCREEN_ALT} width={390} height={844} loading="lazy" decoding="async" />
+              <figcaption>{APP_SCREEN_CAPTION}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
       {/* 2. THE CAREER EXAMPLE */}
       <section className="pbg-sec pbg-sec-first">
         <Bg id="a" cls="pbg-m-a" speed={0.05} />
@@ -1384,8 +1403,17 @@ const PBGet: React.FC = () => {
         </div>
       </section>
 
+      {/* 2b. STORE ACTION AGAIN (short page only) */}
+      <section className="pbg-only-short pbg-sec pbg-short-cta">
+        <div className="pbg-col pbg-center">
+          <p className="pbg-short-cta-line">See every career like this, then try a small task in the app.</p>
+          <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
+          <p className="pbg-small">Free to start. No account required. Your answers stay on your phone.</p>
+        </div>
+      </section>
+
       {/* 3. THREE BENEFITS */}
-      <section className="pbg-sec">
+      <section className="pbg-not-short pbg-sec">
         <Bg id="b" cls="pbg-m-b" speed={-0.05} motion="back" />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
@@ -1405,7 +1433,7 @@ const PBGet: React.FC = () => {
       </section>
 
       {/* 4. THE FIVE LEVELS */}
-      <section className="pbg-sec">
+      <section className="pbg-not-short pbg-sec">
         <Bg id="c" cls="pbg-m-c" speed={0.06} />
         <div className="pbg-col">
           <Ripple />
@@ -1417,7 +1445,7 @@ const PBGet: React.FC = () => {
       </section>
 
       {/* 5. WHY PURPOSE MATTERS */}
-      <section className="pbg-sec pbg-why">
+      <section className="pbg-not-short pbg-sec pbg-why">
         <div className="pbg-col pbg-col-wide">
           <Ripple />
           <h2 className="pbg-label pbg-center">Why purpose matters</h2>
@@ -1446,7 +1474,7 @@ const PBGet: React.FC = () => {
       </section>
 
       {/* 6. THE QUIZ GAME */}
-      <section className="pbg-sec">
+      <section className="pbg-not-short pbg-sec">
         <div className="pbg-col">
           <p className="pbg-label">Play</p>
           <h2 className="pbg-h2 pbg-r">How well do you know the oldest advice there is?</h2>
@@ -1667,6 +1695,17 @@ const PBGet: React.FC = () => {
           --fx: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
           -webkit-mask-image: var(--fy); mask-image: var(--fy); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
         .pbg-hero-veil { position: absolute; inset: 0; background: radial-gradient(60% 34% at 30% 52%, rgba(255,214,140,.34), rgba(255,214,140,0) 70%); mix-blend-mode: screen; animation: pbg-flare 9s ease-in-out infinite; }
+        .pbg-only-short { display: none; }
+        :root.pbg-v-short .pbg-only-short { display: block; }
+        :root.pbg-v-short .pbg-not-short { display: none; }
+        :root.pbg-v-short.pbg-os-android .pbg-hero .pbsb-play,
+        :root.pbg-v-short.pbg-os-android .pbg-short-cta .pbsb-play { order: -1; }
+        .pbg-short-cta { padding-top: 8px; }
+        .pbg-short-cta .pbg-small { font-size: 14px; line-height: 1.5; color: #4a5568; margin: 14px 0 0; }
+        .pbg-short-cta-line { font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.3; color: #0A1628; margin: 0 0 18px; }
+        .pbg-screen { margin: 0 auto; max-width: 280px; text-align: center; }
+        .pbg-screen img { width: 100%; height: auto; border-radius: 34px; border: 8px solid #0A1628; box-shadow: 0 24px 60px rgba(10,22,40,.25); }
+        .pbg-screen figcaption { font-size: 14px; line-height: 1.5; color: #4a5568; margin-top: 14px; }
         .pbg-mw1 { stroke-width: 0.45px; } .pbg-mw2 { stroke-width: 0.6px; } .pbg-mw3 { stroke-width: 0.8px; }
         .pbg-hero-rings .pbg-mw1 { stroke-width: 0.72px; } .pbg-hero-rings .pbg-mw2 { stroke-width: 0.96px; } .pbg-hero-rings .pbg-mw3 { stroke-width: 1.28px; }
         .pbg-quiz-art .pbg-mw1 { stroke-width: 0.68px; } .pbg-quiz-art .pbg-mw2 { stroke-width: 0.9px; } .pbg-quiz-art .pbg-mw3 { stroke-width: 1.2px; }

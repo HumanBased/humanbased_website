@@ -41,7 +41,7 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; 
           onClick={clicked('google_play')}
           target="_blank"
           rel="noopener noreferrer"
-          className="pbsb-badge"
+          className="pbsb-badge pbsb-play"
           aria-label="Get PurposeBased on Google Play"
           style={{ display: 'inline-block', lineHeight: 0 }}
         >
