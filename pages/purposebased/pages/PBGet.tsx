@@ -1244,7 +1244,7 @@ const FaqItem: React.FC<{ q: string; a: React.ReactNode; startOpen?: boolean }> 
 const PBGet: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   usePageSeo({
-    title: 'Which careers fit you? | PurposeBased',
+    title: 'You have a talent. The world needs it. | PurposeBased',
     description: 'Discover your strengths, explore 200+ careers and try a real task before you choose.',
     canonical: 'https://www.humanbased.org/purposebased/get',
     robots: 'noindex,follow',
@@ -1332,7 +1332,7 @@ const PBGet: React.FC = () => {
         </div>
         <div className="pbg-col pbg-hero-col">
           <h1 className="pbg-h1" id="pbg-title">
-            <span>200+ careers.</span> <em>Which ones fit you?</em>
+            <span>You have a talent.</span> <em>The world needs it.</em>
           </h1>
           <p className="pbg-lead">
             Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how
@@ -2039,6 +2039,10 @@ const PBGet: React.FC = () => {
         .pbg-final-h { font-size: 44px; line-height: 1.04; }
         .pbg-final .pbg-stores { margin-top: 30px; }
         .pbg-final-h { margin-bottom: 10px; }
+        /* Round 5: quieter mandala behind the last lines, and the two closing lines in a colour that stands out on the beige. */
+        .pbg-final .pbg-m svg { opacity: .32; }
+        .pbg-final-h em { color: #A24A1A; font-weight: 600; font-size: 1.08em; margin-top: 6px; }
+        .pbg-final p.pbg-final-sub { font-size: 30px; font-weight: 600; color: #A24A1A; margin-top: 8px; }
         .pbg-final-sub { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 24px; line-height: 1.25; color: var(--goldbig); }
 
         /* 11. references */
