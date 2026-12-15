@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
-import { appStoreLink, deviceOs, playLink, readSrc, trackEvent, useCampaign } from '../../../config/storeLinks';
+import { deviceOs, readSrc, trackEvent } from '../../../config/storeLinks';
 
 // One real screen from the app, shown on the short page (?v=short) only.
 // Store screenshot 02 (store-v18, ci-screens branch of purposebased-swift): the Careers screen.
@@ -334,55 +334,6 @@ const MBurst24: React.FC<MProps> = (p) => (
   </MSvg>
 );
 
-// ---------- the lighthouse ----------
-
-// Fine line art. Drawn around its base at 0,0; the lamp sits at 0,-173.
-const Lighthouse: React.FC<{ lit?: boolean; water?: boolean }> = ({ lit = true, water = false }) => (
-  <g className={`pbg-lh${lit ? ' is-lit' : ''}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-    {water && (
-      <g className="pbg-lh-water">
-        {[[10, 46], [18, 30], [26, 38], [34, 20], [42, 26], [50, 12]].map(([y, w], k) => (
-          <path key={k} d={`M${-w + (k % 2 ? 6 : -4)},${y}h${w * 2}`} opacity={1 - k * 0.14} />
-        ))}
-      </g>
-    )}
-    <path className="pbg-lh-rock" d="M-66,4C-58,-5 -50,-3 -44,-11C-36,-20 -24,-13 -16,-18L20,-18C30,-13 36,-21 46,-11C54,-4 62,-5 70,4Z" />
-    <g className="pbg-lh-fine">
-      <path d="M-52,-2l8,-6M-38,-4l7,-7M48,-2l-7,-6M36,-5l-6,-7M-24,-6l5,-6M56,1l-5,-4" />
-    </g>
-    <path className="pbg-lh-tower" d="M-30,-18L-28,-28L28,-28L30,-18Z" />
-    <path className="pbg-lh-tower" d="M-25,-28L-15.5,-150L15.5,-150L25,-28Z" />
-    <g className="pbg-lh-fine">
-      <path d="M-22.3,-62Q0,-58 22.3,-62M-19.4,-100Q0,-96.5 19.4,-100M-16.8,-134Q0,-131 16.8,-134" />
-      {range(4).map((k) => (
-        <path key={k} d={`M${f(22 - k * 3.2)},-31L${f(13 - k * 2.6)},-148`} opacity={0.75 - k * 0.17} />
-      ))}
-    </g>
-    <g className="pbg-lh-amber">
-      <path d="M-6,-28L-6,-44A6,6 0 0 1 6,-44L6,-28" />
-      <path d="M0,-28L0,-49" strokeWidth=".7" />
-      <path d="M-7,-76v-8a3,3 0 0 1 6,0v8z" />
-      <path d="M1,-112v-7a2.6,2.6 0 0 1 5.2,0v7z" />
-    </g>
-    {/* gallery */}
-    <path className="pbg-lh-tower" d="M-15.5,-150L-22,-157L22,-157L15.5,-150Z" />
-    <path className="pbg-lh-tower" d="M-25,-161h50v4h-50z" />
-    {/* lantern room */}
-    <path className="pbg-lh-glass" d="M-10,-161h20v-26h-20z" />
-    <circle className="pbg-lh-lamp" cx="0" cy="-173" r="5.2" />
-    <g className="pbg-lh-amber" strokeWidth=".8">
-      <path d="M-3.4,-161v-26M3.4,-161v-26M-10,-174h20" />
-    </g>
-    <g className="pbg-lh-amber">
-      <path d="M-25,-172h50" />
-      {range(9).map((k) => <path key={k} d={`M${-24 + k * 6},-161v-11`} strokeWidth=".8" />)}
-    </g>
-    <path className="pbg-lh-roof" d="M-13.5,-187h27C12.5,-198 6,-204 0,-205C-6,-204 -12.5,-198 -13.5,-187Z" />
-    <circle className="pbg-lh-roof" cx="0" cy="-208" r="2.6" />
-    <path className="pbg-lh-amber" d="M0,-210.6V-222" />
-  </g>
-);
-
 // ---------- content ----------
 
 const LEVELS = [
@@ -483,7 +434,7 @@ const BADGES: React.ReactNode[] = [
   <path key="b2" d="M-7,-6h2M-2,-6h9M-7,0h2M-2,0h9M-7,6h2M-2,6h6" />,
   <path key="b3" d="M-5,9V-9M-5,-8C-1,-10 2,-5 7,-7V1C2,3 -1,-2 -5,0" />,
   <path key="b4" d="M-8,7h5v-5h5v-5h5v-5M-8,7h16" />,
-  <path key="b5" d="M-3,9L-2,-3h4L3,9ZM-4,-3h8M-2,-3v-4h4v4M0,-7v-2.5M-8,-5l-3,-1M8,-5l3,-1M-8,-9l-2.6,-2.4M8,-9l2.6,-2.4" />,
+  <path key="b5" d="M-2.500,0a2.500,2.500 0 1 0 5,0a2.500,2.500 0 1 0 -5,0M-6.500,0a6.500,6.500 0 1 0 13,0a6.500,6.500 0 1 0 -13,0M0,-9v-2.500M0,9v2.500M-9,0h-2.500M9,0h2.500M-6.400,-6.400l-1.800,-1.800M6.400,-6.400l1.800,-1.800M-6.400,6.400l-1.800,1.800M6.400,6.400l1.800,1.800" />,
 ];
 
 // ---------- the career example ----------
@@ -700,7 +651,7 @@ const CareerExample: React.FC = () => {
             <span className="pbg-card-name">{CAREERS[id].name}</span>
           </span>
           <span className="pbg-card-task">{CAREERS[id].task}</span>
-          <span className="pbg-card-cta">
+          <span className={`pbg-card-cta${pick ? '' : ' pbg-pulse'}`}>
             {pick === id && <TickMark />}
             {pick === id ? 'Your pick' : pick ? 'Pick this one instead' : 'Pick this one and compare'}
           </span>
@@ -907,8 +858,8 @@ const LevelMap: React.FC = () => {
       {done ? (
         <p className="pbg-act-done">All five lamps lit.</p>
       ) : (
-        <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn" onClick={() => tap(lit + 1)}>
-          {lit === 4 ? 'Light the lighthouse' : `Light lamp ${lit + 1}`}
+        <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn pbg-pulse" onClick={() => tap(lit + 1)}>
+          {lit === 4 ? 'Light the iris' : `Light lamp ${lit + 1}`}
         </button>
       )}
     </div>
@@ -929,7 +880,7 @@ const LevelMap: React.FC = () => {
 
       {action}
 
-      <svg viewBox="0 -36 400 318" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to a lighthouse">
+      <svg viewBox="0 -36 400 318" className="pbg-map" role="group" aria-label="The five levels, drawn as a coastal path that climbs to the PurposeBased iris">
         <defs>
           <radialGradient id="pbg-halo">
             <stop offset="0" stopColor="#FFE9A8" stopOpacity=".95" />
@@ -944,6 +895,7 @@ const LevelMap: React.FC = () => {
             <stop offset="0" stopColor="#FFE9A8" stopOpacity=".9" />
             <stop offset="1" stopColor="#FFE9A8" stopOpacity="0" />
           </linearGradient>
+          <clipPath id="pbg-irisclip"><circle cx="196" cy="16" r="27" /></clipPath>
           <clipPath id="pbg-seaclip"><path d={`${COAST}L0,-36L400,-36Z`} /></clipPath>
         </defs>
 
@@ -954,7 +906,7 @@ const LevelMap: React.FC = () => {
             <path key={k} d={`M${x},${y}q${f(w / 4)},-3 ${f(w / 2)},0t${f(w / 2)},0`} />
           ))}
           <g className="pbg-map-glow-rings">
-            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="-13.700" r={r} />)}
+            {[40, 62, 88, 118, 152].map((r) => <circle key={r} cx="196" cy="16" r={r} />)}
           </g>
         </g>
         <path d={COAST} className="pbg-map-coast" />
@@ -979,9 +931,9 @@ const LevelMap: React.FC = () => {
         <circle cx="66" cy="271.700" r="4" className="pbg-map-start" />
         <text x="78" y="275.500" className="pbg-map-you">You’re here</text>
 
-        {/* the lighthouse on the headland */}
+        {/* the iris on the headland: the fifth level lights it */}
         <g
-          className="pbg-map-lh"
+          className={`pbg-map-iris${done ? ' is-lit' : ''}`}
           role="button"
           tabIndex={0}
           aria-label={`Level 5, Build a legacy, ${lit >= 5 ? 'lit' : lit === 4 ? 'ready to light' : 'locked'}`}
@@ -990,18 +942,15 @@ const LevelMap: React.FC = () => {
         >
           {done && (
             <g className="pbg-map-beams">
-              <circle cx="196" cy="-13.700" r="50" fill="url(#pbg-halo)" />
-              <path d="M196,-13.700L-10,-36L-10,2Z" fill="url(#pbg-mapbeam)" />
-              <path d="M196,-13.700L410,-30L410,12Z" fill="url(#pbg-mapbeam2)" />
-              <g className="pbg-map-rays" stroke="#E7BE5F" strokeWidth="1" fill="none">
-                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-9V-13' : 'M0,-9V-17'} transform={`translate(196 -13.700) rotate(${15 * i})`} />)}
+              <circle cx="196" cy="16" r="62" fill="url(#pbg-halo)" className="pbg-map-irisglow" />
+              <g className="pbg-map-rays" stroke="#D9A93F" strokeWidth="1.200" fill="none" strokeLinecap="round">
+                {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-34V-39' : 'M0,-34V-45'} transform={`translate(196 16) rotate(${15 * i})`} />)}
               </g>
             </g>
           )}
-          <g transform="translate(196,52) scale(.38)">
-            <Lighthouse lit={done} />
-          </g>
-          <rect x="166" y="-34" width="60" height="92" fill="transparent" />
+          <circle cx="196" cy="16" r="29.500" className="pbg-map-irisring" />
+          <image href="/images/pb-logo-iris-192.webp" x="169" y="-11" width="54" height="54" clipPath="url(#pbg-irisclip)" className="pbg-map-irisimg" preserveAspectRatio="xMidYMid slice" />
+          <circle cx="196" cy="16" r="34" fill="transparent" className="pbg-map-irishit" />
         </g>
 
         {/* the lamps */}
@@ -1056,13 +1005,13 @@ const LevelMap: React.FC = () => {
             </p>
             {open === 5 && (
               <p className="pbg-level-final">
-                Five lamps lit, and the lighthouse with them. This is the path the app walks with you, one level at a time.
+                Five lamps lit, and the iris with them. This is the path the app walks with you, one level at a time.
               </p>
             )}
           </>
         ) : (
           <>
-            <p className="pbg-level-k">Five lamps, one lighthouse</p>
+            <p className="pbg-level-k">Five lamps, one iris</p>
             <h3 className="pbg-level-name">Light the first lamp to begin.</h3>
             <p className="pbg-level-body">Each level lights the next stretch of the path and leaves you with a reward.</p>
           </>
@@ -1105,18 +1054,20 @@ const Ikigai: React.FC = () => (
       </radialGradient>
     </defs>
     {IKIGAI.map((c, i) => (
-      <g key={i} className={`pbg-iki-c pbg-iki-c${i}`} style={{ ['--from' as string]: c.from.split(',').map((v) => `${v}px`).join(',') , transitionDelay: `${i * 0.18}s` }}>
-        <circle cx={c.cx} cy={c.cy} r="100" className="pbg-iki-disc" />
-        <circle cx={c.cx} cy={c.cy} r="93" className="pbg-iki-dots" />
+      <g key={i} className={`pbg-iki-c pbg-iki-c${i}`} style={{ ['--from' as string]: c.from.split(',').map((v) => `${v}px`).join(',') , ['--bx' as string]: `${Number(c.from.split(',')[0]) / 9}px`, ['--by' as string]: `${Number(c.from.split(',')[1]) / 9}px`, ['--d' as string]: `${i * 0.45}s`, transitionDelay: `${i * 0.45}s` }}>
+        <g className="pbg-iki-b" style={{ animationDelay: `${3.6 + i * 0.9}s` }}>
+          <circle cx={c.cx} cy={c.cy} r="100" className="pbg-iki-disc" pathLength={1} />
+          <circle cx={c.cx} cy={c.cy} r="93" className="pbg-iki-dots" />
+        </g>
       </g>
     ))}
     {IKIGAI.map((c, i) => (
-      <text key={i} x={c.tx} y={c.ty - (c.lines.length - 1) * 9} textAnchor="middle" className="pbg-iki-label" style={{ transitionDelay: `${0.5 + i * 0.18}s` }}>
+      <text key={i} x={c.tx} y={c.ty - (c.lines.length - 1) * 9} textAnchor="middle" className="pbg-iki-label" style={{ transitionDelay: `${0.5 + i * 0.45}s` }}>
         {c.lines.map((l, k) => <tspan key={k} x={c.tx} dy={k ? 19 : 0}>{l}</tspan>)}
       </text>
     ))}
     <g className="pbg-iki-core">
-      <circle cx="200" cy="206" r="58" fill="url(#pbg-iki-glow)" />
+      <circle cx="200" cy="206" r="58" fill="url(#pbg-iki-glow)" className="pbg-iki-glowc" />
       <g stroke="currentColor" fill="none" strokeLinecap="round" className="pbg-iki-rays">
         {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-33V-37' : 'M0,-33V-42'} strokeWidth=".9" transform={`translate(200 206) rotate(${15 * i})`} />)}
       </g>
@@ -1140,6 +1091,7 @@ const Quiz: React.FC = () => {
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
   const [done, setDone] = useState(false);
+  const boardRef = useRef<HTMLDivElement>(null);
   const score = results.filter((r) => r === true).length;
   const item = QUIZ[idx];
 
@@ -1152,6 +1104,20 @@ const Quiz: React.FC = () => {
     const s = ok ? streak + 1 : 0;
     setStreak(s);
     setBest((b) => Math.max(b, s));
+    // Bring the whole board into view, so the note and the Next button never sit below the screen.
+    window.setTimeout(() => {
+      const el = boardRef.current;
+      if (el === null) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // The site nav is sticky, so the top edge of the usable screen is its bottom edge.
+      const nav = document.querySelector('.pbn');
+      const top = (nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0) + 8;
+      let dy = 0;
+      if (r.bottom > vh - 8) dy = Math.min(r.bottom - (vh - 8), r.top - top);
+      else if (r.top < top) dy = r.top - top;
+      if (Math.abs(dy) > 4) window.scrollBy({ top: dy, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }, 240);
   };
   const next = () => {
     if (idx + 1 < QUIZ.length) {
@@ -1169,7 +1135,7 @@ const Quiz: React.FC = () => {
   };
 
   return (
-    <div className="pbg-quiz pbg-r">
+    <div className="pbg-quiz pbg-r" ref={boardRef}>
       <Mandala id="e" className="pbg-quiz-art" />
       <div className="pbg-hud">
         <div className="pbg-hud-item">
@@ -1199,13 +1165,13 @@ const Quiz: React.FC = () => {
           <p className="pbg-q-text">{item.q}</p>
           <div className={`pbg-bubbles${choice !== null ? ' is-answered' : ''}`}>
             {item.options.map((o, oi) => {
-              let cls = 'pbg-bubble';
+              let cls = choice === null ? 'pbg-bubble pbg-pulse' : 'pbg-bubble';
               if (choice !== null) {
                 if (oi === item.answer) cls += choice === oi ? ' is-gold' : ' is-reveal';
                 else cls += choice === oi ? ' is-wrong' : ' is-flat';
               }
               return (
-                <button key={oi} type="button" className={cls} style={{ animationDelay: `${oi * -1.3}s` }} disabled={choice !== null} onClick={() => pick(oi)}>
+                <button key={oi} type="button" className={cls} style={{ animationDelay: `${oi * -0.4}s` }} disabled={choice !== null} onClick={() => pick(oi)}>
                   <span className="pbg-bubble-l">{'ABCD'[oi]}</span>
                   <span className="pbg-bubble-t">{o}</span>
                   {choice === oi && <span className="pbg-pop" aria-hidden="true" />}
@@ -1221,16 +1187,19 @@ const Quiz: React.FC = () => {
             })}
           </div>
           <div className="pbg-q-after" aria-live="polite">
-            {choice !== null && (
+            {choice !== null ? (
               <>
-                <p className="pbg-q-verdict">{choice === item.answer ? (streak > 1 ? `Right. ${streak} in a row.` : 'Right.') : 'Not quite.'}</p>
+                <div className="pbg-q-row">
+                  <p className="pbg-q-verdict">{choice === item.answer ? (streak > 1 ? `Right. ${streak} in a row.` : 'Right.') : 'Not quite.'}</p>
+                  <button type="button" className="pbg-btn pbg-btn-gold pbg-q-next pbg-pulse" onClick={next}>
+                    {idx + 1 < QUIZ.length ? 'Next question' : 'See your result'}
+                  </button>
+                </div>
                 <p className="pbg-q-note">{item.note}</p>
-                <button type="button" className="pbg-btn pbg-btn-gold" onClick={next}>
-                  {idx + 1 < QUIZ.length ? 'Next question' : 'See your result'}
-                </button>
               </>
+            ) : (
+              <p className="pbg-q-idle">Tap an answer.</p>
             )}
-            {choice === null && <p className="pbg-q-idle">Tap a bubble to answer.</p>}
           </div>
         </div>
       ) : (
@@ -1274,7 +1243,6 @@ const FaqItem: React.FC<{ q: string; a: React.ReactNode; startOpen?: boolean }> 
 
 const PBGet: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const { src, variant } = useCampaign();
   usePageSeo({
     title: 'Which careers fit you? | PurposeBased',
     description: 'Discover your strengths, explore 200+ careers and try a real task before you choose.',
@@ -1289,9 +1257,6 @@ const PBGet: React.FC = () => {
       trackEvent('direct_fallback', { src: readSrc() || 'none', os: deviceOs() });
     }
   }, []);
-  const storeClick = (store: 'app_store' | 'google_play') => () => {
-    trackEvent('store_click', { store, src: src || 'none', os: deviceOs(), route: 'landing', place: 'plans' });
-  };
 
   // Scroll reveal. Content is hidden only once JS runs, so prerendered HTML shows everything.
   // The same observer idea keeps the background mandalas turning only while they are near the screen.
@@ -1505,7 +1470,7 @@ const PBGet: React.FC = () => {
           <div className="pbg-tiers">
             <div className="pbg-tier pbg-r">
               <h3 className="pbg-tier-name">Based</h3>
-              <p className="pbg-tier-note">Free, always</p>
+              <p className="pbg-tier-tag is-free">Free, always</p>
               <ul className="pbg-tier-list">
                 {['Your purpose sentence', 'Reading questions and card summaries', 'Browse and compare careers: pay, entry and a typical day', 'Your head start for each career, in one line', 'Reward ladder', '5 career reactions a day', 'One mission at a time', 'Lessons and quizzes', 'Journal', 'Share cards', 'Reminders'].map((t) => <li key={t}>{t}</li>)}
               </ul>
@@ -1513,51 +1478,59 @@ const PBGet: React.FC = () => {
             <div className="pbg-tier pbg-tier-featured pbg-r">
               <Mandala id="b" className="pbg-tier-art" />
               <h3 className="pbg-tier-name">Blissed</h3>
+              <p className="pbg-tier-tag is-premium">Premium</p>
               <p className="pbg-tier-note">Everything in Based, plus:</p>
               <ul className="pbg-tier-list">
                 {['Weekly review: your week on one page', 'Your top five directions', 'Fit numbers for every career', 'Path stages and an action plan', 'A deeper profile', 'Day-to-day check', 'Several missions at the same time', 'No waiting between cards', 'Unlimited career reactions, and the careers you ruled out', 'Everything the app has learned about you', 'Your head start and pull, in detail', 'Edit your criteria'].map((t) => <li key={t}>{t}</li>)}
               </ul>
             </div>
           </div>
-          <div className="pbg-price pbg-r">
-            <p>
+          <div className="pbg-after">
+            <p className="pbg-after-p pbg-r">
               Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. The
               highest is around {PRICE_HIGHEST_PER_WEEK} a week. Just press your store to see your price.
             </p>
-            <div className="pbg-mini">
-              <a href={appStoreLink(src, 'landing', variant)} onClick={storeClick('app_store')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on the App Store">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
-                  <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+            <StoreButtons campaign="landing" place="plans" className="pbg-stores" />
+            <div className="pbg-helps">
+              <div className="pbg-help pbg-r">
+                <svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M-19,-3V-17H-5L19,7L5,21Z" />
+                  <circle cx="-12.500" cy="-10.500" r="2.300" />
+                  <path d="M-3,9L7,-1" strokeWidth="1.100" />
+                  <circle cx="-2" cy="1" r="2" strokeWidth="1.100" /><circle cx="6" cy="7" r="2" strokeWidth="1.100" />
+                  <path d="M-19,-17L-23,-21" strokeDasharray="1.500 2.500" />
                 </svg>
-                App Store
-              </a>
-              <a href={playLink(src, 'landing', variant)} onClick={storeClick('google_play')} target="_blank" rel="noopener noreferrer" className="pbg-mini-btn" aria-label="See your price on Google Play">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-                  <path d="M4.5,2.8V21.2L20.5,12ZM4.5,2.8L14.6,15.4M4.5,21.2L14.6,8.6" />
+                <h3>50% off</h3>
+                <p>
+                  Students, seniors and unemployed people get 50% off.{' '}
+                  <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">Email us</a> proof of your status
+                  and we’ll send you a discount code.
+                </p>
+              </div>
+              <div className="pbg-help pbg-r">
+                <svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M0,-6C-6,-10 -14,-10 -20,-7V15C-14,12 -6,12 0,16C6,12 14,12 20,15V-7C14,-10 6,-10 0,-6ZM0,-6V16" />
+                  <path d="M-15,-2C-11,-3.500 -7,-3 -4,-1.500M-15,4C-11,2.500 -7,3 -4,4.500M4,-1.500C7,-3 11,-3.500 15,-2M4,4.500C7,3 11,2.500 15,4" strokeWidth=".8" opacity=".7" />
+                  <path d="M0,-12V-20M-7,-13L-11,-19M7,-13L11,-19" strokeWidth="1.100" />
                 </svg>
-                Google Play
-              </a>
+                <h3>Scholarship</h3>
+                <p>
+                  Can’t afford it at all?{' '}
+                  <a href="mailto:support@humanbased.org?subject=Scholarship%20application">Write to us</a> with your story and
+                  apply for free premium access through our scholarship fund.
+                </p>
+              </div>
             </div>
-            <p className="pbg-price-more">
-              Students, seniors and unemployed people get 50% off.{' '}
-              <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">Email us</a> proof of your status
-              and we’ll send you a discount code.
-            </p>
-            <p className="pbg-price-more">
-              Can’t afford it at all?{' '}
-              <a href="mailto:support@humanbased.org?subject=Scholarship%20application">Write to us</a> with your story and
-              apply for free premium access through our scholarship fund.
-            </p>
-            <p className="pbg-price-more">
+            <p className="pbg-after-p pbg-r">
               We do this because we’re a social enterprise. Our measure of success is social impact, and in our
               humanitarian cause of human development, we want PurposeBased to be within everyone’s reach.
             </p>
-            <p className="pbg-price-fund">
+            <blockquote className="pbg-thanks pbg-r">
               When you use our products and services, you’re not only investing in yourself. You’re investing in a greater
               cause, and indirectly helping other people grow. Thank you for your support.
-            </p>
+            </blockquote>
+            <p className="pbg-manual pbg-r">Every plan comes with a user’s manual, so you get the most out of the app from day one.</p>
           </div>
-          <p className="pbg-manual pbg-r">Every plan comes with a user’s manual, so you get the most out of the app from day one.</p>
         </div>
       </section>
 
@@ -1576,10 +1549,10 @@ const PBGet: React.FC = () => {
       <section className="pbg-sec pbg-final">
         <Bg id="a" cls="pbg-m-h" speed={0.04} />
         <div className="pbg-col">
-          <svg className="pbg-final-lh" viewBox="-80 -226 160 236" aria-hidden="true" focusable="false">
-            <Lighthouse />
-          </svg>
-          <h2 className="pbg-h2 pbg-final-h pbg-r">What could you do with your strengths?</h2>
+          <span className="pbg-final-iris" aria-hidden="true"><img src="/images/pb-logo-iris-192.webp" alt="" width="96" height="96" loading="lazy" /></span>
+          <h2 className="pbg-h2 pbg-final-h pbg-r">
+            <span>Your calling is your superpower.</span> <em>Find it, and follow it.</em>
+          </h2>
           <p className="pbg-final-sub pbg-r">Start for free with PurposeBased.</p>
           <StoreButtons campaign="landing" place="final" className="pbg-stores" />
         </div>
@@ -1655,7 +1628,7 @@ const PBGet: React.FC = () => {
         .pbg-m-b, .pbg-m-e, .pbg-m-g { opacity: calc(var(--mand-op) * .78); }
 
         /* type */
-        .pbg-eyebrow, .pbg-label { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--goldtxt); margin: 0 0 14px; }
+        .pbg-eyebrow, .pbg-label { font-size: 14.500px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #7A5A12; margin: 0 0 14px; }
         .pbg-h1, .pbg-h2, .pbg-h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; color: var(--ink); margin: 0; text-wrap: balance; }
         .pbg-h1 { font-size: clamp(34px, 10.6vw, 62px); line-height: 1.02; letter-spacing: -.014em; }
         .pbg-h1 span, .pbg-h1 em { display: block; }
@@ -1721,18 +1694,6 @@ const PBGet: React.FC = () => {
         .pbg-hero-notes strong, .pbg-hero-notes span { display: block; }
         .pbg-hero-notes strong { font-weight: 600; color: var(--ink); }
 
-        /* the lighthouse drawing */
-        .pbg-lh path, .pbg-lh circle { stroke: var(--lh-ink); stroke-width: 1.25; vector-effect: none; }
-        .pbg-lh-tower { fill: var(--lh-fill); }
-        .pbg-lh-rock { fill: var(--lh-fill); }
-        .pbg-lh-fine path { stroke-width: .7; opacity: .55; }
-        .pbg-lh-amber path { stroke: var(--amber); }
-        .pbg-lh path.pbg-lh-glass { fill: rgba(255,244,214,.55); stroke: var(--amber); }
-        .pbg-lh circle.pbg-lh-lamp { fill: var(--lh-fill); stroke: var(--amber); stroke-width: .9; }
-        .pbg-lh.is-lit circle.pbg-lh-lamp { fill: #FFE08A; }
-        .pbg-lh.is-lit path.pbg-lh-glass { fill: rgba(255,231,160,.9); }
-        .pbg-lh .pbg-lh-roof { fill: var(--amber); stroke: var(--amber); fill-opacity: .16; }
-        .pbg-lh-water path { stroke: var(--amber); stroke-width: 1; opacity: .6; }
 
         /* 2. the career example */
         .pbg-cards { display: grid; gap: 16px; margin-top: 4px; }
@@ -1767,11 +1728,9 @@ const PBGet: React.FC = () => {
         .pbg-card:nth-child(2) .pbg-card-l { animation-delay: -1.300s; }
         .pbg-card-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 27px; line-height: 1.08; color: var(--ink); }
         .pbg-card-task { display: block; font-size: 16px; line-height: 1.5; color: var(--body); }
-        .pbg-card-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 10px 16px; border-radius: 999px; font-size: 16.500px; font-weight: 700; letter-spacing: .01em; color: #0A1628; background: linear-gradient(180deg, #F3DA92, #CDA94F); border: 1px solid #A47A1E; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9); animation: pbg-cta2 2.400s ease-out infinite; transition: background .3s ease, color .3s ease; }
+        .pbg-card-cta { position: relative; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 10px 16px; border-radius: 999px; font-size: 16.500px; font-weight: 700; letter-spacing: .01em; color: #0A1628; background: linear-gradient(180deg, #F3DA92, #CDA94F); border: 1px solid #A47A1E; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9); transition: background .3s ease, color .3s ease; }
         .pbg-card-cta svg { width: 18px; height: 18px; flex: none; }
-        .pbg-card:nth-child(2) .pbg-card-cta { animation-delay: -1.200s; }
-        .pbg-cards.has-pick .pbg-card-cta { animation: none; }
-        @keyframes pbg-cta2 { 0% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9), 0 0 0 0 rgba(214,174,82,.6); } 70%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -10px rgba(164,122,30,.9), 0 0 0 12px rgba(214,174,82,0); } }
+        .pbg .pbg-card:nth-child(2) .pbg-card-cta, .pbg .pbg-card:nth-child(2) .pbg-card-cta::after { animation-delay: -.8s; }
         .pbg-card-tick { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #FFFDF6; background: var(--ink); box-shadow: 0 0 0 3px #F3D98C, 0 8px 18px -6px rgba(10,22,40,.7); transform: scale(0); opacity: 0; transition: transform .45s cubic-bezier(.3,1.700,.5,1), opacity .2s ease; }
         .pbg-card-tick svg { width: 20px; height: 20px; }
         .pbg-card.is-picked { border-color: #B8923A; box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(226,190,100,.55), 0 0 46px -4px rgba(236,200,110,.8), 0 26px 46px -34px rgba(10,22,40,.55); animation: pbg-burst .6s cubic-bezier(.3,1.500,.5,1) both; }
@@ -1829,9 +1788,8 @@ const PBGet: React.FC = () => {
         .pbg-xp-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #D9B45C, #F3D98C 60%, #FFF1BE); box-shadow: 0 0 12px rgba(240,208,120,.9); transition: width .9s cubic-bezier(.2,.8,.2,1); }
         .pbg-xp-bar i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--card); opacity: .9; }
         .pbg-act { margin-top: 10px; min-height: 52px; display: grid; place-items: center; }
-        .pbg .pbg-act-btn { min-height: 52px; padding: 13px 34px; font-size: 16.500px; animation: pbg-cta 2.400s ease-out infinite; }
+        .pbg .pbg-act-btn { min-height: 52px; padding: 13px 34px; font-size: 16.500px; }
         .pbg-act-done { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 23px; color: var(--goldbig); }
-        @keyframes pbg-cta { 0% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 0 rgba(214,174,82,.55); } 70%, 100% { box-shadow: 0 8px 22px -8px rgba(240,212,136,.7), 0 0 0 13px rgba(214,174,82,0); } }
         .pbg-map { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 16px; overflow: hidden; }
         .pbg-map-sea { fill: rgba(140,170,180,.16); }
         .pbg-map-waves path { fill: none; stroke: var(--ink); stroke-width: .8; opacity: .22; stroke-linecap: round; }
@@ -1850,8 +1808,14 @@ const PBGet: React.FC = () => {
         .pbg-map-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17px; font-weight: 600; fill: var(--ink); }
         .pbg-map-label { transition: opacity .5s ease; }
         .pbg-map-label.is-locked { opacity: .5; }
-        .pbg-map-lh { cursor: pointer; outline: none; }
-        .pbg-map-lh:focus-visible rect { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 3 3; }
+        .pbg-map-iris { cursor: pointer; outline: none; }
+        .pbg-map-irisring { fill: var(--card); stroke: var(--ink); stroke-width: 1.200; transition: stroke .8s ease, stroke-width .8s ease; }
+        .pbg-map-irisimg { opacity: .5; filter: grayscale(.85); transition: opacity 1s ease, filter 1s ease; }
+        .pbg-map-iris.is-lit .pbg-map-irisimg { opacity: 1; filter: none; }
+        .pbg-map-iris.is-lit .pbg-map-irisring { stroke: #C99A34; stroke-width: 2.400; }
+        .pbg-map-irisglow { transform-box: fill-box; transform-origin: center; animation: pbg-irisglow 2.800s ease-in-out infinite; }
+        @keyframes pbg-irisglow { 0%, 100% { transform: scale(.9); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+        .pbg-map-iris:focus-visible .pbg-map-irishit { stroke: var(--amber); stroke-width: 1.500; stroke-dasharray: 3 3; }
         .pbg-map-beams { animation: pbg-fadein 1.4s ease both; }
         .pbg-map-rays { animation: pbg-twinkle 3.6s ease-in-out infinite; }
         @keyframes pbg-fadein { from { opacity: 0; } to { opacity: 1; } }
@@ -1919,18 +1883,23 @@ const PBGet: React.FC = () => {
         .pbg-caption { font-size: 15.5px; line-height: 1.6; color: var(--body); text-align: center; text-wrap: balance; }
         .pbg-mas, .pbg-iki { display: block; width: 100%; height: auto; margin: 0 0 16px; color: var(--goldtxt); overflow: visible; }
         .pbg-js .pbg-mas.pbg-r, .pbg-js .pbg-iki.pbg-r { opacity: 1; transform: none; }
-        .pbg-iki-disc { stroke: var(--ink); stroke-width: 1.1; mix-blend-mode: multiply; }
+        .pbg-iki-disc { stroke: var(--ink); stroke-width: 1.1; mix-blend-mode: multiply; stroke-dasharray: 1; stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 1.300s ease var(--d, 0s), fill-opacity 1.200s ease 2.100s; }
         .pbg-iki-dots { fill: none; stroke: var(--ink); stroke-width: .7; stroke-dasharray: 1.5 5; opacity: .45; }
         .pbg-iki-c0 .pbg-iki-disc { fill: rgba(196,168,90,.3); }
         .pbg-iki-c1 .pbg-iki-disc { fill: rgba(184,92,42,.2); }
         .pbg-iki-c2 .pbg-iki-disc { fill: rgba(78,146,128,.24); }
         .pbg-iki-c3 .pbg-iki-disc { fill: rgba(40,70,120,.17); }
-        .pbg-iki-c { transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+        .pbg-iki-c { transition: opacity .7s ease, transform 1.300s cubic-bezier(.2,.8,.2,1); }
+        .pbg-iki.in .pbg-iki-b { animation: pbg-iki-breathe 7s ease-in-out infinite; }
+        @keyframes pbg-iki-breathe { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--bx), var(--by)); } }
+        .pbg-iki-glowc { transform-box: fill-box; transform-origin: center; }
+        .pbg-iki.in .pbg-iki-glowc { animation: pbg-irisglow 3.400s ease-in-out 3.600s infinite; }
         .pbg-iki-label { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17px; font-weight: 600; fill: var(--ink); transition: opacity .8s ease; }
-        .pbg-iki-core { transition: opacity 1s ease 1.3s; }
+        .pbg-iki-core { transition: opacity 1.100s ease 3s; }
         .pbg-iki-rays { animation: pbg-twinkle 4s ease-in-out infinite; color: #A47A1E; }
         .pbg-iki-name { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 26px; font-weight: 700; fill: #0A1628; }
         .pbg-js .pbg-iki.pbg-r:not(.in) .pbg-iki-c { opacity: 0; transform: translate(var(--from)); }
+        .pbg-js .pbg-iki.pbg-r:not(.in) .pbg-iki-disc { stroke-dashoffset: 1; fill-opacity: 0; }
         .pbg-js .pbg-iki.pbg-r:not(.in) .pbg-iki-label, .pbg-js .pbg-iki.pbg-r:not(.in) .pbg-iki-core { opacity: 0; }
         .pbg-bigq { margin: 0; padding: 34px 6px 30px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
         .pbg-bigq svg { display: block; width: 120px; height: 44px; margin: 0 auto 20px; color: var(--amber); }
@@ -1941,16 +1910,16 @@ const PBGet: React.FC = () => {
         .pbg-bigq blockquote { font-size: 31px; }
 
         /* 6. quiz */
-        .pbg-quiz { position: relative; overflow: hidden; margin-top: 6px; padding: 18px 18px 18px; border-radius: 28px; color: #E9E2CE;
+        .pbg-quiz { position: relative; overflow: hidden; margin-top: 6px; padding: 14px 14px 14px; border-radius: 26px; color: #E9E2CE;
           background: radial-gradient(120% 70% at 50% 0, var(--night2), var(--night) 70%); border: 1px solid rgba(196,168,90,.55);
           box-shadow: 0 0 0 5px rgba(196,168,90,.12), 0 34px 60px -34px rgba(10,22,40,.85); }
         .pbg-quiz-art { position: absolute; width: 640px; height: 640px; left: 50%; top: 50%; margin: -320px 0 0 -320px; color: #C4A85A; opacity: .13; pointer-events: none; animation: pbg-breathe 18s ease-in-out infinite; }
         .pbg-quiz > *:not(.pbg-quiz-art) { position: relative; }
-        .pbg-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+        .pbg-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
         .pbg-hud-item { display: flex; flex-direction: column; line-height: 1.1; }
         .pbg-hud-streak { align-items: flex-end; }
         .pbg-hud-k { font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #C4A85A; }
-        .pbg-hud-v { display: inline-flex; align-items: center; gap: 5px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 28px; font-weight: 600; color: #FFF6DC; font-variant-numeric: lining-nums; animation: pbg-bump .4s ease; }
+        .pbg-hud-v { display: inline-flex; align-items: center; gap: 5px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 23px; font-weight: 600; color: #FFF6DC; font-variant-numeric: lining-nums; animation: pbg-bump .4s ease; }
         .pbg-hud-v svg { width: 18px; height: 18px; color: #7F8AA0; transition: color .4s ease; }
         .pbg-hud-streak.is-hot .pbg-hud-v svg { color: #F3C96B; filter: drop-shadow(0 0 5px rgba(243,201,107,.9)); }
         @keyframes pbg-bump { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
@@ -1960,22 +1929,19 @@ const PBGet: React.FC = () => {
         .pbg-pips .is-right { border-color: #F3C96B; background: #F3C96B; box-shadow: 0 0 10px rgba(243,201,107,.8); }
         .pbg-pips .is-wrong { border-color: #D98A5E; background: transparent; position: relative; }
         .pbg-pips .is-wrong::after { content: ''; position: absolute; left: 2px; right: 2px; top: 50%; height: 1.5px; margin-top: -.75px; background: #D98A5E; transform: rotate(-45deg); }
-        .pbg-q { padding-top: 22px; animation: pbg-rise .5s ease both; }
+        .pbg-q { padding-top: 12px; animation: pbg-rise .5s ease both; }
         .pbg-q-k { font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #C4A85A; text-align: center; }
-        .pbg-q-text { margin-top: 10px; min-height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 25px; line-height: 1.2; color: #FFF8E4; text-wrap: balance; }
-        .pbg-bubbles { display: grid; gap: 13px; margin-top: 20px; }
-        .pbg-bubble { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 20px 8px 8px; border-radius: 999px; font: inherit; font-size: 16.5px; line-height: 1.25; text-align: left; color: #FFF8E4; cursor: pointer;
-          background: radial-gradient(120% 160% at 18% 0, rgba(255,255,255,.2), rgba(255,255,255,.05) 55%, rgba(255,255,255,.09)); border: 1px solid rgba(255,246,220,.38);
+        .pbg-q-text { margin-top: 6px; min-height: 70px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 19.500px; line-height: 1.18; color: #FFF8E4; text-wrap: balance; }
+        .pbg-bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .pbg-bubble { position: relative; display: flex; align-items: center; gap: 9px; width: 100%; min-height: 64px; padding: 7px 10px 7px 7px; border-radius: 18px; font: inherit; font-size: 14px; line-height: 1.22; text-align: left; color: #FFF8E4; cursor: pointer;
+          background: radial-gradient(120% 160% at 18% 0, rgba(255,255,255,.2), rgba(255,255,255,.05) 55%, rgba(255,255,255,.09)); border: 1px solid rgba(255,246,220,.42);
           box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 18px -12px rgba(255,236,180,.5), 0 10px 22px -14px rgba(0,0,0,.8);
-          animation: pbg-float 5.2s ease-in-out infinite; transition: background .4s ease, border-color .4s ease, opacity .5s ease, color .4s ease, box-shadow .4s ease; -webkit-tap-highlight-color: transparent; }
-        .pbg-bubble:nth-child(odd) { margin-right: 14px; } .pbg-bubble:nth-child(even) { margin-left: 14px; }
-        @keyframes pbg-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.012); } }
+          transition: background .4s ease, border-color .4s ease, opacity .5s ease, color .4s ease, box-shadow .4s ease; -webkit-tap-highlight-color: transparent; }
         .pbg-bubble:not(:disabled):hover { border-color: #F3C96B; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 4px rgba(243,201,107,.16), 0 10px 22px -14px rgba(0,0,0,.8); }
         .pbg-bubble:not(:disabled):active { transform: scale(.97); animation: none; }
-        .pbg-bubble-l { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 22px; font-weight: 600; color: #0A1628; background: radial-gradient(circle at 34% 28%, #FFF4CC, #E1BB5C 72%); box-shadow: 0 0 0 0 rgba(243,201,107,.6); animation: pbg-ring 2.6s ease-out infinite; animation-delay: inherit; }
+        .pbg-bubble-l { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 17px; font-weight: 600; line-height: 1; color: #0A1628; background: radial-gradient(circle at 34% 28%, #FFF4CC, #E1BB5C 72%); }
         @keyframes pbg-ring { 0% { box-shadow: 0 0 0 0 rgba(243,201,107,.55); } 70%, 100% { box-shadow: 0 0 0 11px rgba(243,201,107,0); } }
         .pbg-bubbles.is-answered .pbg-bubble { animation: none; cursor: default; }
-        .pbg-bubbles.is-answered .pbg-bubble-l { animation: none; }
         .pbg-bubble.is-gold { color: #0A1628; font-weight: 600; border-color: #FFF1BE; background: linear-gradient(180deg, #FBE7A6, #DDB552); box-shadow: 0 0 0 4px rgba(243,201,107,.3), 0 0 44px rgba(243,201,107,.75); animation: pbg-burst .6s cubic-bezier(.3,1.5,.5,1) both; }
         .pbg-bubble.is-gold .pbg-bubble-l { background: #0A1628; color: #F6DE98; }
         .pbg-bubbles.is-answered .pbg-bubble.is-gold { animation: pbg-burst .6s cubic-bezier(.3,1.5,.5,1) both; }
@@ -1989,17 +1955,18 @@ const PBGet: React.FC = () => {
         .pbg-bubble.is-flat { opacity: .38; }
         .pbg-bubbles.is-answered .pbg-bubble.is-flat { animation: pbg-deflate .5s ease both; }
         @keyframes pbg-deflate { to { transform: scale(.94); } }
-        .pbg-pop { position: absolute; inset: -2px; border-radius: 999px; border: 2px solid #FFF1BE; pointer-events: none; animation: pbg-pop .65s ease-out both; }
-        @keyframes pbg-pop { 0% { transform: scale(.96); opacity: 1; } 100% { transform: scale(1.16, 1.6); opacity: 0; } }
+        .pbg-pop { position: absolute; inset: -2px; border-radius: 19px; border: 2px solid #FFF1BE; pointer-events: none; animation: pbg-pop .65s ease-out both; }
+        @keyframes pbg-pop { 0% { transform: scale(.96); opacity: 1; } 100% { transform: scale(1.14, 1.3); opacity: 0; } }
         .pbg-spray { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
         .pbg-spray i { position: absolute; left: 0; top: 0; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 8px #F3C96B; animation: pbg-spray .9s cubic-bezier(.1,.7,.3,1) both; }
         .pbg-spray i:nth-child(3n) { background: #F3C96B; } .pbg-spray i:nth-child(4n) { background: #E58C4E; }
         @keyframes pbg-spray { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
-        .pbg-q-after { min-height: 150px; padding-top: 20px; text-align: center; }
-        .pbg-q-idle { font-size: 13.5px; letter-spacing: .04em; color: #9AA3B2; }
-        .pbg-q-verdict { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 22px; color: #F3C96B; animation: pbg-rise .4s ease both; }
-        .pbg-q-note { margin: 6px 0 18px; font-size: 15.5px; line-height: 1.55; color: #DAD6C8; text-wrap: balance; animation: pbg-rise .5s ease .08s both; }
-        .pbg-q-after .pbg-btn { animation: pbg-rise .5s ease .16s both; }
+        .pbg-q-after { min-height: 128px; padding-top: 14px; text-align: center; }
+        .pbg-q-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .pbg .pbg-q-next { flex: none; min-height: 44px; padding: 10px 22px; font-size: 15px; }
+        .pbg-q-idle { padding-top: 12px; font-size: 13.500px; letter-spacing: .04em; color: #B4BBC8; }
+        .pbg-q-verdict { text-align: left; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 21px; line-height: 1.1; color: #F3C96B; animation: pbg-rise .4s ease both; }
+        .pbg-q-note { margin: 10px 0 0; font-size: 13.500px; line-height: 1.45; color: #E2DED0; text-wrap: pretty; animation: pbg-rise .5s ease .08s both; }
         .pbg-result { padding: 22px 0 4px; text-align: center; animation: pbg-rise .6s ease both; }
         .pbg-result-medal { position: relative; width: 168px; height: 168px; margin: 0 auto 14px; display: grid; place-items: center; }
         .pbg-result-medal svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #F3C96B; opacity: .9; animation: pbg-turn 90s linear infinite; }
@@ -2008,7 +1975,7 @@ const PBGet: React.FC = () => {
         .pbg-result-lead { margin-top: 6px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 25px; line-height: 1.22; color: #FFF1BE; text-wrap: balance; }
         .pbg-result-copy { margin: 18px 0 22px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 22px; line-height: 1.28; color: #FFF8E4; text-wrap: balance; }
         .pbg-quiz .pbsb-soon { color: #C9C5B6; }
-        .pbg-quiz-foot { margin-top: 16px; text-align: center; font-size: 12.5px; color: #9AA3B2; }
+        .pbg-quiz-foot { margin-top: 10px; text-align: center; font-size: 12px; color: #9AA3B2; }
         .pbg-quiz-art { --mw: 1.5; }
 
         /* 7. private and humane */
@@ -2030,20 +1997,24 @@ const PBGet: React.FC = () => {
         .pbg-tier-featured { border-color: var(--gold); background: linear-gradient(145deg, #FFF9E6 0%, #FFF3D2 55%, #FBE7B4 100%); box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(196,168,90,.16), 0 30px 56px -36px rgba(164,122,30,.7); }
         .pbg-tier-art { position: absolute; width: 300px; height: 300px; right: -120px; top: -130px; color: #B08E3A; opacity: .4; animation: pbg-turn 200s linear infinite; pointer-events: none; }
         .pbg-tier-name { position: relative; margin: 0; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 38px; line-height: 1; color: var(--ink); }
-        .pbg-tier-note { position: relative; margin-top: 8px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 21px; color: var(--goldtxt); }
+        .pbg-tier-tag { position: relative; display: inline-block; margin-top: 12px; padding: 5px 15px; border-radius: 999px; font-size: 12.500px; font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; color: #5E440B; background: rgba(240,212,136,.22); border: 1px solid #A47A1E; }
+        .pbg-tier-tag.is-premium { color: #0A1628; background: linear-gradient(180deg, #F6DF9C, #D3AE52); box-shadow: 0 6px 14px -8px rgba(164,122,30,.9); }
+        .pbg-tier-note { position: relative; margin-top: 10px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 21px; color: var(--goldtxt); }
         .pbg-tier-list { position: relative; list-style: none; margin: 14px 0 0; padding: 0; }
         .pbg-tier-list li { padding: 8px 0; font-size: 15px; line-height: 1.35; color: var(--body); border-bottom: 1px solid var(--line); }
         .pbg-tier-list li:last-child { border-bottom: 0; }
-        .pbg-price { margin-top: 26px; text-align: center; }
-        .pbg-price p { font-size: 16.5px; text-wrap: pretty; }
-        .pbg-price .pbg-price-more { margin-top: 14px; }
-        .pbg .pbg-price-more a, .pbg .pbg-faq-a a { color: var(--goldtxt); font-weight: 600; }
-        .pbg-price .pbg-price-fund { margin: 26px auto 0; padding: 22px 6px 0; max-width: 24em; border-top: 1px solid var(--gold); font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 23px; line-height: 1.28; color: var(--ink); text-wrap: balance; }
-        .pbg-mini { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-        .pbg .pbg-mini-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
-        .pbg .pbg-mini-btn:hover { background: var(--ink); color: #FFFDF6; transform: translateY(-2px); }
-        .pbg-mini-btn svg { width: 18px; height: 18px; flex: none; }
-        .pbg-manual { margin-top: 26px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 21px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+        .pbg-after { max-width: 560px; margin: 36px auto 0; text-align: center; }
+        .pbg-after > * + * { margin-top: 24px; }
+        .pbg-after-p { font-size: 16.500px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+        .pbg .pbg-after .pbg-stores { margin-top: 20px; }
+        .pbg-helps { display: grid; gap: 14px; margin-top: 30px; text-align: left; }
+        .pbg-help { padding: 20px 22px 22px; border-radius: 20px; background: var(--card); border: 1px solid rgba(196,168,90,.6); box-shadow: inset 0 1px 0 #fff, 0 24px 44px -36px rgba(10,22,40,.55); }
+        .pbg-help svg { display: block; width: 46px; height: 46px; padding: 2px; border-radius: 50%; color: var(--amber); background: radial-gradient(circle, rgba(196,168,90,.26), rgba(196,168,90,0) 72%); }
+        .pbg-help h3 { margin: 10px 0 6px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 27px; line-height: 1.05; color: var(--ink); }
+        .pbg-help p { font-size: 15.500px; line-height: 1.65; color: var(--body); }
+        .pbg .pbg-help a, .pbg .pbg-faq-a a { color: #7A5A12; font-weight: 700; }
+        .pbg-thanks { margin: 32px auto 0; padding: 26px 6px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 24px; line-height: 1.32; color: var(--ink); text-wrap: balance; }
+        .pbg-manual { margin-top: 26px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 20px; line-height: 1.35; color: var(--goldbig); text-wrap: balance; }
         .pbg-tier-art { --mw: 1.7; }
 
         /* 9. faq */
@@ -2061,7 +2032,10 @@ const PBGet: React.FC = () => {
 
         /* 10. final */
         .pbg-final { padding: 100px 0 70px; text-align: center; }
-        .pbg-final-lh { display: block; width: 92px; height: 136px; margin: 0 auto 18px; overflow: visible; filter: drop-shadow(0 0 26px rgba(244,208,112,.75)); }
+        .pbg-final-iris { position: relative; display: block; width: 96px; height: 96px; margin: 0 auto 22px; border-radius: 50%; }
+        .pbg-final-iris img { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 2px #C99A34, 0 10px 26px -10px rgba(10,22,40,.6); }
+        .pbg-final-iris::before { content: ''; position: absolute; inset: -26px; border-radius: 50%; background: radial-gradient(circle, rgba(238,184,64,.95), rgba(240,196,90,.55) 45%, rgba(243,207,120,0) 70%); animation: pbg-irisglow 3s ease-in-out infinite; }
+        .pbg-final-h span, .pbg-final-h em { display: block; }
         .pbg-final-h { font-size: 44px; line-height: 1.04; }
         .pbg-final .pbg-stores { margin-top: 30px; }
         .pbg-final-h { margin-bottom: 10px; }
@@ -2070,11 +2044,17 @@ const PBGet: React.FC = () => {
         /* 11. references */
         .pbg-refs { position: relative; z-index: 2; padding: 34px 0 30px; border-top: 1px solid var(--line); }
         .pbg-refs p { font-size: 12.5px; line-height: 1.55; color: var(--muted); padding-left: 2em; text-indent: -2em; margin-bottom: 8px; overflow-wrap: anywhere; }
-        .pbg-refs p.pbg-label { padding-left: 0; text-indent: 0; font-size: 11px; color: var(--goldtxt); margin-bottom: 14px; }
+        .pbg-refs p.pbg-label { padding-left: 0; text-indent: 0; font-size: 13px; color: #7A5A12; margin-bottom: 14px; }
         .pbg-refs a { color: inherit; }
         /* the page ends by fading into the footer's own navy (#08182A in PBFooter.tsx), with no edge */
         .pbg-dusk { position: relative; z-index: 3; height: 300px; margin-bottom: -1px; background: linear-gradient(180deg, rgba(253,250,243,0) 0, rgba(243,211,162,.55) 14%, rgba(214,160,128,.8) 30%, #9C7480 44%, #5A4F70 57%, #2C3557 69%, #14233F 80%, #0B1B30 90%, #08182A 100%); }
         @keyframes pbg-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+        /* the pulse: every pressable thing breathes with a gold ring until it has been used */
+        .pbg .pbg-pulse.pbg-pulse { position: relative; animation: pbg-nudge 1.600s ease-in-out infinite; }
+        .pbg .pbg-pulse.pbg-pulse::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; animation: pbg-ringpulse 1.600s ease-out infinite; animation-delay: inherit; }
+        @keyframes pbg-nudge { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.04); } }
+        @keyframes pbg-ringpulse { 0% { box-shadow: 0 0 0 0 rgba(226,168,44,.95), 0 0 14px 2px rgba(240,196,90,.7); } 80%, 100% { box-shadow: 0 0 0 11px rgba(226,168,44,0), 0 0 14px 2px rgba(240,196,90,0); } }
 
         @media (min-width: 700px) {
           .pbg-col-wide { max-width: 1000px; }
@@ -2087,7 +2067,7 @@ const PBGet: React.FC = () => {
           .pbg-reveal { padding: 34px 34px 32px; }
           .pbg-cmp thead th { font-size: 23px; padding: 12px 16px; }
           .pbg-cmp-v td { font-size: 16px; padding: 4px 6px 14px; }
-          .pbg-price, .pbg-manual { max-width: 600px; margin-left: auto; margin-right: auto; }
+          .pbg-helps { grid-template-columns: 1fr 1fr; gap: 16px; }
         }
         @media (min-width: 760px) {
           .pbg { font-size: 18px; --hh: 400px; }
@@ -2118,6 +2098,8 @@ const PBGet: React.FC = () => {
           .pbg *, .pbg *::before, .pbg *::after { animation: none !important; transition: none !important; }
           .pbg-js .pbg-r { opacity: 1; transform: none; }
           .pbg-js .pbg-r:not(.in) [class] { opacity: 1; transform: none; }
+          .pbg .pbg-pulse.pbg-pulse::after { box-shadow: 0 0 0 4px rgba(226,168,44,.55), 0 0 16px 3px rgba(240,196,90,.6); }
+          .pbg-js .pbg-iki.pbg-r .pbg-iki-disc { fill-opacity: 1; stroke-dashoffset: 0; }
         }
       `}</style>
     </div>
