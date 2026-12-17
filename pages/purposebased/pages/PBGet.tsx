@@ -664,15 +664,12 @@ const CareerExample: React.FC = () => {
 
   return (
     <>
-      <h2 className="pbg-h2 pbg-center pbg-r">
-        You love design. <em>But what would you love designing?</em>
-      </h2>
-      <p className="pbg-ask pbg-r">Which one would you keep working on after everyone else went home?</p>
+      <h2 className="pbg-h2 pbg-center pbg-r">Two creative careers. Two very different working lives.</h2>
       <div className="pbg-support pbg-r">
-        <p className="pbg-support-lead">Two creative careers. Two very different working lives.</p>
         <p>Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.</p>
-        <p className="pbg-support-feature">This is one of the app’s features. Pick a career to compare the two, side by side.</p>
+        <p className="pbg-support-feature">This is one of the app’s career comparisons, shown here as an example. Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something. Pick a task to compare the two.</p>
       </div>
+      <p className="pbg-ask pbg-r">Which one would you keep working on after everyone else went home?</p>
       <div className={`pbg-cards${pick ? ' has-pick' : ''}`}>
         {card('architect', 'A', ArtArchitect)}
         {card('designer', 'B', ArtDesigner)}
@@ -1358,27 +1355,8 @@ const PBGet: React.FC = () => {
         </section>
       )}
 
-      {/* 2. THE CAREER EXAMPLE */}
-      <section className="pbg-sec pbg-sec-first">
-        <Bg id="a" cls="pbg-m-a" speed={0.05} />
-        <div className="pbg-col pbg-col-wide">
-          <Ripple />
-          <p className="pbg-label pbg-center">Try it now</p>
-          <CareerExample />
-        </div>
-      </section>
-
-      {/* 2b. STORE ACTION AGAIN (short page only) */}
-      <section className="pbg-only-short pbg-sec pbg-short-cta">
-        <div className="pbg-col pbg-center">
-          <p className="pbg-short-cta-line">See every career like this, then try a small task in the app.</p>
-          <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
-          <p className="pbg-small">Free to start. No account required. Your answers stay on your phone.</p>
-        </div>
-      </section>
-
       {/* 3. THREE BENEFITS */}
-      <section className="pbg-not-short pbg-sec">
+      <section className="pbg-not-short pbg-sec pbg-sec-first">
         <Bg id="b" cls="pbg-m-b" speed={-0.05} motion="back" />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
@@ -1394,6 +1372,25 @@ const PBGet: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 2. THE CAREER EXAMPLE */}
+      <section className="pbg-sec pbg-ex">
+        <Bg id="a" cls="pbg-m-a" speed={0.05} />
+        <div className="pbg-col pbg-col-wide">
+          <Ripple />
+          <p className="pbg-label pbg-center">An example from the app</p>
+          <CareerExample />
+        </div>
+      </section>
+
+      {/* 2b. STORE ACTION AGAIN (short page only) */}
+      <section className="pbg-only-short pbg-sec pbg-short-cta">
+        <div className="pbg-col pbg-center">
+          <p className="pbg-short-cta-line">See every career like this, then try a small task in the app.</p>
+          <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
+          <p className="pbg-small">Free to start. No account required. Your answers stay on your phone.</p>
         </div>
       </section>
 
@@ -1600,7 +1597,7 @@ const PBGet: React.FC = () => {
         .pbg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
         .pbg-col { position: relative; z-index: 2; max-width: 588px; margin: 0 auto; padding: 0 24px; }
         .pbg-sec { position: relative; padding: 72px 0 16px; }
-        .pbg-sec-first { padding-top: 40px; }
+        .pbg-sec-first, :root.pbg-v-short .pbg-ex { padding-top: 40px; }
         .pbg-center { text-align: center; }
 
         /* light on the page: a slow shimmer */
@@ -2076,7 +2073,7 @@ const PBGet: React.FC = () => {
         @media (min-width: 760px) {
           .pbg { font-size: 18px; --hh: 400px; }
           .pbg-sec { padding-top: 100px; }
-          .pbg-sec-first { padding-top: 56px; }
+          .pbg-sec-first, :root.pbg-v-short .pbg-ex { padding-top: 56px; }
           .pbg-h2 { font-size: 42px; }
           .pbg-lead { font-size: 19px; }
           .pbg-ask { font-size: 34px; }
