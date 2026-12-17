@@ -667,7 +667,7 @@ const CareerExample: React.FC = () => {
       <h2 className="pbg-h2 pbg-center pbg-r">Two creative careers. Two very different working lives.</h2>
       <div className="pbg-support pbg-r">
         <p>Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.</p>
-        <p className="pbg-support-feature">This is one of the app’s career comparisons, shown here as an example. Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something. Pick a task to compare the two.</p>
+        <p className="pbg-support-feature">Comparing careers is one of the many things the app does. Here’s an example. Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something. Pick a task to compare the two.</p>
       </div>
       <p className="pbg-ask pbg-r">Which one would you keep working on after everyone else went home?</p>
       <div className={`pbg-cards${pick ? ' has-pick' : ''}`}>
@@ -1375,25 +1375,6 @@ const PBGet: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. THE CAREER EXAMPLE */}
-      <section className="pbg-sec pbg-ex">
-        <Bg id="a" cls="pbg-m-a" speed={0.05} />
-        <div className="pbg-col pbg-col-wide">
-          <Ripple />
-          <p className="pbg-label pbg-center">An example from the app</p>
-          <CareerExample />
-        </div>
-      </section>
-
-      {/* 2b. STORE ACTION AGAIN (short page only) */}
-      <section className="pbg-only-short pbg-sec pbg-short-cta">
-        <div className="pbg-col pbg-center">
-          <p className="pbg-short-cta-line">See every career like this, then try a small task in the app.</p>
-          <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
-          <p className="pbg-small">Free to start. No account required. Your answers stay on your phone.</p>
-        </div>
-      </section>
-
       {/* 4. THE FIVE LEVELS */}
       <section className="pbg-not-short pbg-sec">
         <Bg id="c" cls="pbg-m-c" speed={0.06} />
@@ -1432,6 +1413,25 @@ const PBGet: React.FC = () => {
             </blockquote>
             <figcaption>Hill, Turiano, Mroczek and Burrow, 2016</figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* 2. THE CAREER EXAMPLE */}
+      <section className="pbg-sec pbg-ex">
+        <Bg id="a" cls="pbg-m-a" speed={0.05} />
+        <div className="pbg-col pbg-col-wide">
+          <Ripple />
+          <p className="pbg-label pbg-center">An example from the app</p>
+          <CareerExample />
+        </div>
+      </section>
+
+      {/* 2b. STORE ACTION AGAIN (short page only) */}
+      <section className="pbg-only-short pbg-sec pbg-short-cta">
+        <div className="pbg-col pbg-center">
+          <p className="pbg-short-cta-line">See every career like this, then try a small task in the app.</p>
+          <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
+          <p className="pbg-small">Free to start. No account required. Your answers stay on your phone.</p>
         </div>
       </section>
 
@@ -1698,6 +1698,7 @@ const PBGet: React.FC = () => {
           box-shadow: inset 0 1px 0 #fff, 0 26px 46px -34px rgba(10,22,40,.55); transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease; -webkit-tap-highlight-color: transparent; }
         .pbg-card:hover { transform: translateY(-3px); border-color: var(--gold); }
         .pbg-card:active { transform: scale(.985); }
+        .pbg-card-art svg { display: block; width: 100%; height: auto; max-height: 112px; }
         .pbg-card-art { display: block; border-radius: 21px 21px 0 0; overflow: hidden; background: linear-gradient(180deg, #FFFDF6, #F9F0DA); border-bottom: 1px solid var(--line); }
         .pbg-art { display: block; width: 100%; height: auto; }
         .pbg-art-text text { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 8.500px; letter-spacing: .06em; fill: #8A6A1F; stroke: none; }
