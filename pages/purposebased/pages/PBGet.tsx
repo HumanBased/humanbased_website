@@ -387,7 +387,7 @@ const QUIZ: Q[] = [
 ];
 const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
   { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
-  { q: 'Do I need an account?', a: 'No. There’s no account. Your answers stay on your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us.', open: true },
+  { q: 'Do I need an account?', a: 'No. There’s no account, and you get total privacy. Your answers don’t leave your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us, which we can delete right away if you ask.', open: true },
   { q: 'Is this a personality test?', a: 'It’s much more than that. PurposeBased brings together the principles behind the best-known personality tests, which gives you a map to understand who you are. Then it adds a guide and a GPS: directions that fit you, and small real-world steps to get there. Think of it as the next evolution of the personality test.' },
   { q: 'Which phones does it run on?', a: 'It works on every phone, iPhone or Android, and it was designed for mobile first. A web version is coming too, for anyone who’d rather use it on a computer.' },
   { q: 'Why would I need a tool like this?', a: 'These days many of us are thinking about changing careers, to adapt to the technological revolution, to find more meaning, or because our interests have changed. Either way, it’s worth knowing where your talents could be put to better use, if that means a more successful and meaningful life. Give it a try. Most of the features are free.' },
@@ -667,7 +667,12 @@ const CareerExample: React.FC = () => {
       <h2 className="pbg-h2 pbg-center pbg-r">Two creative careers. Two very different working lives.</h2>
       <div className="pbg-support pbg-r">
         <p>Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.</p>
-        <p className="pbg-support-feature">Comparing careers is one of the many things the app does. Here’s an example. Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something. Pick a task to compare the two.</p>
+        <div className="pbg-support-feature">
+          <p>Comparing careers is one of the many things the app does.</p>
+          <p className="pbg-sf-big">Here’s an example.</p>
+          <p>Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something.</p>
+          <p className="pbg-sf-big">Pick a task to compare the two.</p>
+        </div>
       </div>
       <p className="pbg-ask pbg-r">Which one would you keep working on after everyone else went home?</p>
       <div className={`pbg-cards${pick ? ' has-pick' : ''}`}>
@@ -1403,15 +1408,29 @@ const PBGet: React.FC = () => {
           </div>
           <figure className="pbg-bigq pbg-r">
             <svg viewBox="0 0 120 44" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4,40H116" strokeWidth=".8" opacity=".5" />
-              <path d="M10,34L38,26L62,28L108,6" strokeWidth="1.6" />
-              <path d="M98,6H108V16" strokeWidth="1.6" />
-              {[10, 38, 62].map((x, k) => <circle key={x} cx={x} cy={[34, 26, 28][k]} r="2.6" fill="currentColor" stroke="none" />)}
+              {[16, 38, 60, 82, 104].map((x, k) => (
+                <g key={x} opacity={k === 0 ? 1 : .45}>
+                  <circle cx={x} cy="12" r="6" fill={k === 0 ? 'currentColor' : 'none'} strokeWidth="1.4" />
+                  <path d={`M${x - 10},40C${x - 10},28 ${x + 10},28 ${x + 10},40`} fill={k === 0 ? 'currentColor' : 'none'} strokeWidth="1.4" />
+                </g>
+              ))}
             </svg>
             <blockquote>
-              People with a stronger sense of purpose went on to earn more and build more wealth over nine years.
+              Only 1 in 5 employees worldwide feel engaged at work.
             </blockquote>
-            <figcaption>Hill, Turiano, Mroczek and Burrow, 2016</figcaption>
+            <figcaption>Gallup, State of the Global Workplace, 2026</figcaption>
+          </figure>
+          <figure className="pbg-bigq pbg-bigq-2 pbg-r">
+            <svg viewBox="0 0 120 44" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4,40H116" strokeWidth=".8" opacity=".5" />
+              <path d="M10,10C40,10 50,34 110,34" strokeWidth="1.6" opacity=".5" />
+              <path d="M10,34C40,34 50,10 110,10" strokeWidth="1.6" />
+              <path d="M100,6L110,10L102,17" strokeWidth="1.6" />
+            </svg>
+            <blockquote>
+              Workers can expect 39% of their skills to change or become outdated by 2030.
+            </blockquote>
+            <figcaption>World Economic Forum, Future of Jobs Report, 2025</figcaption>
           </figure>
         </div>
       </section>
@@ -1519,8 +1538,9 @@ const PBGet: React.FC = () => {
               </div>
             </div>
             <p className="pbg-after-p pbg-r">
-              We do this because we’re a social enterprise. Our measure of success is social impact, and in our
-              humanitarian cause of human development, we want PurposeBased to be within everyone’s reach.
+              This is part of our business model as a social enterprise. Our measure of success is social impact, so we do
+              our best to get PurposeBased to as many people as we can. Those who can pay keep the operation running, and
+              that’s what lets us give it to those who can’t.
             </p>
             <blockquote className="pbg-thanks pbg-r">
               When you use our products and services, you’re not only investing in yourself. You’re investing in a greater
@@ -1560,8 +1580,8 @@ const PBGet: React.FC = () => {
         <div className="pbg-col">
           <p className="pbg-label">References</p>
           <p>
-            Hill, P. L., Turiano, N. A., Mroczek, D. K., &amp; Burrow, A. L. (2016). The value of a purposeful life: Sense of
-            purpose predicts greater income and net worth. <i>Journal of Research in Personality, 65</i>, 38-42.
+            Gallup. (2026). <i>State of the global workplace: 2026 report</i>. Gallup, Inc.{' '}
+            <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx</a>
           </p>
           <p>
             Making Caring Common. (2023). <i>On edge: Understanding and preventing young adults’ mental health challenges</i>.
@@ -1575,6 +1595,10 @@ const PBGet: React.FC = () => {
           <p>
             U.S. Bureau of Labor Statistics. (2025). Graphic designers. In <i>Occupational outlook handbook</i>.{' '}
             <a href="https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm</a>
+          </p>
+          <p>
+            World Economic Forum. (2025). <i>The future of jobs report 2025</i>.{' '}
+            <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">https://www.weforum.org/publications/the-future-of-jobs-report-2025/</a>
           </p>
         </div>
       </section>
@@ -1742,6 +1766,9 @@ const PBGet: React.FC = () => {
         .pbg-ask { margin-top: 4px; text-align: center; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 600; font-size: 28px; line-height: 1.16; color: var(--ink); text-wrap: balance; }
         .pbg-support { max-width: 36em; margin: 18px auto 24px; text-align: center; font-size: 17px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
         .pbg-support-lead { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 23px; line-height: 1.2; color: var(--ink); margin-bottom: 8px; text-wrap: balance; }
+        .pbg-support-feature p { margin: 0; font-weight: 500; }
+        .pbg-support-feature p + p { margin-top: 10px; }
+        .pbg-support-feature p.pbg-sf-big { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 25px; font-weight: 700; line-height: 1.15; color: #7A5A12; }
         .pbg-support-feature { margin-top: 16px; padding: 13px 18px; border-radius: 16px; font-weight: 600; color: var(--ink); background: linear-gradient(180deg, rgba(240,212,136,.42), rgba(240,212,136,.2)); border: 1px solid rgba(164,122,30,.55); }
         .pbg-reveal { position: relative; max-width: 760px; margin: 28px auto 0; padding: 26px 18px 26px; border-radius: 24px; background: var(--card); border: 1px solid rgba(196,168,90,.6); box-shadow: inset 0 1px 0 #fff, 0 0 0 5px rgba(196,168,90,.12), 0 34px 60px -42px rgba(10,22,40,.6); text-align: center; animation: pbg-rise .6s ease both; }
         .pbg-reveal > * { animation: pbg-rise .6s ease both; }
@@ -1902,6 +1929,7 @@ const PBGet: React.FC = () => {
         .pbg-bigq { margin: 0; padding: 34px 6px 30px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
         .pbg-bigq svg { display: block; width: 120px; height: 44px; margin: 0 auto 20px; color: var(--amber); }
         .pbg-bigq blockquote { margin: 0; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: 35px; line-height: 1.1; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+        .pbg-bigq-2 { border-top: 0; }
         .pbg-bigq figcaption { margin-top: 18px; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
         .pbg-why-iki .pbg-iki { max-width: 400px; margin: 0 auto 10px; }
         .pbg-bigq { margin-top: 38px; }
