@@ -16,7 +16,13 @@ const APP_SCREEN_CAPTION = 'Inside the app: every career with how well it fits y
 // nav above dawns into the page through the hero image. No tracking scripts, no video.
 
 // TODO(Lui): prices being fine-tuned
-const PRICE_HIGHEST_PER_WEEK = '€4';
+// Student offer (draft, Lui 19 Dec). HOLD: do not publish the dates until Lui confirms the store tests passed.
+// 'lui' = his wording. 'soft' = version that follows the no-urgency rule in facts section 2.
+const STUDENT_CTA_STYLE: 'lui' | 'soft' = 'lui';
+const STUDENT_CTA = {
+  lui: 'So there are absolutely no excuses not to invest in your future. The time is of the essence, and this is a unique opportunity to take the future into your own hands.',
+  soft: 'There is no better moment to invest in your future. Take it into your own hands.',
+};
 
 // ---------- small geometry helpers ----------
 
@@ -386,7 +392,7 @@ const QUIZ: Q[] = [
   },
 ];
 const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
-  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
+  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. Students get the full app free until 31 March. Seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
   { q: 'Do I need an account?', a: 'No. There’s no account, and you get total privacy. Your answers don’t leave your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us, which we can delete right away if you ask.', open: true },
   { q: 'Is this a personality test?', a: 'It’s much more than that. PurposeBased brings together the principles behind the best-known personality tests, which gives you a map to understand who you are. Then it adds a guide and a GPS: directions that fit you, and small real-world steps to get there. Think of it as the next evolution of the personality test.' },
   { q: 'Which phones does it run on?', a: 'It works on every phone, iPhone or Android, and it was designed for mobile first. A web version is coming too, for anyone who’d rather use it on a computer.' },
@@ -1504,10 +1510,20 @@ const PBGet: React.FC = () => {
           <div className="pbg-after">
             <p className="pbg-after-p pbg-r">
               Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. The
-              highest is around {PRICE_HIGHEST_PER_WEEK} a week. Just press your store to see your price.
+              Just press your store to see your price.
             </p>
             <StoreButtons campaign="landing" place="plans" className="pbg-stores" />
             <div className="pbg-helps">
+              <div className="pbg-help pbg-help-wide pbg-r">
+                <svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M-19,-3V-17H-5L19,7L5,21Z" />
+                </svg>
+                <h3>Free for students until 31 March</h3>
+                <p>
+                  Students get the full app free until 31 March. {STUDENT_CTA[STUDENT_CTA_STYLE]}{' '}
+                  <a href="mailto:support@humanbased.org?subject=Student%20code">Email us</a> and we’ll send you your code.
+                </p>
+              </div>
               <div className="pbg-help pbg-r">
                 <svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M-19,-3V-17H-5L19,7L5,21Z" />
@@ -1518,7 +1534,7 @@ const PBGet: React.FC = () => {
                 </svg>
                 <h3>50% off</h3>
                 <p>
-                  Students, seniors and unemployed people get 50% off.{' '}
+                  Seniors and unemployed people get 50% off.{' '}
                   <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">Email us</a> proof of your status
                   and we’ll send you a discount code.
                 </p>
@@ -2036,6 +2052,7 @@ const PBGet: React.FC = () => {
         .pbg-helps { display: grid; gap: 14px; margin-top: 30px; text-align: left; }
         .pbg-help { padding: 20px 22px 22px; border-radius: 20px; background: var(--card); border: 1px solid rgba(196,168,90,.6); box-shadow: inset 0 1px 0 #fff, 0 24px 44px -36px rgba(10,22,40,.55); }
         .pbg-help svg { display: block; width: 46px; height: 46px; padding: 2px; border-radius: 50%; color: var(--amber); background: radial-gradient(circle, rgba(196,168,90,.26), rgba(196,168,90,0) 72%); }
+        .pbg-help-wide { grid-column: 1 / -1; }
         .pbg-help h3 { margin: 10px 0 6px; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 600; font-size: 27px; line-height: 1.05; color: var(--ink); }
         .pbg-help p { font-size: 15.500px; line-height: 1.65; color: var(--body); }
         .pbg .pbg-help a, .pbg .pbg-faq-a a { color: #7A5A12; font-weight: 700; }
