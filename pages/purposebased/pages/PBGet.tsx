@@ -17,12 +17,7 @@ const APP_SCREEN_CAPTION = 'Inside the app: every career with how well it fits y
 
 // TODO(Lui): prices being fine-tuned
 // Student offer (draft, Lui 19 Dec). HOLD: do not publish the dates until Lui confirms the store tests passed.
-// 'lui' = his wording. 'soft' = version that follows the no-urgency rule in facts section 2.
-const STUDENT_CTA_STYLE: 'lui' | 'soft' = 'lui';
-const STUDENT_CTA = {
-  lui: 'So there are absolutely no excuses not to invest in your future. The time is of the essence, and this is a unique opportunity to take the future into your own hands.',
-  soft: 'There is no better moment to invest in your future. Take it into your own hands.',
-};
+const STUDENT_CTA = 'Every week you start earlier is a week you get to use. Take the full app free, get clear on what you’re good at, and walk into your exams knowing where you’re heading.';
 
 // ---------- small geometry helpers ----------
 
@@ -1520,7 +1515,7 @@ const PBGet: React.FC = () => {
                 </svg>
                 <h3>Free for students until 31 March</h3>
                 <p>
-                  Students get the full app free until 31 March. {STUDENT_CTA[STUDENT_CTA_STYLE]}{' '}
+                  Students get the full app free until 31 March. {STUDENT_CTA}{' '}
                   <a href="mailto:support@humanbased.org?subject=Student%20code">Email us</a> and we’ll send you your code.
                 </p>
               </div>
