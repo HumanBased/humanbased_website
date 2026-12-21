@@ -16,7 +16,6 @@ const APP_SCREEN_CAPTION = 'Inside the app: every career with how well it fits y
 // nav above dawns into the page through the hero image. No tracking scripts, no video.
 
 // TODO(Lui): prices being fine-tuned
-const PRICE_HIGHEST_PER_WEEK = '€4';
 
 // ---------- small geometry helpers ----------
 
@@ -386,7 +385,7 @@ const QUIZ: Q[] = [
   },
 ];
 const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
-  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. It’s around ${PRICE_HIGHEST_PER_WEEK} a week, and students, seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
+  { q: 'Is it free?', a: `Mostly, yes. The free plan has more than enough to help you find your purpose. Blissed, the paid plan, adds premium features if you want to dive deeper, and it supports the work we do at HumanBased. You’ll see its price in the store, in your currency. It’s lower in countries with smaller economies, because we think that’s fairer. Students, seniors and unemployed people get 50% off: email us proof of your status and we’ll send you a code.` },
   { q: 'Do I need an account?', a: 'No. There’s no account, and you get total privacy. Your answers don’t leave your phone. We don’t sell anything, and the only thing we see and keep (for 6 months) is the emails you send us, which we can delete right away if you ask.', open: true },
   { q: 'Is this a personality test?', a: 'It’s much more than that. PurposeBased brings together the principles behind the best-known personality tests, which gives you a map to understand who you are. Then it adds a guide and a GPS: directions that fit you, and small real-world steps to get there. Think of it as the next evolution of the personality test.' },
   { q: 'Which phones does it run on?', a: 'It works on every phone, iPhone or Android, and it was designed for mobile first. A web version is coming too, for anyone who’d rather use it on a computer.' },
@@ -1503,8 +1502,8 @@ const PBGet: React.FC = () => {
           </div>
           <div className="pbg-after">
             <p className="pbg-after-p pbg-r">
-              Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. The
-              highest is around {PRICE_HIGHEST_PER_WEEK} a week. Just press your store to see your price.
+              Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it.
+              Just press your store to see your price.
             </p>
             <StoreButtons campaign="landing" place="plans" className="pbg-stores" />
             <div className="pbg-helps">
