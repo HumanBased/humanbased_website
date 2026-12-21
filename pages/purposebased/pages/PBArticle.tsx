@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { usePageSeo } from '../../../hooks/usePageSeo';
+import StoreButtons from '../StoreButtons';
 import {
   PB_ARTICLES,
   findArticle,
@@ -10,6 +11,15 @@ import {
 } from '../../../content/pbArticles';
 
 const ORIGIN = 'https://www.humanbased.org';
+
+// Articles that show the App Store and Google Play badges: the four with the most search impressions
+// (Search Console, 18 Sep to 18 Dec 2026). Draft, preview only until Lui says push.
+const STORE_LINK_SLUGS = [
+  'what-do-i-do-with-my-life',
+  'what-is-purpose-research-definition',
+  'how-to-find-yourself',
+  'meaningful-work-how-to-find-it',
+];
 
 // Minimal inline markup used in article text: **bold**, *italic*, [label](link).
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -66,6 +76,7 @@ const Block: React.FC<{ b: ArticleBlock }> = ({ b }) => {
 const PBArticle: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const article = findArticle(slug);
+  const showStores = !!slug && STORE_LINK_SLUGS.includes(slug);
   const url = `${ORIGIN}/purposebased/articles/${slug ?? ''}`;
 
   usePageSeo({
@@ -101,6 +112,12 @@ const PBArticle: React.FC = () => {
         <p className="pba-kicker"><Link to="/purposebased/articles" className="pba-kicker-link">PurposeBased · Articles</Link></p>
         <h1 className="pba-title">{article.title}</h1>
         <p className="pba-meta">{publishedLabel()} · {readMinutes(article)} minute read</p>
+        {showStores && (
+          <div className="pba-stores">
+            <p className="pba-p pba-stores-line">PurposeBased is free to start on iPhone and Android.</p>
+            <StoreButtons place="article_top" />
+          </div>
+        )}
 
         {article.blocks.map((b, i) => <Block key={i} b={b} />)}
 
@@ -108,6 +125,7 @@ const PBArticle: React.FC = () => {
           <h2 className="pba-take-h">{article.cta.heading}</h2>
           <p className="pba-p">{article.cta.text}</p>
           <p className="pba-p" style={{ marginBottom: 0 }}>{renderInline(article.cta.links)}</p>
+          {showStores && <StoreButtons place="article_bottom" style={{ marginTop: 16 }} />}
         </aside>
 
         <nav className="pba-more" aria-label="Keep reading">
@@ -169,6 +187,8 @@ const PBArticle: React.FC = () => {
         }
         .pba-sources { margin-top: 1.5rem; }
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
+        .pba-stores { margin: 0 0 1.5rem; }
+        .pba-stores-line { margin-bottom: 10px; }
         .pba-take-h { font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 1rem; }
         .pba-link { color: #ffffff; text-decoration: underline; text-decoration-color: rgba(255,200,100,0.55); text-underline-offset: 4px; }
         .pba-link:hover { color: var(--pb-gold); }
