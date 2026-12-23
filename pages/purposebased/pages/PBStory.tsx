@@ -224,11 +224,10 @@ const PBStory: React.FC = () => {
             your purpose, build a legacy.
           </p>
           <p>
-            Along the way there is a journal and a learn section. Everything stays on your phone, and nothing is collected.
-            {/* TODO(Lui): confirm the coach name and timing. It is described as a later version. */}
-            A later version will add the Purpose Coach, a coach trained on purpose, meaningful
-            careers and talent management. The result is not a test score. It is a living picture
-            of who you are and where you might go next.
+            Along the way there is a journal and a learn section. Total privacy: your answers don’t
+            leave your phone, and we don’t sell anything. The only thing we see and keep, for 6
+            months, is the emails you send us, which we can delete right away if you ask. The result
+            is not a test score. It is a living picture of who you are and where you might go next.
           </p>
           <h3 className="pbs-sub">From self-knowledge to fulfillment</h3>
           <p>
