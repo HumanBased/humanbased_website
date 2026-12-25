@@ -3,6 +3,7 @@ import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
 import { deviceOs, readSrc, trackEvent } from '../../../config/storeLinks';
 import { tr, LANG, HTML_LANG } from '../../../config/lang';
+import { trx, brand } from '../../../config/brand';
 
 // One real screen from the app, shown on the short page (?v=short) only.
 // Store screenshot 02 (store-v18, ci-screens branch of purposebased-swift): the Careers screen.
@@ -396,7 +397,7 @@ const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
     q: tr("What if I can’t afford it?"),
     a: (
       <>
-        <a href="mailto:support@humanbased.org?subject=Scholarship%20application">{tr("Write to us")}</a> {tr("with your story. Our scholarship fund gives free premium access to people who need it. We’re a social enterprise, and our measure of success is social impact.")}</>
+        <a href="mailto:support@humanbased.org?subject=Scholarship%20application">{trx("Write to us")}</a> {trx("with your story. Our scholarship fund gives free premium access to people who need it. We’re a social enterprise, and our measure of success is social impact.")}</>
     ),
   },
 ];
@@ -548,9 +549,9 @@ const ArtArchitect: React.FC = () => (
     <g className="pbg-art-text">
       <text x="170" y="193" textAnchor="middle">12.4 m</text>
       <text x="36" y="95" textAnchor="middle" transform="rotate(-90 36 95)">8.2 m</text>
-      <text x="178" y="99" className="pbg-art-room">{tr("kitchen")}</text>
-      <text x="151" y="90" textAnchor="middle" className="pbg-art-room">{tr("bedroom")}</text>
-      <text x="107" y="127" textAnchor="middle" className="pbg-art-room">{tr("living")}</text>
+      <text x="178" y="99" className="pbg-art-room">{trx("kitchen")}</text>
+      <text x="151" y="90" textAnchor="middle" className="pbg-art-room">{trx("bedroom")}</text>
+      <text x="107" y="127" textAnchor="middle" className="pbg-art-room">{trx("living")}</text>
     </g>
   </svg>
 );
@@ -607,7 +608,7 @@ const ArtDesigner: React.FC = () => (
       ))}
     </g>
     <g className="pbg-art-text">
-      <text x="262" y="184" className="pbg-art-aa">{tr("Aa")}</text>
+      <text x="262" y="184" className="pbg-art-aa">{trx("Aa")}</text>
     </g>
     <path d="M292,172H322M292,179H314M292,186H318" stroke={INK} strokeWidth=".7" opacity=".5" />
   </svg>
@@ -661,17 +662,17 @@ const CareerExample: React.FC = () => {
 
   return (
     <>
-      <h2 className="pbg-h2 pbg-center pbg-r">{tr("Two creative careers. Two very different working lives.")}</h2>
+      <h2 className="pbg-h2 pbg-center pbg-r">{trx("Two creative careers. Two very different working lives.")}</h2>
       <div className="pbg-support pbg-r">
-        <p>{tr("Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.")}</p>
+        <p>{trx("Explore the everyday work, entry requirements, earning potential, working environments and possibilities for independent work.")}</p>
         <div className="pbg-support-feature">
-          <p>{tr("Comparing careers is one of the many things the app does.")}</p>
-          <p className="pbg-sf-big">{tr("Here’s an example.")}</p>
-          <p>{tr("Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something.")}</p>
-          <p className="pbg-sf-big">{tr("Pick a task to compare the two.")}</p>
+          <p>{trx("Comparing careers is one of the many things the app does.")}</p>
+          <p className="pbg-sf-big">{trx("Here’s an example.")}</p>
+          <p>{trx("Even in similar fields, the day-to-day can feel very different, and the work that pulls you more tells you something.")}</p>
+          <p className="pbg-sf-big">{trx("Pick a task to compare the two.")}</p>
         </div>
       </div>
-      <p className="pbg-ask pbg-r">{tr("Which one would you keep working on after everyone else went home?")}</p>
+      <p className="pbg-ask pbg-r">{trx("Which one would you keep working on after everyone else went home?")}</p>
       <div className={`pbg-cards${pick ? ' has-pick' : ''}`}>
         {card('architect', 'A', ArtArchitect)}
         {card('designer', 'B', ArtDesigner)}
@@ -679,18 +680,18 @@ const CareerExample: React.FC = () => {
       <div ref={revealRef} aria-live="polite">
         {pick && (
           <div className="pbg-reveal" key={pick}>
-            <p className="pbg-reveal-k">{tr("You picked the")}{' '}{CAREERS[pick].name.toLowerCase()}</p>
+            <p className="pbg-reveal-k">{trx("You picked the")}{' '}{CAREERS[pick].name.toLowerCase()}</p>
             <p className="pbg-reveal-note">{CAREERS[pick].note}</p>
             <p className="pbg-legend" aria-hidden="true">
-              <span><i className="is-good" />{tr("Advantage")}</span>
-              <span><i className="is-trade" />{tr("Trade-off")}</span>
+              <span><i className="is-good" />{trx("Advantage")}</span>
+              <span><i className="is-trade" />{trx("Trade-off")}</span>
             </p>
             <table className="pbg-cmp">
-              <caption>{tr("The two careers, side by side")}</caption>
+              <caption>{trx("The two careers, side by side")}</caption>
               <thead>
                 <tr>
-                  <th scope="col" className={pick === 'architect' ? 'is-pick' : undefined}>{tr("Residential architect")}</th>
-                  <th scope="col" className={pick === 'designer' ? 'is-pick' : undefined}>{tr("Graphic designer")}</th>
+                  <th scope="col" className={pick === 'architect' ? 'is-pick' : undefined}>{trx("Residential architect")}</th>
+                  <th scope="col" className={pick === 'designer' ? 'is-pick' : undefined}>{trx("Graphic designer")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -706,9 +707,9 @@ const CareerExample: React.FC = () => {
               </tbody>
             </table>
             <p className="pbg-cmp-src">
-              {tr("US figures from the Bureau of Labor Statistics, 2025 (median pay, May 2025). Pay is an estimate and varies a lot by country and experience. In the app, each career shows its own estimates.")}</p>
+              {trx("US figures from the Bureau of Labor Statistics, 2025 (median pay, May 2025). Pay is an estimate and varies a lot by country and experience. In the app, each career shows its own estimates.")}</p>
             <p className="pbg-reveal-clue">
-              {tr("Your pick isn’t a verdict. It’s a first clue, and the app helps you test it with a small real task.")}</p>
+              {trx("Your pick isn’t a verdict. It’s a first clue, and the app helps you test it with a small real task.")}</p>
             <StoreButtons campaign="landing" place="example" className="pbg-stores-sm" />
           </div>
         )}
@@ -811,8 +812,8 @@ const Stat: React.FC = () => {
         </p>
       </div>
       <p className="pbg-stat-text">
-        {tr("of young adults in the US said they had little or no purpose or meaning in their lives in the past month.")}</p>
-      <p className="pbg-stat-src">{tr("Making Caring Common, Harvard Graduate School of Education, 2023")}</p>
+        {trx("of young adults in the US said they had little or no purpose or meaning in their lives in the past month.")}</p>
+      <p className="pbg-stat-src">{trx("Making Caring Common, Harvard Graduate School of Education, 2023")}</p>
     </div>
   );
 };
@@ -851,7 +852,7 @@ const LevelMap: React.FC = () => {
   const action = (
     <div className="pbg-act">
       {done ? (
-        <p className="pbg-act-done">{tr("All five lamps lit.")}</p>
+        <p className="pbg-act-done">{trx("All five lamps lit.")}</p>
       ) : (
         <button type="button" className="pbg-btn pbg-btn-gold pbg-act-btn pbg-pulse" onClick={() => tap(lit + 1)}>
           {lit === 4 ? tr("Light the iris") : `Light lamp ${lit + 1}`}
@@ -864,8 +865,8 @@ const LevelMap: React.FC = () => {
     <div className={`pbg-map-card${done ? ' is-done' : ''}`}>
       <div className="pbg-xp">
         <div className="pbg-xp-top">
-          <span>{tr("Path lit")}</span>
-          <span className="pbg-xp-count">{lit} {tr("of 5 lamps")}</span>
+          <span>{trx("Path lit")}</span>
+          <span className="pbg-xp-count">{lit} {trx("of 5 lamps")}</span>
         </div>
         <div className="pbg-xp-bar" role="progressbar" aria-valuemin={0} aria-valuemax={5} aria-valuenow={lit} aria-label={tr("Lamps lit")}>
           <span style={{ width: `${lit * 20}%` }} />
@@ -924,7 +925,7 @@ const LevelMap: React.FC = () => {
           <path key={i} d={d} pathLength={1} className={`pbg-map-path-lit${lit > i ? ' is-on' : ''}`} />
         ))}
         <circle cx="66" cy="271.700" r="4" className="pbg-map-start" />
-        <text x="78" y="275.500" className="pbg-map-you">{tr("You’re here")}</text>
+        <text x="78" y="275.500" className="pbg-map-you">{trx("You’re here")}</text>
 
         {/* the iris on the headland: the fifth level lights it */}
         <g
@@ -991,23 +992,23 @@ const LevelMap: React.FC = () => {
         {lv ? (
           <>
             <div className="pbg-level-img"><img src={lv.img} alt="" loading="lazy" width="800" height="800" /></div>
-            <p className="pbg-level-k">{tr("Level")}{' '}{open} {tr("of 5")}</p>
+            <p className="pbg-level-k">{trx("Level")}{' '}{open} {trx("of 5")}</p>
             <h3 className="pbg-level-name">{lv.name}</h3>
             <p className="pbg-level-body">{lv.body}</p>
             <p className="pbg-level-reward">
               <svg viewBox="-14 -14 28 28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">{BADGES[open - 1]}</svg>
-              <span>{tr("Reward:")}{' '}<strong>{lv.reward}</strong></span>
+              <span>{trx("Reward:")}{' '}<strong>{lv.reward}</strong></span>
             </p>
             {open === 5 && (
               <p className="pbg-level-final">
-                {tr("Five lamps lit, and the iris with them. This is the path the app walks with you, one level at a time.")}</p>
+                {trx("Five lamps lit, and the iris with them. This is the path the app walks with you, one level at a time.")}</p>
             )}
           </>
         ) : (
           <>
-            <p className="pbg-level-k">{tr("Five lamps, one iris")}</p>
-            <h3 className="pbg-level-name">{tr("Light the first lamp to begin.")}</h3>
-            <p className="pbg-level-body">{tr("Each level lights the next stretch of the path and leaves you with a reward.")}</p>
+            <p className="pbg-level-k">{trx("Five lamps, one iris")}</p>
+            <h3 className="pbg-level-name">{trx("Light the first lamp to begin.")}</h3>
+            <p className="pbg-level-body">{trx("Each level lights the next stretch of the path and leaves you with a reward.")}</p>
           </>
         )}
       </div>
@@ -1023,7 +1024,7 @@ const LevelMap: React.FC = () => {
         ))}
       </ol>
       {done && (
-        <button type="button" className="pbg-link-btn" onClick={() => { setLit(0); setOpen(0); }}>{tr("Walk it again")}</button>
+        <button type="button" className="pbg-link-btn" onClick={() => { setLit(0); setOpen(0); }}>{trx("Walk it again")}</button>
       )}
     </div>
   );
@@ -1065,7 +1066,7 @@ const Ikigai: React.FC = () => (
       <g stroke="currentColor" fill="none" strokeLinecap="round" className="pbg-iki-rays">
         {range(24).map((i) => <path key={i} d={i % 2 ? 'M0,-33V-37' : 'M0,-33V-42'} strokeWidth=".9" transform={`translate(200 206) rotate(${15 * i})`} />)}
       </g>
-      <text x="200" y="213" textAnchor="middle" className="pbg-iki-name">{tr("Ikigai")}</text>
+      <text x="200" y="213" textAnchor="middle" className="pbg-iki-name">{trx("Ikigai")}</text>
     </g>
   </svg>
 );
@@ -1133,7 +1134,7 @@ const Quiz: React.FC = () => {
       <Mandala id="e" className="pbg-quiz-art" />
       <div className="pbg-hud">
         <div className="pbg-hud-item">
-          <span className="pbg-hud-k">{tr("Score")}</span>
+          <span className="pbg-hud-k">{trx("Score")}</span>
           <span className="pbg-hud-v" key={`s${score}`}>{score}</span>
         </div>
         <div className="pbg-pips" aria-label={`Question ${Math.min(idx + 1, QUIZ.length)} of ${QUIZ.length}`}>
@@ -1142,7 +1143,7 @@ const Quiz: React.FC = () => {
           ))}
         </div>
         <div className={`pbg-hud-item pbg-hud-streak${streak > 1 ? ' is-hot' : ''}`}>
-          <span className="pbg-hud-k">{tr("Streak")}</span>
+          <span className="pbg-hud-k">{trx("Streak")}</span>
           <span className="pbg-hud-v" key={`k${streak}`}>
             <svg viewBox="-10 -10 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
               <circle r="2.6" fill="currentColor" stroke="none" />
@@ -1155,7 +1156,7 @@ const Quiz: React.FC = () => {
 
       {!done ? (
         <div className="pbg-q" key={idx}>
-          <p className="pbg-q-k">{tr("Question")}{' '}{idx + 1} {tr("of")}{' '}{QUIZ.length}</p>
+          <p className="pbg-q-k">{trx("Question")}{' '}{idx + 1} {trx("of")}{' '}{QUIZ.length}</p>
           <p className="pbg-q-text">{item.q}</p>
           <div className={`pbg-bubbles${choice !== null ? ' is-answered' : ''}`}>
             {item.options.map((o, oi) => {
@@ -1192,7 +1193,7 @@ const Quiz: React.FC = () => {
                 <p className="pbg-q-note">{item.note}</p>
               </>
             ) : (
-              <p className="pbg-q-idle">{tr("Tap an answer.")}</p>
+              <p className="pbg-q-idle">{trx("Tap an answer.")}</p>
             )}
           </div>
         </div>
@@ -1200,17 +1201,17 @@ const Quiz: React.FC = () => {
         <div className="pbg-result">
           <div className="pbg-result-medal">
             <MBurst24 />
-            <span>{score}<small>{tr("of")}{' '}{QUIZ.length}</small></span>
+            <span>{score}<small>{trx("of")}{' '}{QUIZ.length}</small></span>
           </div>
           <p className="pbg-result-lead">
-            {tr("You’re tapping into something many philosophies and traditions have said for centuries: a strong sense of purpose is at the heart of a good life.")}</p>
+            {trx("You’re tapping into something many philosophies and traditions have said for centuries: a strong sense of purpose is at the heart of a good life.")}</p>
           <p className="pbg-result-copy">
-            {tr("Knowing the quotes is easy. Knowing yourself takes a little longer, and that’s what the app’s for.")}</p>
+            {trx("Knowing the quotes is easy. Knowing yourself takes a little longer, and that’s what the app’s for.")}</p>
           <StoreButtons campaign="landing" place="quiz" />
-          <button type="button" className="pbg-link-btn" onClick={again}>{tr("Play again")}</button>
+          <button type="button" className="pbg-link-btn" onClick={again}>{trx("Play again")}</button>
         </div>
       )}
-      <p className="pbg-quiz-foot">{tr("The quiz runs in your browser. Nothing is sent anywhere.")}</p>
+      <p className="pbg-quiz-foot">{trx("The quiz runs in your browser. Nothing is sent anywhere.")}</p>
     </div>
   );
 };
@@ -1225,7 +1226,7 @@ const FaqItem: React.FC<{ q: string; a: React.ReactNode; startOpen?: boolean }> 
           <path d="M-6,0H6" /><path d="M0,-6V6" className="pbg-faq-v" />
         </svg>
       </button>
-      <div className="pbg-faq-a"><div><p>{a}</p></div></div>
+      <div className="pbg-faq-a"><div><p>{typeof a === 'string' ? brand(a) : a}</p></div></div>
     </div>
   );
 };
@@ -1345,14 +1346,14 @@ const PBGet: React.FC = () => {
         </div>
         <div className="pbg-col pbg-hero-col">
           <h1 className="pbg-h1" id="pbg-title">
-            <span>{tr("You have a talent.")}</span> <em>{tr("The world needs it.")}</em>
+            <span>{trx("You have a talent.")}</span> <em>{trx("The world needs it.")}</em>
           </h1>
           <p className="pbg-lead">
-            {tr("Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how the work feels.")}</p>
+            {trx("Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how the work feels.")}</p>
           <StoreButtons campaign="landing" place="hero" className="pbg-stores" />
           <p className="pbg-hero-notes">
-            <strong>{tr("Free to start. No account required.")}</strong>
-            <span>{tr("Your answers stay on your phone.")}</span>
+            <strong>{trx("Free to start. No account required.")}</strong>
+            <span>{trx("Your answers stay on your phone.")}</span>
           </p>
         </div>
       </section>
@@ -1374,7 +1375,7 @@ const PBGet: React.FC = () => {
         <Bg id="b" cls="pbg-m-b" speed={-0.05} motion="back" />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
-          <h2 className="pbg-label pbg-center">{tr("What the app does")}</h2>
+          <h2 className="pbg-label pbg-center">{trx("What the app does")}</h2>
           <div className="pbg-benefits">
             {BENEFITS.map((x, k) => (
               <div key={x.name} className="pbg-benefit pbg-r" style={{ transitionDelay: `${k * 0.12}s` }}>
@@ -1394,10 +1395,10 @@ const PBGet: React.FC = () => {
         <Bg id="c" cls="pbg-m-c" speed={0.06} />
         <div className="pbg-col">
           <Ripple />
-          <p className="pbg-label pbg-center">{tr("The five levels")}</p>
-          <h2 className="pbg-h2 pbg-center pbg-r">{tr("Your path, in five levels")}</h2>
+          <p className="pbg-label pbg-center">{trx("The five levels")}</p>
+          <h2 className="pbg-h2 pbg-center pbg-r">{trx("Your path, in five levels")}</h2>
           <div className="pbg-r"><LevelMap /></div>
-          <p className="pbg-under pbg-r">{tr("One system. Five levels. Start with the first.")}</p>
+          <p className="pbg-under pbg-r">{trx("One system. Five levels. Start with the first.")}</p>
         </div>
       </section>
 
@@ -1405,13 +1406,13 @@ const PBGet: React.FC = () => {
       <section className="pbg-not-short pbg-sec pbg-why">
         <div className="pbg-col pbg-col-wide">
           <Ripple />
-          <h2 className="pbg-label pbg-center">{tr("Why purpose matters")}</h2>
+          <h2 className="pbg-label pbg-center">{trx("Why purpose matters")}</h2>
           <div className="pbg-why-grid">
             <Stat />
             <div className="pbg-why-iki">
               <Ikigai />
               <p className="pbg-caption pbg-r">
-                {tr("The Japanese idea of a reason for being sits where all four meet. PurposeBased helps you find that spot.")}</p>
+                {trx("The Japanese idea of a reason for being sits where all four meet. PurposeBased helps you find that spot.")}</p>
             </div>
           </div>
           <figure className="pbg-bigq pbg-r">
@@ -1424,8 +1425,8 @@ const PBGet: React.FC = () => {
               ))}
             </svg>
             <blockquote>
-              {tr("Only 1 in 5 employees worldwide feel engaged at work.")}</blockquote>
-            <figcaption>{tr("Gallup, State of the Global Workplace, 2026")}</figcaption>
+              {trx("Only 1 in 5 employees worldwide feel engaged at work.")}</blockquote>
+            <figcaption>{trx("Gallup, State of the Global Workplace, 2026")}</figcaption>
           </figure>
           <figure className="pbg-bigq pbg-bigq-2 pbg-r">
             <svg viewBox="0 0 120 44" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
@@ -1435,8 +1436,8 @@ const PBGet: React.FC = () => {
               <path d="M100,6L110,10L102,17" strokeWidth="1.6" />
             </svg>
             <blockquote>
-              {tr("Workers can expect 39% of their skills to change or become outdated by 2030.")}</blockquote>
-            <figcaption>{tr("World Economic Forum, Future of Jobs Report, 2025")}</figcaption>
+              {trx("Workers can expect 39% of their skills to change or become outdated by 2030.")}</blockquote>
+            <figcaption>{trx("World Economic Forum, Future of Jobs Report, 2025")}</figcaption>
           </figure>
         </div>
       </section>
@@ -1446,7 +1447,7 @@ const PBGet: React.FC = () => {
         <Bg id="a" cls="pbg-m-a" speed={0.05} />
         <div className="pbg-col pbg-col-wide">
           <Ripple />
-          <p className="pbg-label pbg-center">{tr("An example from the app")}</p>
+          <p className="pbg-label pbg-center">{trx("An example from the app")}</p>
           <CareerExample />
         </div>
       </section>
@@ -1454,17 +1455,17 @@ const PBGet: React.FC = () => {
       {/* 2b. STORE ACTION AGAIN (short page only) */}
       <section className="pbg-only-short pbg-sec pbg-short-cta">
         <div className="pbg-col pbg-center">
-          <p className="pbg-short-cta-line">{tr("See every career like this, then try a small task in the app.")}</p>
+          <p className="pbg-short-cta-line">{trx("See every career like this, then try a small task in the app.")}</p>
           <StoreButtons campaign="landing" place="short_repeat" style={{ justifyContent: 'center' }} />
-          <p className="pbg-small">{tr("Free to start. No account required. Your answers stay on your phone.")}</p>
+          <p className="pbg-small">{trx("Free to start. No account required. Your answers stay on your phone.")}</p>
         </div>
       </section>
 
       {/* 6. THE QUIZ GAME */}
       <section className="pbg-not-short pbg-sec">
         <div className="pbg-col">
-          <p className="pbg-label">{tr("Play")}</p>
-          <h2 className="pbg-h2 pbg-r">{tr("How well do you know the oldest advice there is?")}</h2>
+          <p className="pbg-label">{trx("Play")}</p>
+          <h2 className="pbg-h2 pbg-r">{trx("How well do you know the oldest advice there is?")}</h2>
           <Quiz />
         </div>
       </section>
@@ -1475,11 +1476,11 @@ const PBGet: React.FC = () => {
         <div className="pbg-col">
           <div className="pbg-plate pbg-r">
             <Shield />
-            <h2 className="pbg-h2">{tr("Totally private. No account.")}</h2>
-            <p className="pbg-plate-lead">{tr("We don’t sell or see your information.")}</p>
+            <h2 className="pbg-h2">{trx("Totally private. No account.")}</h2>
+            <p className="pbg-plate-lead">{trx("We don’t sell or see your information.")}</p>
             <Ripple />
-            <p>{tr("PurposeBased is made by HumanBased, a social enterprise in Copenhagen.")}</p>
-            <p>{tr("Our profit serves the mission: helping people through this technological transition, purposefully.")}</p>
+            <p>{trx("PurposeBased is made by HumanBased, a social enterprise in Copenhagen.")}</p>
+            <p>{trx("Our profit serves the mission: helping people through this technological transition, purposefully.")}</p>
           </div>
         </div>
       </section>
@@ -1488,20 +1489,20 @@ const PBGet: React.FC = () => {
       <section className="pbg-sec">
         <Bg id="c" cls="pbg-m-f" speed={-0.05} />
         <div className="pbg-col pbg-col-mid">
-          <h2 className="pbg-h2 pbg-center pbg-r">{tr("Choose your plan")}</h2>
+          <h2 className="pbg-h2 pbg-center pbg-r">{trx("Choose your plan")}</h2>
           <div className="pbg-tiers">
             <div className="pbg-tier pbg-r">
-              <h3 className="pbg-tier-name">{tr("Based")}</h3>
-              <p className="pbg-tier-tag is-free">{tr("Free, always")}</p>
+              <h3 className="pbg-tier-name">{trx("Based")}</h3>
+              <p className="pbg-tier-tag is-free">{trx("Free, always")}</p>
               <ul className="pbg-tier-list">
                 {[tr("Your purpose sentence"), tr("Reading questions and card summaries"), tr("Browse and compare careers: pay, entry and a typical day"), tr("Your head start for each career, in one line"), tr("Reward ladder"), tr("5 career reactions a day"), tr("One mission at a time"), tr("Lessons and quizzes"), tr("Journal"), tr("Share cards"), tr("Reminders")].map((t) => <li key={t}>{t}</li>)}
               </ul>
             </div>
             <div className="pbg-tier pbg-tier-featured pbg-r">
               <Mandala id="b" className="pbg-tier-art" />
-              <h3 className="pbg-tier-name">{tr("Blissed")}</h3>
-              <p className="pbg-tier-tag is-premium">{tr("Premium")}</p>
-              <p className="pbg-tier-note">{tr("Everything in Based, plus:")}</p>
+              <h3 className="pbg-tier-name">{trx("Blissed")}</h3>
+              <p className="pbg-tier-tag is-premium">{trx("Premium")}</p>
+              <p className="pbg-tier-note">{trx("Everything in Based, plus:")}</p>
               <ul className="pbg-tier-list">
                 {[tr("Weekly review: your week on one page"), tr("Your top five directions"), tr("Fit numbers for every career"), tr("Path stages and an action plan"), tr("A deeper profile"), tr("Day-to-day check"), tr("Several missions at the same time"), tr("No waiting between cards"), tr("Unlimited career reactions, and the careers you ruled out"), tr("Everything the app has learned about you"), tr("Your head start and pull, in detail"), tr("Edit your criteria")].map((t) => <li key={t}>{t}</li>)}
               </ul>
@@ -1509,7 +1510,7 @@ const PBGet: React.FC = () => {
           </div>
           <div className="pbg-after">
             <p className="pbg-after-p pbg-r">
-              {tr("Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. Just press your store to see your price.")}</p>
+              {trx("Prices depend on your country. We’ve made them lower in smaller economies so everyone can afford it. Just press your store to see your price.")}</p>
             <StoreButtons campaign="landing" place="plans" className="pbg-stores" />
             <div className="pbg-helps">
               <div className="pbg-help pbg-r">
@@ -1520,10 +1521,10 @@ const PBGet: React.FC = () => {
                   <circle cx="-2" cy="1" r="2" strokeWidth="1.100" /><circle cx="6" cy="7" r="2" strokeWidth="1.100" />
                   <path d="M-19,-17L-23,-21" strokeDasharray="1.500 2.500" />
                 </svg>
-                <h3>{tr("50% off")}</h3>
+                <h3>{trx("50% off")}</h3>
                 <p>
-                  {tr("Students, seniors and unemployed people get 50% off.")}{' '}
-                  <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">{tr("Email us")}</a> {tr("proof of your status and we’ll send you a discount code.")}</p>
+                  {trx("Students, seniors and unemployed people get 50% off.")}{' '}
+                  <a href="mailto:support@humanbased.org?subject=50%25%20discount%20request">{trx("Email us")}</a> {trx("proof of your status and we’ll send you a discount code.")}</p>
               </div>
               <div className="pbg-help pbg-r">
                 <svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round">
@@ -1531,17 +1532,17 @@ const PBGet: React.FC = () => {
                   <path d="M-15,-2C-11,-3.500 -7,-3 -4,-1.500M-15,4C-11,2.500 -7,3 -4,4.500M4,-1.500C7,-3 11,-3.500 15,-2M4,4.500C7,3 11,2.500 15,4" strokeWidth=".8" opacity=".7" />
                   <path d="M0,-12V-20M-7,-13L-11,-19M7,-13L11,-19" strokeWidth="1.100" />
                 </svg>
-                <h3>{tr("Scholarship")}</h3>
+                <h3>{trx("Scholarship")}</h3>
                 <p>
-                  {tr("Can’t afford it at all?")}{' '}
-                  <a href="mailto:support@humanbased.org?subject=Scholarship%20application">{tr("Write to us")}</a> {tr("with your story and apply for free premium access through our scholarship fund.")}</p>
+                  {trx("Can’t afford it at all?")}{' '}
+                  <a href="mailto:support@humanbased.org?subject=Scholarship%20application">{trx("Write to us")}</a> {trx("with your story and apply for free premium access through our scholarship fund.")}</p>
               </div>
             </div>
             <p className="pbg-after-p pbg-r">
-              {tr("This is part of our business model as a social enterprise. Our measure of success is social impact, so we do our best to get PurposeBased to as many people as we can. Those who can pay keep the operation running, and that’s what lets us give it to those who can’t.")}</p>
+              {trx("This is part of our business model as a social enterprise. Our measure of success is social impact, so we do our best to get PurposeBased to as many people as we can. Those who can pay keep the operation running, and that’s what lets us give it to those who can’t.")}</p>
             <blockquote className="pbg-thanks pbg-r">
-              {tr("When you use our products and services, you’re not only investing in yourself. You’re investing in a greater cause, and indirectly helping other people grow. Thank you for your support.")}</blockquote>
-            <p className="pbg-manual pbg-r">{tr("Every plan comes with a user’s manual, so you get the most out of the app from day one.")}</p>
+              {trx("When you use our products and services, you’re not only investing in yourself. You’re investing in a greater cause, and indirectly helping other people grow. Thank you for your support.")}</blockquote>
+            <p className="pbg-manual pbg-r">{trx("Every plan comes with a user’s manual, so you get the most out of the app from day one.")}</p>
           </div>
         </div>
       </section>
@@ -1550,7 +1551,7 @@ const PBGet: React.FC = () => {
       <section className="pbg-sec">
         <Bg id="d" cls="pbg-m-g" speed={0.05} />
         <div className="pbg-col">
-          <h2 className="pbg-label">{tr("Questions")}</h2>
+          <h2 className="pbg-label">{trx("Questions")}</h2>
           <div className="pbg-faq">
             {FAQ.map((x) => <FaqItem key={x.q} q={x.q} a={x.a} startOpen={x.open === true} />)}
           </div>
@@ -1563,9 +1564,9 @@ const PBGet: React.FC = () => {
         <div className="pbg-col">
           <span className="pbg-final-iris" aria-hidden="true"><img src="/images/pb-logo-iris-192.webp" alt="" width="96" height="96" loading="lazy" /></span>
           <h2 className="pbg-h2 pbg-final-h pbg-r">
-            <span>{tr("Your calling is your superpower.")}</span> <em>{tr("Find it, and follow it.")}</em>
+            <span>{trx("Your calling is your superpower.")}</span> <em>{trx("Find it, and follow it.")}</em>
           </h2>
-          <p className="pbg-final-sub pbg-r">{tr("Start for free with PurposeBased.")}</p>
+          <p className="pbg-final-sub pbg-r">{trx("Start for free with PurposeBased.")}</p>
           <StoreButtons campaign="landing" place="final" className="pbg-stores" />
         </div>
       </section>
@@ -1573,26 +1574,26 @@ const PBGet: React.FC = () => {
       {/* 11. REFERENCES */}
       <section className="pbg-refs">
         <div className="pbg-col">
-          <p className="pbg-label">{tr("References")}</p>
+          <p className="pbg-label">{trx("References")}</p>
           <p>
-            {tr("Gallup. (2026).")}{' '}<i>{tr("State of the global workplace: 2026 report")}</i>{tr(". Gallup, Inc.")}{' '}
-            <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">{tr("https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx")}</a>
+            {trx("Gallup. (2026).")}{' '}<i>{trx("State of the global workplace: 2026 report")}</i>{trx(". Gallup, Inc.")}{' '}
+            <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">{trx("https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx")}</a>
           </p>
           <p>
-            {tr("Making Caring Common. (2023).")}{' '}<i>{tr("On edge: Understanding and preventing young adults’ mental health challenges")}</i>{tr(". Harvard Graduate School of Education.")}{' '}
-            <a href="https://mcc.gse.harvard.edu/reports/on-edge" target="_blank" rel="noopener noreferrer">{tr("https://mcc.gse.harvard.edu/reports/on-edge")}</a>
+            {trx("Making Caring Common. (2023).")}{' '}<i>{trx("On edge: Understanding and preventing young adults’ mental health challenges")}</i>{trx(". Harvard Graduate School of Education.")}{' '}
+            <a href="https://mcc.gse.harvard.edu/reports/on-edge" target="_blank" rel="noopener noreferrer">{trx("https://mcc.gse.harvard.edu/reports/on-edge")}</a>
           </p>
           <p>
-            {tr("U.S. Bureau of Labor Statistics. (2025). Architects. In")}{' '}<i>{tr("Occupational outlook handbook")}</i>.{' '}
-            <a href="https://www.bls.gov/ooh/architecture-and-engineering/architects.htm" target="_blank" rel="noopener noreferrer">{tr("https://www.bls.gov/ooh/architecture-and-engineering/architects.htm")}</a>
+            {trx("U.S. Bureau of Labor Statistics. (2025). Architects. In")}{' '}<i>{trx("Occupational outlook handbook")}</i>.{' '}
+            <a href="https://www.bls.gov/ooh/architecture-and-engineering/architects.htm" target="_blank" rel="noopener noreferrer">{trx("https://www.bls.gov/ooh/architecture-and-engineering/architects.htm")}</a>
           </p>
           <p>
-            {tr("U.S. Bureau of Labor Statistics. (2025). Graphic designers. In")}{' '}<i>{tr("Occupational outlook handbook")}</i>.{' '}
-            <a href="https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm" target="_blank" rel="noopener noreferrer">{tr("https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm")}</a>
+            {trx("U.S. Bureau of Labor Statistics. (2025). Graphic designers. In")}{' '}<i>{trx("Occupational outlook handbook")}</i>.{' '}
+            <a href="https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm" target="_blank" rel="noopener noreferrer">{trx("https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm")}</a>
           </p>
           <p>
-            {tr("World Economic Forum. (2025).")}{' '}<i>{tr("The future of jobs report 2025")}</i>.{' '}
-            <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">{tr("https://www.weforum.org/publications/the-future-of-jobs-report-2025/")}</a>
+            {trx("World Economic Forum. (2025).")}{' '}<i>{trx("The future of jobs report 2025")}</i>.{' '}
+            <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">{trx("https://www.weforum.org/publications/the-future-of-jobs-report-2025/")}</a>
           </p>
         </div>
       </section>

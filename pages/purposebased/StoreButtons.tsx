@@ -3,6 +3,7 @@ import { PLAY_LIVE, PLAY_STORE_URL } from '../../config/site';
 import { appStoreLink, deviceOs, playLink, trackEvent, useCampaign, type Medium } from '../../config/storeLinks';
 import AppStoreBadge from '../../components/AppStoreBadge';
 import { tr } from '../../config/lang';
+import { trx, brand } from '../../config/brand';
 
 // The store badges for the PurposeBased home page. The App Store badge is Apple's own,
 // unedited (public/images/badges/download-on-the-app-store-black.svg). The Google Play
@@ -47,7 +48,7 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; 
           style={{ display: 'inline-block', lineHeight: 0 }}
         >
           {playFailed ? (
-            <span style={{ lineHeight: 1.4 }}>{tr("Get it on Google Play")}</span>
+            <span style={{ lineHeight: 1.4 }}>{trx("Get it on Google Play")}</span>
           ) : (
             <img
               src={PLAY_BADGE}
@@ -60,7 +61,7 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; 
           )}
         </a>
       ) : (
-        <span className="pbsb-soon">{tr("Android: coming soon")}</span>
+        <span className="pbsb-soon">{trx("Android: coming soon")}</span>
       )}
       <style href="pb-store-buttons" precedence="pb">{`
         /* Badges are drawn at 2x the old 54px (Lui: a third smaller than 3x), shrinking on small screens so they never overflow.

@@ -1,3 +1,4 @@
+import { brandNode } from '../../../config/brand';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AppStoreButton from '../../../components/AppStoreButton';
@@ -106,7 +107,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: 'Is it free?',
     a: (
       <p>
-        Yes. Based is free. Blissed is a subscription, from about €10 a month when you pay yearly
+        Yes. <span translate="no">Based</span> is free. <span translate="no">Blissed</span> is a subscription, from about €10 a month when you pay yearly
         (€119.99 a year, which is 44% less than paying €17.99 month by month). Besides the free version
         and all its free features, we set lower prices in countries with smaller economies and lower
         purchasing power, so everyone can afford it. We believe everyone should get to know their
@@ -132,7 +133,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
       <p>
         {APP_LIVE ? (
           <>
-            PurposeBased is a mobile app.{' '}
+            <span translate="no">PurposeBased</span> is a mobile app.{' '}
             <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get it on the App Store</a>
             {PLAY_LIVE && (
               <>
@@ -190,9 +191,9 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <p>
         Yes, anytime. On iPhone, open the Settings app, go to your Apple Account, then
-        Subscriptions, and choose PurposeBased. On Android, open the{' '}
+        Subscriptions, and choose <span translate="no">PurposeBased</span>. On Android, open the{' '}
         <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play subscriptions page</a>{' '}
-        and choose PurposeBased. You keep Blissed until the end of the period you paid for.
+        and choose <span translate="no">PurposeBased</span>. You keep <span translate="no">Blissed</span> until the end of the period you paid for.
       </p>
     ),
   },
@@ -415,9 +416,9 @@ const PBHome: React.FC = () => {
           </h2>
           <div className="pbh-pillars">
             {PILLARS.map((p) => (
-              <div key={p.title} className="pbh-pill">
-                <h3 className="pbh-pill-title">{p.title}</h3>
-                <p className="pbh-pill-body">{p.body}</p>
+              <div key={brandNode(p.title)} className="pbh-pill">
+                <h3 className="pbh-pill-title">{brandNode(p.title)}</h3>
+                <p className="pbh-pill-body">{brandNode(p.body)}</p>
               </div>
             ))}
           </div>
@@ -434,9 +435,9 @@ const PBHome: React.FC = () => {
               <div key={f.n} className={`pbh-frow${i % 2 === 1 ? ' pbh-frow--flip' : ''}`}>
                 <div className="pbh-ftext">
                   <span className="pbh-fnum">{f.n}</span>
-                  <h3 className="pbh-ftitle">{f.title}</h3>
+                  <h3 className="pbh-ftitle">{brandNode(f.title)}</h3>
                   <p className="pbh-body" style={{ fontSize: 15 }}>
-                    {f.body}
+                    {brandNode(f.body)}
                   </p>
                 </div>
                 <div className="pbh-fimg">
@@ -474,7 +475,7 @@ const PBHome: React.FC = () => {
             {/* Tier 1 - Based (free). Lists follow the dev team answers (P-APP1, 2026-10-27).
                 TODO(Lui): polish the wording of the app's own terms (pay ladder, head start, reactions). */}
             <div className="pbh-tier">
-              <h3 className="pbh-tier-name">Based</h3>
+              <h3 className="pbh-tier-name"><span translate="no">Based</span></h3>
               <div className="pbh-price">Free</div>
               <p className="pbh-price-note">Free, always</p>
               <ul className="pbh-list">
@@ -495,10 +496,10 @@ const PBHome: React.FC = () => {
 
             {/* Tier 2 - Blissed (subscription through the App Store) */}
             <div className="pbh-tier pbh-tier--featured">
-              <h3 className="pbh-tier-name">Blissed</h3>
+              <h3 className="pbh-tier-name"><span translate="no">Blissed</span></h3>
               <div className="pbh-price">from €10</div>
               <p className="pbh-price-note">a month, billed yearly at €119.99. Or €17.99 month by month. Prices are lower in countries with smaller economies, so more people can afford it. The App Store shows the price for your country.</p>
-              <p className="pbh-plus-heading">Everything in Based, plus:</p>
+              <p className="pbh-plus-heading">Everything in <span translate="no">Based</span>, plus:</p>
               <ul className="pbh-list">
                 <li>Deeper profile</li>
                 <li>Top five directions</li>
@@ -532,7 +533,7 @@ const PBHome: React.FC = () => {
           </h2>
           <div className="pbh-pill" style={{ marginTop: 36, maxWidth: 720 }}>
             <p className="pbh-pill-body">
-              We believe everyone should know their purpose. That is why Based is free, and why Blissed costs less in countries with smaller economies. We also built a scholarship fund for people who need it. If PurposeBased is out of reach right now, write to us and tell us a little about your situation. We read every message.
+              We believe everyone should know their purpose. That is why <span translate="no">Based</span> is free, and why <span translate="no">Blissed</span> costs less in countries with smaller economies. We also built a scholarship fund for people who need it. If <span translate="no">PurposeBased</span> is out of reach right now, write to us and tell us a little about your situation. We read every message.
             </p>
             <p className="pbh-pill-body" style={{ marginTop: 14 }}>
               We also offer student, senior and unemployed discounts of 50%. With proof of status, we can give you access at half price. We delete the proof once we have confirmed it.
@@ -560,9 +561,9 @@ const PBHome: React.FC = () => {
           </h2>
           <div className="pbh-pillars">
             {DATA_POINTS.map((d) => (
-              <div key={d.title} className="pbh-pill">
-                <h3 className="pbh-pill-title">{d.title}</h3>
-                <p className="pbh-pill-body">{d.body}</p>
+              <div key={brandNode(d.title)} className="pbh-pill">
+                <h3 className="pbh-pill-title">{brandNode(d.title)}</h3>
+                <p className="pbh-pill-body">{brandNode(d.body)}</p>
               </div>
             ))}
           </div>
@@ -585,8 +586,8 @@ const PBHome: React.FC = () => {
           </h2>
           <div className="pbh-faq">
             {FAQ.map((item) => (
-              <details key={item.q} className="pbh-faq-item">
-                <summary className="pbh-faq-q">{item.q}</summary>
+              <details key={brandNode(item.q)} className="pbh-faq-item">
+                <summary className="pbh-faq-q">{brandNode(item.q)}</summary>
                 <div className="pbh-faq-a">{item.a}</div>
               </details>
             ))}
@@ -604,7 +605,7 @@ const PBHome: React.FC = () => {
         <StoreButtons style={{ marginTop: 34, justifyContent: 'center' }} />
         <p className="pbh-founders">
           <Link to={STORY_PATH}>
-            Built by the founding team of HumanBased, a social enterprise in Copenhagen.
+            Built by the founding team of <span translate="no">HumanBased</span>, a social enterprise in Copenhagen.
           </Link>
         </p>
       </section>

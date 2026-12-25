@@ -21,7 +21,7 @@ const PurposeBasedTermsPage: React.FC = () => {
           </div>
 
           <p className="text-sm md:text-base text-white/70 leading-relaxed">
-            These terms apply to your use of PurposeBased, an iPhone and Android app by HumanBased, based in Copenhagen, Denmark. By using the app you agree to them. Please read them carefully.
+            These terms apply to your use of <span translate="no">PurposeBased</span>, an iPhone and Android app by <span translate="no">HumanBased</span>, based in Copenhagen, Denmark. By using the app you agree to them. Please read them carefully.
           </p>
 
           <div className="space-y-10 mt-4">
@@ -30,7 +30,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 1. What the app is
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                PurposeBased helps you understand yourself, explore careers and take small real steps toward work that fits you. It offers reflection, not certainty. It is not medical, psychological, financial or legal advice, and it never decides for you.
+                <span translate="no">PurposeBased</span> helps you understand yourself, explore careers and take small real steps toward work that fits you. It offers reflection, not certainty. It is not medical, psychological, financial or legal advice, and it never decides for you.
               </p>
             </div>
 
@@ -57,13 +57,13 @@ const PurposeBasedTermsPage: React.FC = () => {
                 4. Plans and payment
               </h2>
               <ul className="list-disc pl-6 space-y-2 text-sm md:text-base text-white/60">
-                <li>Based is free. Blissed is a paid subscription sold through the App Store on iPhone and through Google Play on Android.</li>
+                <li><span translate="no">Based</span> is free. <span translate="no">Blissed</span> is a paid subscription sold through the App Store on iPhone and through Google Play on Android.</li>
                 <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
                 <li>The subscription renews automatically at the end of each period unless you cancel at least 24 hours before it renews. Your Apple Account is charged for the renewal within 24 hours before the period ends.</li>
-                <li>You can manage or cancel the subscription in the Settings app on your iPhone, under your Apple Account, then Subscriptions. Cancelling stops the next renewal. You keep Blissed until the current period ends.</li>
+                <li>You can manage or cancel the subscription in the Settings app on your iPhone, under your Apple Account, then Subscriptions. Cancelling stops the next renewal. You keep <span translate="no">Blissed</span> until the current period ends.</li>
                 <li>Prices are shown by Apple in your local currency before you confirm.</li>
-                <li>On Android, Blissed is sold through Google Play and payment is charged to your Google Play account when you confirm the purchase. The subscription renews automatically unless you cancel before it renews.</li>
-                <li>On Android, you can manage or cancel the subscription on the <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">Google Play subscriptions page</a>. Cancelling stops the next renewal. You keep Blissed until the current period ends.</li>
+                <li>On Android, <span translate="no">Blissed</span> is sold through Google Play and payment is charged to your Google Play account when you confirm the purchase. The subscription renews automatically unless you cancel before it renews.</li>
+                <li>On Android, you can manage or cancel the subscription on the <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 underline">Google Play subscriptions page</a>. Cancelling stops the next renewal. You keep <span translate="no">Blissed</span> until the current period ends.</li>
                 <li>On Android, prices are shown by Google Play before you confirm.</li>
               </ul>
             </div>
@@ -91,7 +91,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 7. Fair use
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                Do not copy, resell, reverse engineer or misuse the app or its content. The app, its questions, texts and design belong to HumanBased.
+                Do not copy, resell, reverse engineer or misuse the app or its content. The app, its questions, texts and design belong to <span translate="no">HumanBased</span>.
               </p>
             </div>
 
@@ -118,7 +118,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 10. Apple
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                These terms are between you and HumanBased, not Apple. Apple's Licensed Application End User License Agreement also applies to your use of the app.
+                These terms are between you and <span translate="no">HumanBased</span>, not Apple. Apple's Licensed Application End User License Agreement also applies to your use of the app.
               </p>
             </div>
 
@@ -127,7 +127,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 11. Google Play
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                These terms are between you and HumanBased, not Google. Google Play's own terms also apply to your purchase.
+                These terms are between you and <span translate="no">HumanBased</span>, not Google. Google Play's own terms also apply to your purchase.
               </p>
             </div>
 
@@ -145,7 +145,7 @@ const PurposeBasedTermsPage: React.FC = () => {
                 13. Contact
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                HumanBased, Copenhagen, Denmark. CVR 45 99 85 76. <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a>
+                <span translate="no">HumanBased</span>, Copenhagen, Denmark. CVR 45 99 85 76. <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a>
               </p>
             </div>
 

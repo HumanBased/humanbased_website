@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
           {/* Left column: Logo */}
           <Link to="/" className="flex items-center gap-3 min-w-0 flex-shrink-0">
             <LogoOrb className="h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24 lg:h-20 lg:w-20 xl:h-24 xl:w-24" />
-            <span className="font-semibold text-xl sm:text-2xl lg:text-xl xl:text-2xl tracking-tight">HumanBased</span>
+            <span className="font-semibold text-xl sm:text-2xl lg:text-xl xl:text-2xl tracking-tight"><span translate="no">HumanBased</span></span>
           </Link>
 
           {/* Middle column: standalone primary nav item (desktop) */}

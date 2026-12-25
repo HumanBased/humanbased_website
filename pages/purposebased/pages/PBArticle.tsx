@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
+import { brand } from '../../../config/brand';
 import {
   PB_ARTICLES,
   findArticle,
@@ -26,18 +27,18 @@ const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 export function renderInline(text: string): React.ReactNode[] {
   return text.split(INLINE).map((part, i) => {
     if (!part) return null;
-    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('**')) return <strong key={i}>{brand(part.slice(2, -2))}</strong>;
+    if (part.startsWith('*')) return <em key={i}>{brand(part.slice(1, -1))}</em>;
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (m) {
       const [, label, href] = m;
       return href.startsWith('/') ? (
-        <Link key={i} to={href} className="pba-link">{label}</Link>
+        <Link key={i} to={href} className="pba-link">{brand(label)}</Link>
       ) : (
-        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="pba-link">{label}</a>
+        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="pba-link">{brand(label)}</a>
       );
     }
-    return part;
+    return brand(part);
   });
 }
 
@@ -109,12 +110,12 @@ const PBArticle: React.FC = () => {
   return (
     <article className="pba">
       <div className="pba-content">
-        <p className="pba-kicker"><Link to="/purposebased/articles" className="pba-kicker-link">PurposeBased · Articles</Link></p>
-        <h1 className="pba-title">{article.title}</h1>
+        <p className="pba-kicker"><Link to="/purposebased/articles" className="pba-kicker-link"><span translate="no">PurposeBased</span> · Articles</Link></p>
+        <h1 className="pba-title">{brand(article.title)}</h1>
         <p className="pba-meta">{publishedLabel()} · {readMinutes(article)} minute read</p>
         {showStores && (
           <div className="pba-stores">
-            <p className="pba-p pba-stores-line">PurposeBased is free to start on iPhone and Android.</p>
+            <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
             <StoreButtons place="article_top" />
           </div>
         )}
@@ -122,8 +123,8 @@ const PBArticle: React.FC = () => {
         {article.blocks.map((b, i) => <Block key={i} b={b} />)}
 
         <aside className="pba-cta">
-          <h2 className="pba-take-h">{article.cta.heading}</h2>
-          <p className="pba-p">{article.cta.text}</p>
+          <h2 className="pba-take-h">{brand(article.cta.heading)}</h2>
+          <p className="pba-p">{brand(article.cta.text)}</p>
           <p className="pba-p" style={{ marginBottom: 0 }}>{renderInline(article.cta.links)}</p>
           {showStores && <StoreButtons place="article_bottom" style={{ marginTop: 16 }} />}
         </aside>

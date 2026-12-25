@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
           <div className="space-y-4 max-w-sm">
             <div className="flex items-center gap-3">
               <LogoOrb className="h-16 w-16 sm:h-20 sm:w-20 xl:h-24 xl:w-24" />
-              <span className="font-semibold text-lg sm:text-xl xl:text-2xl tracking-tight text-white">HumanBased</span>
+              <span className="font-semibold text-lg sm:text-xl xl:text-2xl tracking-tight text-white"><span translate="no">HumanBased</span></span>
             </div>
             <p className="text-white/80 text-base leading-relaxed font-light">
               Technology in service of humanity. Human problems meet digital solutions.
@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
         </p>
         
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-bold uppercase tracking-[0.2em] text-white/55">
-          <span className="text-center font-normal">© {BUILD_YEAR} HumanBased. All rights reserved.</span>
+          <span className="text-center font-normal">© {BUILD_YEAR} <span translate="no">HumanBased</span>. All rights reserved.</span>
           <div className="flex gap-10">
             <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} className="uppercase tracking-[0.2em] font-bold cursor-pointer py-2 hover:text-white/80 transition-colors">Cookie Settings</button>
             <span className="cursor-pointer py-2 hover:text-white/80 transition-colors">Accessibility</span>

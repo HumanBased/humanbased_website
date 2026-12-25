@@ -191,7 +191,7 @@ const PBStory: React.FC = () => {
       {/* ============ 5. WHY PURPOSEBASED MATTERS - tinted ============ */}
       <section className="pbs-sec pbs-sec--tint" id="story-product">
         <div className="pbs-wide pbs-head" data-reveal="">
-          <p className="pbs-label">Why PurposeBased Matters</p>
+          <p className="pbs-label">Why <span translate="no">PurposeBased</span> Matters</p>
           <h2 className="pbs-title">The product we built</h2>
         </div>
 
@@ -201,7 +201,7 @@ const PBStory: React.FC = () => {
             gaps in what already exists.
           </p>
           <p>
-            PurposeBased is an iPhone app. Seven short cards build your picture, career directions
+            <span translate="no">PurposeBased</span> is an iPhone app. Seven short cards build your picture, career directions
             grow out of your answers, and missions turn ideas into small real-world tests.
           </p>
           <p>

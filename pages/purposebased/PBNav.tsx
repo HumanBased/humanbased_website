@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import type { PBPage } from './index';
 import PBStoreChooser from './PBStoreChooser';
 import { tr } from '../../config/lang';
+import { trx, brand } from '../../config/brand';
 
 const LINKS: { label: string; page: PBPage; to: string }[] = [
   { label: tr("Home"), page: 'home', to: '/purposebased' },
@@ -54,7 +55,7 @@ const PBNav: React.FC<PBNavProps> = ({ page }) => {
         <div className="pbn-brand">
           <PBStoreChooser />
           <Link to="/purposebased" className="pbn-brand-link" onClick={() => setOpen(false)}>
-            <span className="pb-font-serif pbn-word">{tr("PurposeBased")}</span>
+            <span className="pb-font-serif pbn-word">{trx("PurposeBased")}</span>
           </Link>
         </div>
 

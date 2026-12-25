@@ -1,3 +1,4 @@
+import { brand, brandNode } from '../../../config/brand';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageSeo } from '../../../hooks/usePageSeo';
@@ -233,21 +234,21 @@ const PBPartners: React.FC = () => {
           <hr className="pbp-rule" />
           <p className="pbp-body" style={{ maxWidth: 640 }}>
             Most social media affiliate programs ask you to push low-value products, forced
-            sponsorships, or temporary hype. Partnering with PurposeBased gives you a tangible, deeply
+            sponsorships, or temporary hype. Partnering with <span translate="no">PurposeBased</span> gives you a tangible, deeply
             useful tool to recommend, backed by a social enterprise that reinvests profits into
             society.
           </p>
           <p className="pbp-body" style={{ maxWidth: 640, marginTop: 18 }}>
-            As an official PurposeBased promoter, you earn a commission on every new subscriber you
+            As an official <span translate="no">PurposeBased</span> promoter, you earn a commission on every new subscriber you
             bring in. One commission for each new subscriber, paid once. Not a fixed fee. It grows
             with your audience.
           </p>
 
           <div className="pbp-adv-grid">
             {ADVANTAGES.map((a) => (
-              <div key={a.title} className="pbp-pill">
-                <h3 className="pbp-pill-title">{a.title}</h3>
-                <p className="pbp-pill-body">{a.body}</p>
+              <div key={brandNode(a.title)} className="pbp-pill">
+                <h3 className="pbp-pill-title">{brandNode(a.title)}</h3>
+                <p className="pbp-pill-body">{brandNode(a.body)}</p>
               </div>
             ))}
           </div>
@@ -273,12 +274,12 @@ const PBPartners: React.FC = () => {
             </div>
             {REWARD_ROWS.map((r, i) => (
               <div
-                key={r.sub}
+                key={brandNode(r.sub)}
                 className={`pbp-rrow${i % 2 === 1 ? ' pbp-rrow--alt' : ''}${
                   i === REWARD_ROWS.length - 1 ? ' pbp-rrow--top' : ''
                 }`}
               >
-                <span className="pbp-rrow-sub">{r.sub}</span>
+                <span className="pbp-rrow-sub">{brandNode(r.sub)}</span>
                 <span className="pbp-rrow-rate">{r.rate}</span>
                 <span className="pbp-rrow-earn">{r.earn}</span>
               </div>
@@ -307,10 +308,10 @@ const PBPartners: React.FC = () => {
 
           <div className="pbp-steps">
             {STEPS.map((s, i) => (
-              <div key={s.title} className="pbp-step">
+              <div key={brandNode(s.title)} className="pbp-step">
                 <div className="pbp-step-num">{i + 1}</div>
-                <h3 className="pbp-step-title">{s.title}</h3>
-                <p className="pbp-step-body">{s.body}</p>
+                <h3 className="pbp-step-title">{brandNode(s.title)}</h3>
+                <p className="pbp-step-body">{brandNode(s.body)}</p>
               </div>
             ))}
           </div>
@@ -375,13 +376,13 @@ const PBPartners: React.FC = () => {
               <span className="pbp-track-label">FOR CREATORS, COACHES &amp; INFLUENCERS</span>
               <h3 className="pbp-track-title">Share what you discover.</h3>
               <p className="pbp-body" style={{ fontSize: 15 }}>
-                You have an audience that trusts you. PurposeBased gives you something real to share:
+                You have an audience that trusts you. <span translate="no">PurposeBased</span> gives you something real to share:
                 a tool you have actually used, that does something meaningful. Share your experience,
                 your personal promo code, and earn a commission for every new subscriber.
               </p>
               <ul className="pbp-track-list">
                 {PROMOTER_LIST.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{brandNode(item)}</li>
                 ))}
               </ul>
             </div>
@@ -390,13 +391,13 @@ const PBPartners: React.FC = () => {
               <span className="pbp-track-label">FOR SCHOOLS, COACHES &amp; ORGANIZATIONS</span>
               <h3 className="pbp-track-title">Integrate it into your work.</h3>
               <p className="pbp-body" style={{ fontSize: 15 }}>
-                Integrate PurposeBased into your client sessions, programs, or curriculum. Use the My
+                Integrate <span translate="no">PurposeBased</span> into your client sessions, programs, or curriculum. Use the My
                 People feature for relationship diagnostics. Save hours of baseline work. We handle
                 the billing, you handle the transformation.
               </p>
               <ul className="pbp-track-list">
                 {ORG_LIST.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{brandNode(item)}</li>
                 ))}
               </ul>
             </div>
@@ -406,9 +407,9 @@ const PBPartners: React.FC = () => {
             <p className="pbp-label">What you get</p>
             <div className="pbp-get-grid">
               {PROVIDE_ITEMS.map((item) => (
-                <div key={item.title} className="pbp-get-card">
-                  <h3 className="pbp-get-title">{item.title}</h3>
-                  <p className="pbp-get-body">{item.body}</p>
+                <div key={brandNode(item.title)} className="pbp-get-card">
+                  <h3 className="pbp-get-title">{brandNode(item.title)}</h3>
+                  <p className="pbp-get-body">{brandNode(item.body)}</p>
                 </div>
               ))}
             </div>
@@ -424,7 +425,7 @@ const PBPartners: React.FC = () => {
             {ASK_ITEMS.map((item) => (
               <div key={item} className="pbp-ask-row">
                 <span className="pbp-ask-bullet">✦</span>
-                <span>{item}</span>
+                <span>{brandNode(item)}</span>
               </div>
             ))}
           </div>
@@ -442,19 +443,19 @@ const PBPartners: React.FC = () => {
             {FAQ.map((item, i) => {
               const open = openFaq === i;
               return (
-                <div key={item.q} className="pbp-faq-item">
+                <div key={brandNode(item.q)} className="pbp-faq-item">
                   <button
                     type="button"
                     className="pbp-faq-q"
                     aria-expanded={open}
                     onClick={() => setOpenFaq(open ? null : i)}
                   >
-                    <span>{item.q}</span>
+                    <span>{brandNode(item.q)}</span>
                     <span className="pbp-faq-toggle" aria-hidden="true">
                       {open ? '−' : '+'}
                     </span>
                   </button>
-                  {open && <p className="pbp-faq-a">{item.a}</p>}
+                  {open && <p className="pbp-faq-a">{typeof item.a === 'string' ? brand(item.a) : item.a}</p>}
                 </div>
               );
             })}
@@ -470,7 +471,7 @@ const PBPartners: React.FC = () => {
             <h2 className="pbp-h2">We are building this together.</h2>
             <hr className="pbp-rule" />
             <p className="pbp-body" style={{ maxWidth: 620 }}>
-              When you join, you become an official PurposeBased promoter. That is a real working
+              When you join, you become an official <span translate="no">PurposeBased</span> promoter. That is a real working
               relationship, not a link in a spreadsheet. You get active support from our team, a
               direct channel for feedback that shapes the product, and access to our Marketing
               Training Program to help you share it well.
@@ -604,7 +605,7 @@ const PBPartners: React.FC = () => {
 
             <div className="pbp-field">
               <label className="pbp-field-label" htmlFor="pbp-reason">
-                Why do you want to partner with PurposeBased? (Tell us about your audience and
+                Why do you want to partner with <span translate="no">PurposeBased</span>? (Tell us about your audience and
                 vision)
               </label>
               <textarea

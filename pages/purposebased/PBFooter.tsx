@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SocialHub from '../../components/SocialHub';
 import { BUILD_YEAR, COMPANY_LINE, SUPPORT_EMAIL } from '../../config/site';
 import { tr } from '../../config/lang';
+import { trx, brand } from '../../config/brand';
 
 const PBFooter: React.FC = () => {
   return (
@@ -23,44 +24,44 @@ const PBFooter: React.FC = () => {
               loading="lazy"
               decoding="async"
             />
-            <p className="pbf-wordmark">{tr("PurposeBased")}</p>
+            <p className="pbf-wordmark">{trx("PurposeBased")}</p>
           </div>
 
           <div className="pbf-entity">
-            <span>{tr("By HumanBased")}</span>
-            <span>{tr("A Social Enterprise")}</span>
-            <span>{tr("Copenhagen")}</span>
+            <span>{trx("By HumanBased")}</span>
+            <span>{trx("A Social Enterprise")}</span>
+            <span>{trx("Copenhagen")}</span>
           </div>
         </div>
 
         {/* ---------- CENTER / RIGHT - link columns ---------- */}
         <div className="pbf-links">
           <div className="pbf-col">
-            <div className="pbf-col-head">{tr("Product")}</div>
+            <div className="pbf-col-head">{trx("Product")}</div>
             <Link to="/purposebased" className="pbf-link">
-              {tr("Home")}</Link>
+              {trx("Home")}</Link>
             <Link to="/purposebased/library" className="pbf-link">
-              {tr("Library")}</Link>
+              {trx("Library")}</Link>
             <Link to="/purposebased/how-it-works" className="pbf-link">
-              {tr("How it works")}</Link>
+              {trx("How it works")}</Link>
             <Link to="/purposebased#pricing" className="pbf-link">
-              {tr("Pricing")}</Link>
+              {trx("Pricing")}</Link>
             <Link to="/purposebased#scholarship" className="pbf-link">
-              {tr("Scholarship")}</Link>
+              {trx("Scholarship")}</Link>
             <Link to="/purposebased#features" className="pbf-link">
-              {tr("Features")}</Link>
+              {trx("Features")}</Link>
           </div>
 
           <div className="pbf-col">
-            <div className="pbf-col-head">{tr("Company")}</div>
+            <div className="pbf-col-head">{trx("Company")}</div>
             <Link to="/purposebased/story" className="pbf-link">
-              {tr("Story")}</Link>
+              {trx("Story")}</Link>
             <Link to="/purposebased/partners" className="pbf-link">
-              {tr("Partners")}</Link>
+              {trx("Partners")}</Link>
             <a href="https://www.humanbased.org" target="_blank" rel="noopener noreferrer" className="pbf-link">
-              {tr("HumanBased")}</a>
+              {trx("HumanBased")}</a>
             <Link to="/about" className="pbf-link">
-              {tr("About")}</Link>
+              {trx("About")}</Link>
           </div>
         </div>
 
@@ -73,15 +74,15 @@ const PBFooter: React.FC = () => {
       <div className="pbf-legal">
         <div className="pbf-legal-links">
           <Link to="/apps/purposebased/privacy" className="pbf-legal-link">
-            {tr("Privacy policy")}</Link>
+            {trx("Privacy policy")}</Link>
           <Link to="/apps/purposebased/terms" className="pbf-legal-link">
-            {tr("Terms")}</Link>
+            {trx("Terms")}</Link>
           <Link to="/apps/purposebased/support" className="pbf-legal-link">
-            {tr("Support")}</Link>
+            {trx("Support")}</Link>
           <Link to="/apps/purposebased/delete-account" className="pbf-legal-link">
-            {tr("Delete account")}</Link>
+            {trx("Delete account")}</Link>
           <Link to="/apps/purposebased/delete-data" className="pbf-legal-link">
-            {tr("Delete data")}</Link>
+            {trx("Delete data")}</Link>
         </div>
         <p className="pbf-company">
           {COMPANY_LINE} ·{' '}
@@ -90,8 +91,8 @@ const PBFooter: React.FC = () => {
           </a>
         </p>
         <div className="pbf-legal-row">
-          <span>© {BUILD_YEAR} {tr("HumanBased")}</span>
-          <span>{tr("Coding for humanity")}</span>
+          <span>© {BUILD_YEAR} {trx("HumanBased")}</span>
+          <span>{trx("Coding for humanity")}</span>
         </div>
       </div>
 

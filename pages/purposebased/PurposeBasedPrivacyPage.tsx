@@ -21,7 +21,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
           </div>
 
           <div className="space-y-1 text-sm md:text-base text-white/70 leading-relaxed">
-            <p>App: PurposeBased (iPhone and Android). Provider: HumanBased, Copenhagen, Denmark. CVR 45 99 85 76.</p>
+            <p>App: <span translate="no">PurposeBased</span> (iPhone and Android). Provider: <span translate="no">HumanBased</span>, Copenhagen, Denmark. CVR 45 99 85 76.</p>
             <p>Contact: <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a></p>
           </div>
 
@@ -50,8 +50,8 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 The few things that touch the internet, and what they carry
               </h2>
               <ol className="list-decimal pl-6 space-y-3 text-sm md:text-base text-white/60">
-                <li><strong className="text-white/80">Purchases.</strong> Blissed is bought through Apple on iPhone and through Google Play on Android. Apple or Google handles the payment and tells your phone whether your plan is active. We never see your name or your card details.</li>
-                <li><strong className="text-white/80">The update check.</strong> On iPhone, once a day the app asks Apple's App Store whether a newer version of PurposeBased exists. On Android, Google Play tells the app. The question only names the app. Nothing about you is in it. Like any internet connection, Apple or Google sees your phone's network address. On iPhone you can turn the check off in Settings.</li>
+                <li><strong className="text-white/80">Purchases.</strong> <span translate="no">Blissed</span> is bought through Apple on iPhone and through Google Play on Android. Apple or Google handles the payment and tells your phone whether your plan is active. We never see your name or your card details.</li>
+                <li><strong className="text-white/80">The update check.</strong> On iPhone, once a day the app asks Apple's App Store whether a newer version of <span translate="no">PurposeBased</span> exists. On Android, Google Play tells the app. The question only names the app. Nothing about you is in it. Like any internet connection, Apple or Google sees your phone's network address. On iPhone you can turn the check off in Settings.</li>
                 <li><strong className="text-white/80">Calendar, if you turn it on.</strong> A planned day is added to your phone's calendar. Depending on your calendar settings it can sync to iCloud, Google or a work account, under their privacy rules. Deleting your data in the app cannot remove those events.</li>
                 <li><strong className="text-white/80">Emails you choose to send us.</strong> Feedback opens your own mail app, so you see exactly what is sent. We keep the conversation to help you.</li>
               </ol>
@@ -73,7 +73,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 Who is responsible
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                HumanBased, a social enterprise in Copenhagen, Denmark. Write to <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a> about anything here. We apply the GDPR to everyone, wherever you live.
+                <span translate="no">HumanBased</span>, a social enterprise in Copenhagen, Denmark. Write to <a href="mailto:support@humanbased.org" className="text-amber-400 hover:text-amber-300 underline">support@humanbased.org</a> about anything here. We apply the GDPR to everyone, wherever you live.
               </p>
             </div>
             <div>
@@ -108,7 +108,7 @@ const PurposeBasedPrivacyPage: React.FC = () => {
                 Children
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                PurposeBased is for people aged 16 and over.
+                <span translate="no">PurposeBased</span> is for people aged 16 and over.
               </p>
             </div>
             <div>

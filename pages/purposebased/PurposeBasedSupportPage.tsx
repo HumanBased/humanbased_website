@@ -23,7 +23,7 @@ const PurposeBasedSupportPage: React.FC = () => {
           </div>
 
           <p className="text-sm md:text-base text-white/70 leading-relaxed">
-            PurposeBased by HumanBased. Write to{' '}
+            <span translate="no">PurposeBased</span> by <span translate="no">HumanBased</span>. Write to{' '}
             <a
               href="mailto:support@humanbased.org"
               className="text-amber-400 hover:text-amber-300 underline"
@@ -36,16 +36,16 @@ const PurposeBasedSupportPage: React.FC = () => {
           <div className="space-y-10 mt-4">
             <div>
               <h2 className="font-serif text-xl md:text-2xl font-medium tracking-tight mb-3 text-white/90">
-                How do I cancel Blissed?
+                How do I cancel <span translate="no">Blissed</span>?
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                On your iPhone, open the Settings app, tap your name (your Apple Account), then Subscriptions, and choose PurposeBased. You keep Blissed until the end of the period you paid for.
+                On your iPhone, open the Settings app, tap your name (your Apple Account), then Subscriptions, and choose <span translate="no">PurposeBased</span>. You keep <span translate="no">Blissed</span> until the end of the period you paid for.
               </p>
             </div>
 
             <div>
               <h2 className="font-serif text-xl md:text-2xl font-medium tracking-tight mb-3 text-white/90">
-                I bought Blissed but the app shows Based.
+                I bought <span translate="no">Blissed</span> but the app shows <span translate="no">Based</span>.
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
                 Open the app, then Settings, then Restore purchases. Make sure you are signed in to the same Apple Account you used to buy.
@@ -93,7 +93,7 @@ const PurposeBasedSupportPage: React.FC = () => {
                 Is this professional advice?
               </h2>
               <p className="text-sm md:text-base text-white/60 leading-relaxed">
-                No. PurposeBased is a tool for reflection and small real steps. If you are struggling, please contact a professional or your local emergency number.
+                No. <span translate="no">PurposeBased</span> is a tool for reflection and small real steps. If you are struggling, please contact a professional or your local emergency number.
               </p>
             </div>
 

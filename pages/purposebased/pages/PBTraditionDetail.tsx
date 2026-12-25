@@ -242,7 +242,7 @@ const PBTraditionDetail: React.FC = () => {
               ))}
             <li>
               <Link to="/purposebased/how-it-works" className="pbtd-more-link">
-                How PurposeBased works
+                How <span translate="no">PurposeBased</span> works
               </Link>
             </li>
           </ul>
