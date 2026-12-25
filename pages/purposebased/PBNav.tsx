@@ -3,13 +3,14 @@ import { onMotionFrame } from '../../components/motion/engine';
 import { Link } from 'react-router-dom';
 import type { PBPage } from './index';
 import PBStoreChooser from './PBStoreChooser';
+import { tr } from '../../config/lang';
 
 const LINKS: { label: string; page: PBPage; to: string }[] = [
-  { label: 'Home', page: 'home', to: '/purposebased' },
-  { label: 'Story', page: 'story', to: '/purposebased/story' },
-  { label: 'How It Works', page: 'how-it-works', to: '/purposebased/how-it-works' },
-  { label: 'Library', page: 'library', to: '/purposebased/library' },
-  { label: 'Partners', page: 'partners', to: '/purposebased/partners' },
+  { label: tr("Home"), page: 'home', to: '/purposebased' },
+  { label: tr("Story"), page: 'story', to: '/purposebased/story' },
+  { label: tr("How It Works"), page: 'how-it-works', to: '/purposebased/how-it-works' },
+  { label: tr("Library"), page: 'library', to: '/purposebased/library' },
+  { label: tr("Partners"), page: 'partners', to: '/purposebased/partners' },
 ];
 
 interface PBNavProps {
@@ -53,7 +54,7 @@ const PBNav: React.FC<PBNavProps> = ({ page }) => {
         <div className="pbn-brand">
           <PBStoreChooser />
           <Link to="/purposebased" className="pbn-brand-link" onClick={() => setOpen(false)}>
-            <span className="pb-font-serif pbn-word">PurposeBased</span>
+            <span className="pb-font-serif pbn-word">{tr("PurposeBased")}</span>
           </Link>
         </div>
 
@@ -62,7 +63,7 @@ const PBNav: React.FC<PBNavProps> = ({ page }) => {
         <button
           type="button"
           className="pbn-burger"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? tr("Close menu") : tr("Open menu")}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >

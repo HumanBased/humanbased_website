@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SocialHub from '../../components/SocialHub';
 import { BUILD_YEAR, COMPANY_LINE, SUPPORT_EMAIL } from '../../config/site';
+import { tr } from '../../config/lang';
 
 const PBFooter: React.FC = () => {
   return (
@@ -12,7 +13,7 @@ const PBFooter: React.FC = () => {
           <div className="pbf-brand">
             <img
               src="/images/pb-logo-iris-192.webp"
-              alt="PurposeBased"
+              alt={tr("PurposeBased")}
               className="pbf-mark"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
@@ -22,54 +23,44 @@ const PBFooter: React.FC = () => {
               loading="lazy"
               decoding="async"
             />
-            <p className="pbf-wordmark">PurposeBased</p>
+            <p className="pbf-wordmark">{tr("PurposeBased")}</p>
           </div>
 
           <div className="pbf-entity">
-            <span>By HumanBased</span>
-            <span>A Social Enterprise</span>
-            <span>Copenhagen</span>
+            <span>{tr("By HumanBased")}</span>
+            <span>{tr("A Social Enterprise")}</span>
+            <span>{tr("Copenhagen")}</span>
           </div>
         </div>
 
         {/* ---------- CENTER / RIGHT - link columns ---------- */}
         <div className="pbf-links">
           <div className="pbf-col">
-            <div className="pbf-col-head">Product</div>
+            <div className="pbf-col-head">{tr("Product")}</div>
             <Link to="/purposebased" className="pbf-link">
-              Home
-            </Link>
+              {tr("Home")}</Link>
             <Link to="/purposebased/library" className="pbf-link">
-              Library
-            </Link>
+              {tr("Library")}</Link>
             <Link to="/purposebased/how-it-works" className="pbf-link">
-              How it works
-            </Link>
+              {tr("How it works")}</Link>
             <Link to="/purposebased#pricing" className="pbf-link">
-              Pricing
-            </Link>
+              {tr("Pricing")}</Link>
             <Link to="/purposebased#scholarship" className="pbf-link">
-              Scholarship
-            </Link>
+              {tr("Scholarship")}</Link>
             <Link to="/purposebased#features" className="pbf-link">
-              Features
-            </Link>
+              {tr("Features")}</Link>
           </div>
 
           <div className="pbf-col">
-            <div className="pbf-col-head">Company</div>
+            <div className="pbf-col-head">{tr("Company")}</div>
             <Link to="/purposebased/story" className="pbf-link">
-              Story
-            </Link>
+              {tr("Story")}</Link>
             <Link to="/purposebased/partners" className="pbf-link">
-              Partners
-            </Link>
+              {tr("Partners")}</Link>
             <a href="https://www.humanbased.org" target="_blank" rel="noopener noreferrer" className="pbf-link">
-              HumanBased
-            </a>
+              {tr("HumanBased")}</a>
             <Link to="/about" className="pbf-link">
-              About
-            </Link>
+              {tr("About")}</Link>
           </div>
         </div>
 
@@ -82,20 +73,15 @@ const PBFooter: React.FC = () => {
       <div className="pbf-legal">
         <div className="pbf-legal-links">
           <Link to="/apps/purposebased/privacy" className="pbf-legal-link">
-            Privacy policy
-          </Link>
+            {tr("Privacy policy")}</Link>
           <Link to="/apps/purposebased/terms" className="pbf-legal-link">
-            Terms
-          </Link>
+            {tr("Terms")}</Link>
           <Link to="/apps/purposebased/support" className="pbf-legal-link">
-            Support
-          </Link>
+            {tr("Support")}</Link>
           <Link to="/apps/purposebased/delete-account" className="pbf-legal-link">
-            Delete account
-          </Link>
+            {tr("Delete account")}</Link>
           <Link to="/apps/purposebased/delete-data" className="pbf-legal-link">
-            Delete data
-          </Link>
+            {tr("Delete data")}</Link>
         </div>
         <p className="pbf-company">
           {COMPANY_LINE} ·{' '}
@@ -104,8 +90,8 @@ const PBFooter: React.FC = () => {
           </a>
         </p>
         <div className="pbf-legal-row">
-          <span>© {BUILD_YEAR} HumanBased</span>
-          <span>Coding for humanity</span>
+          <span>© {BUILD_YEAR} {tr("HumanBased")}</span>
+          <span>{tr("Coding for humanity")}</span>
         </div>
       </div>
 
