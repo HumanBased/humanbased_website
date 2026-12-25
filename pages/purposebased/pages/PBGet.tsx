@@ -1241,6 +1241,14 @@ const PBGet: React.FC = () => {
     robots: 'noindex,follow',
   });
 
+  // Visitors whose browser is set to Portuguese get a quiet link to the Portuguese page (never an automatic redirect).
+  const [ptHref, setPtHref] = useState<string | null>(null);
+  useEffect(() => {
+    if (LANG !== 'en') return;
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    if (langs.some((l) => /^pt\b/i.test(l))) setPtHref(`/pt/purposebased/get${window.location.search}`);
+  }, []);
+
   // Tells the browser which language this page is in, so its translator offers translation only to
   // visitors who read another language (and not on a page that is already in their own).
   useEffect(() => {
@@ -1322,6 +1330,11 @@ const PBGet: React.FC = () => {
       <link rel="preload" as="image" href="/images/purposebased/hero-bg.webp" fetchPriority="high" />
       <MandalaDefs />
       <div className="pbg-shimmer" aria-hidden="true" />
+      {ptHref && (
+        <p lang="pt-PT" translate="no" style={{ margin: 0, padding: '8px 16px', textAlign: 'center', fontSize: 14, background: '#FDFAF3', color: '#0A1628' }}>
+          <a href={ptHref} style={{ color: '#7A5A12', fontWeight: 700 }}>Também disponível em português</a>
+        </p>
+      )}
 
       {/* 1. HERO */}
       <section className="pbg-hero" aria-labelledby="pbg-title">
