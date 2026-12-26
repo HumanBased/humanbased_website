@@ -190,6 +190,7 @@ const PBArticle: React.FC = () => {
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
         .pba-stores { margin: 0 0 1.5rem; }
         .pba-stores-line { margin-bottom: 10px; }
+        .pba-stores .pbsb-row, .pba-cta .pbsb-row { --bh: clamp(38px, 11vw, 46px); flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-self: auto; width: auto; gap: 14px; }
         .pba-take-h { font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 1rem; }
         .pba-link { color: #ffffff; text-decoration: underline; text-decoration-color: rgba(255,200,100,0.55); text-underline-offset: 4px; }
         .pba-link:hover { color: var(--pb-gold); }
