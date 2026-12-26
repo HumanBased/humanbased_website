@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
+import { brandNode } from '../../../config/brand';
 
 // PurposeBased users' manual (/purposebased/manual).
 // Mobile first: a sticky contents bar on phones, a sticky contents list on wide screens,
@@ -232,7 +233,7 @@ const PBManual: React.FC = () => {
           Find what you're good at. <em>Then try it for real.</em>
         </h1>
         <p className="pbm-lead">
-          PurposeBased helps you find what you're good at, see which directions fit you, and try them in small, real
+          <span translate="no">PurposeBased</span> helps you find what you're good at, see which directions fit you, and try them in small, real
           steps. A few minutes a day is enough, and everything you enter stays on your phone.
         </p>
         <ul className="pbm-facts">
@@ -278,8 +279,8 @@ const PBManual: React.FC = () => {
                 <li key={t}>
                   <span className="pbm-does-n">{i + 1}</span>
                   <div>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
+                    <h3>{brandNode(t)}</h3>
+                    <p>{brandNode(d)}</p>
                   </div>
                 </li>
               ))}
@@ -289,19 +290,19 @@ const PBManual: React.FC = () => {
             <div className="pbm-plans">
               <div className="pbm-plan">
                 <p className="pbm-plan-tag">Free</p>
-                <h4>Based</h4>
+                <h4><span translate="no">Based</span></h4>
                 <p>Enough to start and to find your first directions.</p>
               </div>
               <div className="pbm-plan pbm-plan--gold">
                 <p className="pbm-plan-tag">The full app</p>
-                <h4>Blissed</h4>
+                <h4><span translate="no">Blissed</span></h4>
                 <p>
                   No waiting between cards, no daily limit on career swipes, several missions at a time, the full list
                   of suggestions, fit numbers and your deeper Profile.
                 </p>
               </div>
             </div>
-            <p className="pbm-small">PurposeBased is for people 16 and over.</p>
+            <p className="pbm-small"><span translate="no">PurposeBased</span> is for people 16 and over.</p>
           </section>
 
           {/* ---------- 2. First minutes ---------- */}
@@ -378,7 +379,7 @@ const PBManual: React.FC = () => {
             <div className="pbm-call">
               <p className="pbm-call-t">Good to know</p>
               <p>
-                On Based you can keep five yes or maybe answers a day, and 15 favourite careers at a time. Blissed has
+                On <span translate="no">Based</span> you can keep five yes or maybe answers a day, and 15 favourite careers at a time. <span translate="no">Blissed</span> has
                 no daily limit and keeps 30.
               </p>
             </div>
@@ -408,8 +409,8 @@ const PBManual: React.FC = () => {
                   <div className="pbm-tab-text">
                     <p className="pbm-tab-n">Tab {i + 1} of 5</p>
                     <h3>{t.name}</h3>
-                    <p className="pbm-tab-line">{t.line}</p>
-                    <p>{t.text}</p>
+                    <p className="pbm-tab-line">{brandNode(t.line)}</p>
+                    <p>{brandNode(t.text)}</p>
                   </div>
                 </article>
               ))}
@@ -431,7 +432,7 @@ const PBManual: React.FC = () => {
                   </p>
                   <p>
                     Your first cards open one after the other. After that, a short wait comes before the next one.
-                    Blissed opens it right away.
+                    <span translate="no">Blissed</span> opens it right away.
                   </p>
                 </div>
                 <div className="pbm-feat-shots">
@@ -467,7 +468,7 @@ const PBManual: React.FC = () => {
                   </p>
                   <p>
                     You choose a day, and the app can remind you. Afterwards you note how it felt, which is the
-                    evidence that matters. Based runs one mission at a time. Blissed runs several, and you can write
+                    evidence that matters. <span translate="no">Based</span> runs one mission at a time. <span translate="no">Blissed</span> runs several, and you can write
                     your own.
                   </p>
                 </div>
@@ -587,7 +588,7 @@ const PBManual: React.FC = () => {
 
             <div className="pbm-offers">
               <div className="pbm-offer">
-                <h3>50% off Blissed</h3>
+                <h3>50% off <span translate="no">Blissed</span></h3>
                 <p>For students, seniors (65 and over) and registered unemployed people.</p>
                 <ol>
                   <li>
@@ -660,8 +661,8 @@ const PBManual: React.FC = () => {
               <dl className="pbm-set-list">
                 {SETTINGS.map(([t, d]) => (
                   <div key={t}>
-                    <dt>{t}</dt>
-                    <dd>{d}</dd>
+                    <dt>{brandNode(t)}</dt>
+                    <dd>{brandNode(d)}</dd>
                   </div>
                 ))}
               </dl>
@@ -687,8 +688,8 @@ const PBManual: React.FC = () => {
             <div className="pbm-faq">
               {FAQ.map(([q, a]) => (
                 <details key={q}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
+                  <summary>{brandNode(q)}</summary>
+                  <p>{brandNode(a)}</p>
                 </details>
               ))}
             </div>
