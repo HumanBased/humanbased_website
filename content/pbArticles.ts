@@ -29,8 +29,8 @@ export interface PBArticleEntry {
 
 const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
     slug: 'what-is-my-purpose',
-    title: 'What Is My Purpose?',
-    metaTitle: 'What Is My Purpose? A Plain Answer | PurposeBased',
+    title: 'What Is My Purpose in Life?',
+    metaTitle: 'What Is My Purpose in Life? A Plain Answer | PurposeBased',
     metaDescription:
       'Your purpose is what feels meaningful to you, fits your values and draws on what you are naturally pulled toward. You build it by practising it, and it starts with knowing yourself.',
     published: '2026-11',
