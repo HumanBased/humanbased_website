@@ -36,7 +36,7 @@ const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
     cta: {
       heading: 'Why we built PurposeBased',
       text: "If you're trying to understand yourself better and find a clearer sense of purpose, PurposeBased can help you explore what matters to you and what direction feels right for you.",
-      links: "If you'd like to see how it works, read [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased).",
+      links: "If you'd like to see how it works, read [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life).",
     },
     blocks: [
       { t: 'p', text: 'Your purpose is the thing you give your time and effort to that feels meaningful to you, fits your values, and draws on what you are naturally pulled toward and perhaps good at. Nobody hands it to you whole: you develop it, practice it and make it yours, and it can change as you do.' },
@@ -101,7 +101,13 @@ const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
   };
 
 // Order = order on the list page. Add new articles to content/pbArticlesMore.ts.
-export const PB_ARTICLES: PBArticleEntry[] = [WHAT_IS_MY_PURPOSE, ...PB_ARTICLES_MORE];
+// The main guide comes first on the list page, because the other articles point to it.
+const HUB_SLUG = 'what-do-i-do-with-my-life';
+export const PB_ARTICLES: PBArticleEntry[] = [
+  ...PB_ARTICLES_MORE.filter((a) => a.slug === HUB_SLUG),
+  WHAT_IS_MY_PURPOSE,
+  ...PB_ARTICLES_MORE.filter((a) => a.slug !== HUB_SLUG),
+];
 
 export const findArticle = (slug?: string) => PB_ARTICLES.find((a) => a.slug === slug);
 

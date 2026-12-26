@@ -11,7 +11,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to get to know yourself better?",
       "text": "Understanding yourself is a starting point for finding a direction that feels right for you. PurposeBased helps you explore your sense of purpose and discover what matters to you, so you can better understand who you are and where you want to go.",
-      "links": "See [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased)."
+      "links": "See [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -135,9 +135,9 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
   },
   {
     "slug": "what-do-i-do-with-my-life",
-    "title": "What Do I Do With My Life?",
-    "metaTitle": "What Do I Do With My Life? Three Places to Start | PurposeBased",
-    "metaDescription": "Not sure what to do with your life? Explore three places to start: understanding yourself, developing your strengths, and contributing to something larger than yourself.",
+    "title": "What Should I Do With My Life?",
+    "metaTitle": "What Should I Do With My Life? A Practical Way to Start | PurposeBased",
+    "metaDescription": "What should I do with my life? Start with three things: know yourself, get deeply good at something, and add your part to something larger. A practical way to begin this week.",
     "published": "2026-11",
     "cta": {
       "heading": "Ready to explore your direction?",
@@ -147,7 +147,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "blocks": [
       {
         "t": "p",
-        "text": "What you do with your life is best decided by combining three things that writing on meaning keeps returning to: becoming deeply good at something, contributing to something larger than yourself, and knowing yourself well enough that your choice fits your values, strengths and natural pull. None of the three gives you a finished plan, but together they give you a direction you can start walking in this month."
+        "text": "What should you do with your life? Combine three things that writing on meaning keeps returning to: becoming deeply good at something, contributing to something larger than yourself, and knowing yourself well enough that your choice fits your values, strengths and natural pull. None of the three gives you a finished plan, but together they give you a direction you can start walking in this month."
       },
       {
         "t": "p",
@@ -155,7 +155,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
-        "text": "Begin with knowing yourself"
+        "text": "Where should I start? With knowing yourself"
       },
       {
         "t": "p",
@@ -167,7 +167,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
-        "text": "Get good at something, deeply"
+        "text": "What should I get good at? Something you can go deep in"
       },
       {
         "t": "p",
@@ -183,7 +183,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
-        "text": "Add your part to something larger"
+        "text": "What is it all for? Add your part to something larger"
       },
       {
         "t": "p",
@@ -199,7 +199,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
-        "text": "Putting the three together"
+        "text": "How do the three fit together?"
       },
       {
         "t": "p",
@@ -211,7 +211,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
-        "text": "What to do this week"
+        "text": "What should I do this week?"
       },
       {
         "t": "p",
@@ -242,7 +242,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your purpose?",
       "text": "PurposeBased helps you explore what matters to you and develop a clearer sense of direction. When you use our products, you invest in yourself and support a greater cause.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -398,7 +398,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your purpose?",
       "text": "PurposeBased helps you explore what matters to you and find a direction that feels right. When you use our products, you invest in yourself and support a greater cause.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -596,7 +596,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your purpose?",
       "text": "PurposeBased helps you explore what matters to you and find a direction that feels right. When you use our products, you invest in yourself and support a greater cause.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -752,7 +752,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your purpose?",
       "text": "PurposeBased helps you explore what matters to you and find a direction that feels right. When you use our products, you invest in yourself and support a greater cause.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -938,7 +938,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your purpose?",
       "text": "PurposeBased helps you explore what matters to you and find a direction that feels right. When you use our products, you invest in yourself and support a greater cause.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1121,7 +1121,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Start with understanding yourself",
       "text": "You do not need the answer before you begin. PurposeBased helps you understand your patterns, strengths, motivations and values, so you can think about purpose and direction with a clearer picture of yourself.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1354,7 +1354,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Put words to what fits you",
       "text": "If you would like a structured way to name your strengths, interests and the kind of work that fits them, PurposeBased is built for that. It will not make the decision for you, and it is meant to sit alongside your own judgment.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1505,7 +1505,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Start with what matters to you",
       "text": "If you would like a structured way to work out what matters to you and what you could do about it, PurposeBased is built for that. It is a starting point you can test in your own work and your own community.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1645,7 +1645,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Test your sentence against real options",
       "text": "If you would like a place to work through your strengths, interests and values, and then test your draft against real work options, PurposeBased is built for that. A sentence is a start, and you decide what to do with it.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1778,7 +1778,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Find what is worth passing on",
       "text": "If you would like help working out what you know that is worth passing on, and where it fits in your work, PurposeBased is built for that kind of reflection. It is a place to start, and you decide where it goes.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -1893,7 +1893,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Work through the questions",
       "text": "If you would like a place to work through questions like these and test them against real options for work, PurposeBased is built for that. It is meant to support your own thinking, and it does not replace it.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {
@@ -2034,7 +2034,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Test what the exercise turns up",
       "text": "If you would like a place to test the ideas the exercise turns up against real options for work, PurposeBased is built for that. It is meant to support your own thinking.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life)."
     },
     "blocks": [
       {

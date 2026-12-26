@@ -1,6 +1,8 @@
 // European Portuguese (pt-PT) copy for the translated /pt pages. Key = the English text exactly as it appears in the page.
 // Draft translation, not live: Lui checks it before anything goes out.
 export const PT: Record<string, string> = {
+  "Articles": "Artigos",
+  "What should I do with my life?": "O que devo fazer com a minha vida?",
   "Download PurposeBased on the App Store": "Descarrega o PurposeBased na App Store",
   "Download on the App Store": "Descarregar na App Store",
   "Your pick": "A tua escolha",
