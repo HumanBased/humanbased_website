@@ -4,6 +4,7 @@
 // ARTICLE_SLUGS in scripts/routes.mjs.
 
 import { PB_ARTICLES_MORE } from './pbArticlesMore';
+import { PB_ARTICLES_SEO } from './pbArticlesSeo';
 
 export type ArticleBlock =
   | { t: 'p'; text: string }
@@ -106,6 +107,7 @@ const HUB_SLUG = 'what-do-i-do-with-my-life';
 export const PB_ARTICLES: PBArticleEntry[] = [
   ...PB_ARTICLES_MORE.filter((a) => a.slug === HUB_SLUG),
   WHAT_IS_MY_PURPOSE,
+  ...PB_ARTICLES_SEO,
   ...PB_ARTICLES_MORE.filter((a) => a.slug !== HUB_SLUG),
 ];
 

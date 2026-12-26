@@ -28,6 +28,8 @@ export const ROUTE_ENTRIES = [
   { path: '/purposebased/articles', priority: 0.8 },
   { path: '/purposebased/articles/what-is-my-purpose', priority: 0.8 },
   { path: '/purposebased/articles/how-to-find-yourself', priority: 0.8 },
+  { path: '/purposebased/articles/how-to-know-what-career-is-right-for-you', priority: 0.8 },
+  { path: '/purposebased/articles/feeling-lost-in-life', priority: 0.8 },
   { path: '/purposebased/articles/what-do-i-do-with-my-life', priority: 0.8 },
   { path: '/purposebased/articles/purpose-in-this-day-and-age', priority: 0.8 },
   { path: '/purposebased/articles/what-following-your-purpose-does-for-you', priority: 0.8 },
