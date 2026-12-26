@@ -8,7 +8,7 @@ import { brandNode } from '../../../config/brand';
 // short sections, step cards and a tab-by-tab walkthrough. Every picture is a real screen
 // from the app (iPhone store screens and Android emulator screens), stored in
 // /public/images/manual/. Nothing here is drawn.
-// Kept out of search results (noindex, and unlisted in scripts/routes.mjs) until approved.
+// Listed in the sitemap and open to search engines (approved by Lui, 26 Dec).
 
 const MANUAL_URL = 'https://www.humanbased.org/purposebased/manual';
 const SUPPORT_EMAIL = 'support@humanbased.org';
@@ -141,7 +141,6 @@ const PBManual: React.FC = () => {
     description:
       'How to use PurposeBased: your first minutes, the five tabs, careers, missions, codes for students, and how your answers stay on your phone.',
     canonical: MANUAL_URL,
-    robots: 'noindex,follow',
   });
 
   const [active, setActive] = useState('short');

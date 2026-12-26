@@ -12,6 +12,7 @@ export const ROUTE_ENTRIES = [
   { path: '/purposebased', priority: 0.9 },
   { path: '/purposebased/story', priority: 0.7 },
   { path: '/purposebased/how-it-works', priority: 0.8 },
+  { path: '/purposebased/manual', priority: 0.8 },
   { path: '/purposebased/library', priority: 0.7 },
   { path: '/purposebased/library/ikigai', priority: 0.6 },
   { path: '/purposebased/library/dharma', priority: 0.6 },
@@ -62,8 +63,8 @@ export const LIBRARY_SLUGS = [
 export const LIBRARY_ROUTES = LIBRARY_SLUGS.map((slug) => '/purposebased/library/' + slug);
 
 // Prerendered but kept out of the sitemap (noindex): the ad landing page, and the
-// users' manual until it is approved.
-export const UNLISTED_ROUTES = ['/purposebased/get', '/pt/purposebased/get', '/purposebased/manual'];
+// (nothing else right now).
+export const UNLISTED_ROUTES = ['/purposebased/get', '/pt/purposebased/get'];
 
 export const ROUTES = [...ROUTE_ENTRIES.map((r) => r.path), ...LIBRARY_ROUTES, ...UNLISTED_ROUTES];
 
