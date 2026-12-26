@@ -61,8 +61,9 @@ export const LIBRARY_SLUGS = [
 ];
 export const LIBRARY_ROUTES = LIBRARY_SLUGS.map((slug) => '/purposebased/library/' + slug);
 
-// Prerendered but kept out of the sitemap (noindex): the ad landing page.
-export const UNLISTED_ROUTES = ['/purposebased/get', '/pt/purposebased/get'];
+// Prerendered but kept out of the sitemap (noindex): the ad landing page, and the
+// users' manual until it is approved.
+export const UNLISTED_ROUTES = ['/purposebased/get', '/pt/purposebased/get', '/purposebased/manual'];
 
 export const ROUTES = [...ROUTE_ENTRIES.map((r) => r.path), ...LIBRARY_ROUTES, ...UNLISTED_ROUTES];
 
