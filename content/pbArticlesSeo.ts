@@ -7,9 +7,9 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
   {
     slug: 'how-to-know-what-career-is-right-for-you',
     title: 'How to Know What Career Is Right for You',
-    metaTitle: 'How to Know What Career Is Right for You | PurposeBased',
+    metaTitle: 'How to Choose a Career: Know What Is Right for You | PurposeBased',
     metaDescription:
-      'Before you work on getting better at your job, check it is the right one. Four questions to tell whether your career fits you, and how to test a change without risking everything.',
+      'How to choose a career, or tell whether yours is the right one. Four questions to check the fit, and how to test a change without risking everything.',
     published: '2026-12',
     cta: {
       heading: 'Check the direction before you climb',
@@ -22,7 +22,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
       { t: 'h2', text: 'Why this question matters more right now' },
       { t: 'p', text: 'Many people already have a job and want to get better at it. That is a good instinct. But almost every job is being reinvented at the moment, because technology is changing what the work involves and what it rewards. Getting very good at something that is about to change shape is a risk. Knowing what you are good at, and what you care about, travels with you whatever happens to the job title.' },
       { t: 'p', text: 'So before the next course, the next promotion or the next push, it is worth giving a little time to a different question: is this where my strengths and values are best used?' },
-      { t: 'h2', text: 'Four questions to ask about your current career' },
+      { t: 'h2', text: 'How to choose a career: four questions to ask' },
       { t: 'ol', items: [
         '**Which parts of the work give you energy?** Look at the last month. Note the tasks that made time disappear and the ones you dreaded. The pattern is usually clearer on paper than in your head.',
         '**Would you choose it again?** If you were starting today, knowing what you know, would you pick this path? A yes with a few complaints is a good sign. A hesitant no is information.',
@@ -56,7 +56,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
       links: `See [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read ${HUB}.`,
     },
     blocks: [
-      { t: 'p', text: 'Feeling lost in life is one of the most common experiences there is, and it is rarely a sign that something is wrong with you. More often it means the old map no longer fits: a job changed, a stage of life ended, or you reached a goal and found it did not answer the question you hoped it would.' },
+      { t: 'p', text: 'Feeling lost, in life or in your direction, is one of the most common experiences there is, and it is rarely a sign that something is wrong with you. More often it means the old map no longer fits: a job changed, a stage of life ended, or you reached a goal and found it did not answer the question you hoped it would.' },
       { t: 'p', text: 'You do not need the whole answer to start. You need one small next step that tells you something.' },
       { t: 'h2', text: 'Why it happens' },
       { t: 'p', text: 'We tend to follow a path set by someone else for a long time: school, a first job, the next rung. It works until it stops working. Then the lack of direction shows up all at once, usually in a quiet moment. That is uncomfortable, but it is also the moment you get to choose on purpose for the first time.' },
@@ -81,10 +81,10 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
   },
   {
     slug: 'what-am-i-good-at',
-    title: 'What Am I Good At? How to Find Your Strengths',
-    metaTitle: 'What Am I Good At? How to Find Your Strengths | PurposeBased',
+    title: 'What Am I Good At? How to Find Your Strengths and Talents',
+    metaTitle: 'What Are My Strengths? How to Find What You Are Good At | PurposeBased',
     metaDescription:
-      'Not sure what you are good at? Your strengths are usually hiding in what comes easily to you. Five ways to see them, including who to ask and what to look for.',
+      'What are my strengths, and what am I good at? Your talents are usually hiding in what comes easily to you. Five ways to see them, including who to ask and what to look for.',
     published: '2026-12',
     cta: {
       heading: 'See your strengths clearly',
@@ -92,7 +92,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
       links: `See [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read ${HUB}.`,
     },
     blocks: [
-      { t: 'p', text: 'What am I good at? The honest answer is that you probably already know part of it and cannot see it, because the things you are best at tend to feel ordinary to you. What comes easily feels like nothing special, so you skip past it.' },
+      { t: 'p', text: 'What am I good at, and what are my strengths? The honest answer is that you probably already know part of it and cannot see it, because the things you are best at tend to feel ordinary to you. What comes easily feels like nothing special, so you skip past it.' },
       { t: 'p', text: 'Knowing your strengths is the first piece of working out what to do with your life, and it is a skill you can practise. Here are five ways to see yours.' },
       { t: 'h2', text: 'Five ways to find what you are good at' },
       { t: 'ol', items: [
