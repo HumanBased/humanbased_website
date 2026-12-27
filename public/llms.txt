@@ -12,6 +12,16 @@
 ## Products
 
 - [BasedTalk](https://www.humanbased.org/apps/basedtalk): A relational intelligence app that turns everyday speech into training reps for healthier, non-toxic communication.
-- [PurposeBased](https://www.humanbased.org/purposebased): A free self-knowledge app with AI guidance. Understand your patterns. Find your direction. Live with intention.
-- [PurposeBased Story](https://www.humanbased.org/purposebased/story): How PurposeBased was built by HumanBased to help people discover meaning through self-knowledge frameworks.
-- [How It Works](https://www.humanbased.org/purposebased/how-it-works): Realization, search, discovery, conquest, and tending the garden: how PurposeBased guides your purpose journey across five steps.
+- [PurposeBased](https://www.humanbased.org/purposebased): A free-to-start app for iPhone and Android that helps you see your strengths and values and explore directions that fit them. Total privacy: your answers don't leave your phone.
+- [PurposeBased Story](https://www.humanbased.org/purposebased/story): Why HumanBased built PurposeBased, and how it works.
+- [How It Works](https://www.humanbased.org/purposebased/how-it-works): The steps PurposeBased takes you through, from first questions to small real steps.
+- [User manual](https://www.humanbased.org/purposebased/manual): A screen-by-screen manual for the PurposeBased app.
+
+## PurposeBased articles
+
+- [What should I do with my life?](https://www.humanbased.org/purposebased/articles/what-do-i-do-with-my-life): A practical way to start: know yourself, get good at something, add your part to something larger.
+- [What am I good at? How to find your strengths](https://www.humanbased.org/purposebased/articles/what-am-i-good-at): Five ways to see the strengths and talents you already have.
+- [Feeling lost in life? Where to start](https://www.humanbased.org/purposebased/articles/feeling-lost-in-life): Small steps to find your footing and next direction.
+- [How to choose a career that is right for you](https://www.humanbased.org/purposebased/articles/how-to-know-what-career-is-right-for-you): Four questions to check the fit of a career, and how to test a change.
+- [What is my purpose in life?](https://www.humanbased.org/purposebased/articles/what-is-my-purpose): A plain answer on what purpose is made of and how to build it.
+- [All articles](https://www.humanbased.org/purposebased/articles)

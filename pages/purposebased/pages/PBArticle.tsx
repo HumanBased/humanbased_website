@@ -90,6 +90,18 @@ const PBArticle: React.FC = () => {
   const showStores = !!slug && STORE_LINK_SLUGS.includes(slug);
   const url = `${ORIGIN}/purposebased/articles/${slug ?? ''}`;
 
+  // Question headings (h2 ending in "?") with the paragraph that follows, as visible on the page.
+  const faq: { q: string; a: string }[] = [];
+  if (article) {
+    const plain = (t: string) => t.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    article.blocks.forEach((b, i) => {
+      const nx = article.blocks[i + 1];
+      if (b.t === 'h2' && b.text.trim().endsWith('?') && nx && nx.t === 'p' && faq.length < 5) {
+        faq.push({ q: b.text.trim(), a: plain(nx.text) });
+      }
+    });
+  }
+
   usePageSeo({
     title: article ? article.metaTitle : 'PurposeBased',
     description: article ? article.metaDescription : 'PurposeBased by HumanBased.',
@@ -98,14 +110,34 @@ const PBArticle: React.FC = () => {
     jsonLd: article
       ? {
           '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: article.title,
-          description: article.metaDescription,
-          datePublished: article.published,
-          dateModified: article.published,
-          mainEntityOfPage: url,
-          author: { '@type': 'Organization', name: 'HumanBased', url: ORIGIN },
-          publisher: { '@type': 'Organization', name: 'HumanBased', url: ORIGIN },
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: article.title,
+              description: article.metaDescription,
+              datePublished: article.published,
+              dateModified: article.published,
+              mainEntityOfPage: url,
+              image: `${ORIGIN}/images/og/og-purposebased-v2.jpg`,
+              author: { '@type': 'Organization', name: 'HumanBased', url: ORIGIN },
+              publisher: {
+                '@type': 'Organization',
+                name: 'HumanBased',
+                url: ORIGIN,
+                logo: { '@type': 'ImageObject', url: `${ORIGIN}/images/logo-square-512.png` },
+              },
+            },
+            ...(faq.length
+              ? [{
+                  '@type': 'FAQPage',
+                  mainEntity: faq.map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a },
+                  })),
+                }]
+              : []),
+          ],
         }
       : undefined,
   });
