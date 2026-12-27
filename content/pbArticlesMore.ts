@@ -136,13 +136,13 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
   {
     "slug": "what-do-i-do-with-my-life",
     "title": "What Should I Do With My Life?",
-    "metaTitle": "What Should I Do With My Life? A Practical Way to Start | PurposeBased",
-    "metaDescription": "What should I do with my life? Start with three things: know yourself, get deeply good at something, and add your part to something larger. A practical way to begin this week.",
+    "metaTitle": "What Should I Do With My Life? How to Start | PurposeBased",
+    "metaDescription": "What should I do with my life? Start with three things: know yourself, get deeply good at something, and add your part to something larger.",
     "published": "2026-11",
     "cta": {
       "heading": "Ready to explore your direction?",
       "text": "If you're unsure what to do with your life, start by understanding yourself. PurposeBased helps you explore your values, strengths, and sense of purpose so you can make more informed choices about what comes next.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). If the question feels too big today, start with [feeling lost in life](/purposebased/articles/feeling-lost-in-life)."
     },
     "blocks": [
       {
@@ -164,6 +164,16 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       {
         "t": "p",
         "text": "Knowing yourself is practical rather than mystical. It means being able to explain which kinds of work give you energy, which drain you, what people come to you for, and what you would refuse to give up under pressure. Most people have never written these things down. Doing so can bring a moment of recognition as you begin to see patterns you hadn't noticed before."
+      },
+      {
+        "t": "p",
+        "text": "If you want help with this step, [what am I good at](/purposebased/articles/what-am-i-good-at) shows five ways to see your strengths, and [how to find yourself](/purposebased/articles/how-to-find-yourself) goes further into traits and values."
+      },
+      {
+        "t": "img",
+        "src": "/images/manual/tab-path.webp",
+        "alt": "PurposeBased app Path screen showing five steps along a trail: Know thyself, Explore careers, Walk the path, Follow your purpose and Build a legacy.",
+        "caption": "The Path screen in the PurposeBased app starts in the same place: know thyself."
       },
       {
         "t": "h2",
@@ -207,7 +217,19 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "p",
-        "text": "A simple way to test any option you are considering is to ask three questions of it. Does it fit what I value and what I am naturally drawn to? Could I get properly good at it, to the point of losing track of time? Does someone benefit from it, now or later? An option that fits all three deserves a serious try. An option that scores poorly on all three may be worth reconsidering, however attractive it looks."
+        "text": "A simple way to test any option you are considering is to ask three questions of it:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Does it fit what I value and what I am naturally drawn to?",
+          "Could I get properly good at it, to the point of losing track of time?",
+          "Does someone benefit from it, now or later?"
+        ]
+      },
+      {
+        "t": "p",
+        "text": "An option that fits all three deserves a serious try. An option that scores poorly on all three may be worth reconsidering, however attractive it looks. If the option is a job or a change of job, [how to know what career is right for you](/purposebased/articles/how-to-know-what-career-is-right-for-you) applies the same test to work."
       },
       {
         "t": "h2",
@@ -215,20 +237,41 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "p",
-        "text": "Don't try to decide your whole life at once. Choose a direction to explore over the next six months and treat it as an experiment. Write down what you already know about yourself, even if it fills only half a page. Pick one skill to practice regularly, and find one small way to use it to help someone else. You could help a friend, volunteer for a few hours, or share what you're learning."
+        "text": "Don't try to decide your whole life at once. Choose a direction to explore over the next six months and treat it as an experiment. This week, start it with three small things:"
+      },
+      {
+        "t": "ol",
+        "items": [
+          "Write down what you already know about yourself, even if it fills only half a page.",
+          "Pick one skill to practice regularly.",
+          "Find one small way to use it to help someone else. You could help a friend, volunteer for a few hours, or share what you're learning."
+        ]
+      },
+      {
+        "t": "img",
+        "src": "/images/manual/tab-missions.webp",
+        "alt": "PurposeBased app Missions screen with the heading Learn by doing and the line: Small real steps that turn guesses into evidence. Below it, one planned mission: Explain something you know in five minutes, with three steps.",
+        "caption": "The Missions screen in the PurposeBased app: one small, real step, planned for a day."
       },
       {
         "t": "p",
-        "text": "At the end of six months, ask yourself what gave you energy, what felt draining, and what you'd like to do more of. Adjust and try again. Over time, these experiments can help you find a direction you might not have discovered through thinking alone. The question \"What do I do with my life?\" becomes easier to answer when you start living, learning, and adjusting as you go."
+        "text": "At the end of six months, ask yourself what gave you energy, what felt draining, and what you'd like to do more of. Adjust and try again. Over time, these experiments can help you find a direction you might not have discovered through thinking alone. The question \"What should I do with my life?\" becomes easier to answer when you start living, learning, and adjusting as you go."
       },
       {
         "t": "takeaways",
         "items": [
-          "Three things can help guide your decisions: mastery, contribution, and self-knowledge.",
+          "Three things can help you decide: mastery, contribution, and self-knowledge.",
           "Start by understanding yourself so your choices fit your values, strengths, and interests.",
           "Developing mastery means building skill in something that challenges and engages you.",
           "Contribution doesn't have to be large or public. Everyday actions can make a meaningful difference to others.",
           "You don't have to decide everything at once. A six-month experiment can help you learn what direction feels right."
+        ]
+      },
+      {
+        "t": "sources",
+        "items": [
+          "[Nakamura and Csikszentmihalyi (2014), The Concept of Flow, in Flow and the Foundations of Positive Psychology, Springer](https://link.springer.com/10.1007/978-94-017-9088-8_16)",
+          "Viktor E. Frankl, Man's Search for Meaning (first published in German in 1946)"
         ]
       }
     ]
