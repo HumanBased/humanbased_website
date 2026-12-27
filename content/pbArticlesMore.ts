@@ -181,7 +181,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "p",
-        "text": "The first of the three is mastery: becoming so skilled at something that when you do it, time seems to disappear. Psychologists call this state flow. It can occur when a task challenges you while remaining within reach of your abilities."
+        "text": "The first of the three is mastery: becoming so skilled at something that when you do it, time seems to disappear. Psychologists call this state flow: being fully absorbed in what you are doing."
       },
       {
         "t": "p",

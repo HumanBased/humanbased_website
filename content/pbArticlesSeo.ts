@@ -26,7 +26,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
 
       { t: 'h2', text: 'Why does choosing a career matter more right now?' },
       { t: 'p', text: 'If you already have a job, wanting to get better at it is a good instinct. But many jobs are being reinvented at the moment, as technology changes what the work involves and what it rewards. Getting very good at something that’s about to change shape is a risk.' },
-      { t: 'p', text: 'Take someone in accounts who is quick with figures. In a few years the figures may largely be handled for them. What lasts is what sits underneath: an eye for what doesn’t add up, patience with detail, the trust of the people they work for. Knowing what you’re good at, and what you care about, travels with you whatever happens to the job title.' },
+      { t: 'p', text: 'Imagine someone in accounts who is quick with figures. In a few years the figures may largely be handled for them. What lasts is what sits underneath: an eye for what doesn’t add up, patience with detail, the trust of the people they work for. Knowing what you’re good at, and what you care about, travels with you whatever happens to the job title.' },
       { t: 'p', text: 'So before the next course, the next promotion or the next push, give a little time to a different question: is this where my strengths and values are best used?' },
 
       { t: 'h2', text: 'How do you choose a career? Four questions to ask' },
@@ -145,7 +145,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
       { t: 'p', text: 'Knowing your strengths is the first piece of working out what to do with your life, and it’s something you can practice. Here is why it’s hard, and five ways to see yours.' },
 
       { t: 'h2', text: 'Why is it so hard to see what I am good at?' },
-      { t: 'p', text: 'Think of the friend who always ends up planning the trip. They rarely call it a talent. To them it’s just what you do so the trip happens. Everyone else sees the skill plainly.' },
+      { t: 'p', text: 'Imagine the friend who always ends up planning the trip. They rarely call it a talent. To them it’s just what you do so the trip happens. Everyone else sees the skill plainly.' },
       { t: 'p', text: 'You are that friend about something. The management writer Peter Drucker made the same point in his essay *Managing Oneself*: most people think they know what they are good at, and they are usually wrong. His advice was to stop guessing and look at evidence, by comparing what you expected to happen with what did.' },
 
       { t: 'h2', text: 'What are my strengths? Five ways to find them' },
