@@ -116,11 +116,15 @@ export const findArticle = (slug?: string) => PB_ARTICLES.find((a) => a.slug ===
 
 export const articleWords = (a: PBArticleEntry) =>
   a.blocks.reduce((n, b) => {
-    const parts = 'text' in b ? [b.text] : b.items;
+    const parts = 'text' in b ? [b.text] : 'items' in b ? b.items : [];
     return n + parts.join(' ').split(/\s+/).filter(Boolean).length;
   }, 0);
 
 export const readMinutes = (a: PBArticleEntry) => Math.max(1, Math.round(articleWords(a) / 220));
 
-export const publishedLabel = () => 'November 2026';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const publishedLabel = (a?: PBArticleEntry) => {
+  const m = a?.published.match(/^(\d{4})-(\d{2})$/);
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : 'November 2026';
+};
 

@@ -122,7 +122,7 @@ const PBArticle: React.FC = () => {
       <div className="pba-content">
         <p className="pba-kicker"><Link to="/purposebased/articles" className="pba-kicker-link"><span translate="no">PurposeBased</span> · Articles</Link></p>
         <h1 className="pba-title">{brand(article.title)}</h1>
-        <p className="pba-meta">{publishedLabel()} · {readMinutes(article)} minute read</p>
+        <p className="pba-meta">{publishedLabel(article)} · {readMinutes(article)} minute read</p>
         {showStores && (
           <div className="pba-stores">
             <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
