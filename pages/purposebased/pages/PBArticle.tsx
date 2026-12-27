@@ -20,6 +20,9 @@ const STORE_LINK_SLUGS = [
   'what-is-purpose-research-definition',
   'how-to-find-yourself',
   'meaningful-work-how-to-find-it',
+  'how-to-know-what-career-is-right-for-you',
+  'feeling-lost-in-life',
+  'what-am-i-good-at',
 ];
 
 // Minimal inline markup used in article text: **bold**, *italic*, [label](link).
@@ -56,6 +59,13 @@ const Block: React.FC<{ b: ArticleBlock }> = ({ b }) => {
       );
     case 'ul': return <ul className="pba-ul">{b.items.map((it) => <li key={it}>{renderInline(it)}</li>)}</ul>;
     case 'ol': return <ol className="pba-ul pba-ol">{b.items.map((it) => <li key={it}>{renderInline(it)}</li>)}</ol>;
+    case 'img':
+      return (
+        <figure className="pba-fig">
+          <img src={b.src} alt={b.alt} loading="lazy" />
+          {b.caption && <figcaption>{b.caption}</figcaption>}
+        </figure>
+      );
     case 'takeaways':
       return (
         <aside className="pba-take">
@@ -190,6 +200,9 @@ const PBArticle: React.FC = () => {
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
         .pba-stores { margin: 0 0 1.5rem; }
         .pba-stores-line { margin-bottom: 10px; }
+        .pba-fig { margin: 28px auto; text-align: center; }
+        .pba-fig img { display: block; margin: 0 auto; width: auto; max-width: min(100%, 280px); max-height: 560px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .pba-fig figcaption { margin-top: 12px; font-size: 14px; color: #9db3cc; }
         .pba-stores .pbsb-row, .pba-cta .pbsb-row { --bh: clamp(38px, 11vw, 46px); flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-self: auto; width: auto; gap: 14px; }
         .pba-take-h { font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 1rem; }
         .pba-link { color: #ffffff; text-decoration: underline; text-decoration-color: rgba(255,200,100,0.55); text-underline-offset: 4px; }

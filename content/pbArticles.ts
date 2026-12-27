@@ -13,6 +13,7 @@ export type ArticleBlock =
   | { t: 'quote'; text: string; by: string }
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
+  | { t: 'img'; src: string; alt: string; caption?: string }
   | { t: 'takeaways'; items: string[] }
   | { t: 'sources'; items: string[] };
 
