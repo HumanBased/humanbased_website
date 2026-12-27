@@ -27,7 +27,7 @@ const PBArticles: React.FC = () => {
             <Link to={`/purposebased/articles/${a.slug}`} className="pbas-card">
               <h2 className="pbas-title">{a.title}</h2>
               <p className="pbas-desc">{a.metaDescription}</p>
-              <span className="pbas-meta">{publishedLabel()} · {readMinutes(a)} minute read</span>
+              <span className="pbas-meta">{publishedLabel(a)} · {readMinutes(a)} minute read</span>
             </Link>
           </li>
         ))}

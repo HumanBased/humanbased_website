@@ -4,6 +4,7 @@
 // ARTICLE_SLUGS in scripts/routes.mjs.
 
 import { PB_ARTICLES_MORE } from './pbArticlesMore';
+import { PB_ARTICLES_SEO } from './pbArticlesSeo';
 
 export type ArticleBlock =
   | { t: 'p'; text: string }
@@ -12,6 +13,7 @@ export type ArticleBlock =
   | { t: 'quote'; text: string; by: string }
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
+  | { t: 'img'; src: string; alt: string; caption?: string }
   | { t: 'takeaways'; items: string[] }
   | { t: 'sources'; items: string[] };
 
@@ -28,15 +30,15 @@ export interface PBArticleEntry {
 
 const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
     slug: 'what-is-my-purpose',
-    title: 'What Is My Purpose?',
-    metaTitle: 'What Is My Purpose? A Plain Answer | PurposeBased',
+    title: 'What Is My Purpose in Life?',
+    metaTitle: 'What Is My Purpose in Life? A Plain Answer | PurposeBased',
     metaDescription:
       'Your purpose is what feels meaningful to you, fits your values and draws on what you are naturally pulled toward. You build it by practising it, and it starts with knowing yourself.',
     published: '2026-11',
     cta: {
       heading: 'Why we built PurposeBased',
       text: "If you're trying to understand yourself better and find a clearer sense of purpose, PurposeBased can help you explore what matters to you and what direction feels right for you.",
-      links: "If you'd like to see how it works, read [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased).",
+      links: "If you'd like to see how it works, read [how it works](/purposebased/how-it-works), or visit the [PurposeBased home page](/purposebased). Not sure where to start? Read [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life).",
     },
     blocks: [
       { t: 'p', text: 'Your purpose is the thing you give your time and effort to that feels meaningful to you, fits your values, and draws on what you are naturally pulled toward and perhaps good at. Nobody hands it to you whole: you develop it, practice it and make it yours, and it can change as you do.' },
@@ -101,17 +103,28 @@ const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
   };
 
 // Order = order on the list page. Add new articles to content/pbArticlesMore.ts.
-export const PB_ARTICLES: PBArticleEntry[] = [WHAT_IS_MY_PURPOSE, ...PB_ARTICLES_MORE];
+// The main guide comes first on the list page, because the other articles point to it.
+const HUB_SLUG = 'what-do-i-do-with-my-life';
+export const PB_ARTICLES: PBArticleEntry[] = [
+  ...PB_ARTICLES_MORE.filter((a) => a.slug === HUB_SLUG),
+  WHAT_IS_MY_PURPOSE,
+  ...PB_ARTICLES_SEO,
+  ...PB_ARTICLES_MORE.filter((a) => a.slug !== HUB_SLUG),
+];
 
 export const findArticle = (slug?: string) => PB_ARTICLES.find((a) => a.slug === slug);
 
 export const articleWords = (a: PBArticleEntry) =>
   a.blocks.reduce((n, b) => {
-    const parts = 'text' in b ? [b.text] : b.items;
+    const parts = 'text' in b ? [b.text] : 'items' in b ? b.items : [];
     return n + parts.join(' ').split(/\s+/).filter(Boolean).length;
   }, 0);
 
 export const readMinutes = (a: PBArticleEntry) => Math.max(1, Math.round(articleWords(a) / 220));
 
-export const publishedLabel = () => 'November 2026';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const publishedLabel = (a?: PBArticleEntry) => {
+  const m = a?.published.match(/^(\d{4})-(\d{2})$/);
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : 'November 2026';
+};
 
