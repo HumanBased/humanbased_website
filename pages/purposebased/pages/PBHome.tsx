@@ -107,11 +107,10 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: 'Is it free?',
     a: (
       <p>
-        Yes. <span translate="no">Based</span> is free. <span translate="no">Blissed</span> is a subscription, from about €10 a month when you pay yearly
-        (€119.99 a year, which is 44% less than paying €17.99 month by month). Besides the free version
-        and all its free features, we set lower prices in countries with smaller economies and lower
-        purchasing power, so everyone can afford it. We believe everyone should get to know their
-        purpose. The App Store shows the exact price for your country.
+        Yes. <span translate="no">Based</span> is free to start, with all its free features. <span translate="no">Blissed</span> is a
+        paid subscription with more to explore, and the yearly plan costs less per month than paying monthly. We set lower prices in
+        countries with smaller economies and lower purchasing power, so everyone can afford it. We believe everyone should get to know
+        their purpose. The store shows the exact price for your country.
       </p>
     ),
   },
@@ -497,8 +496,8 @@ const PBHome: React.FC = () => {
             {/* Tier 2 - Blissed (subscription through the App Store) */}
             <div className="pbh-tier pbh-tier--featured">
               <h3 className="pbh-tier-name"><span translate="no">Blissed</span></h3>
-              <div className="pbh-price">from €10</div>
-              <p className="pbh-price-note">a month, billed yearly at €119.99. Or €17.99 month by month. Prices are lower in countries with smaller economies, so more people can afford it. The App Store shows the price for your country.</p>
+              <div className="pbh-price">Paid plan</div>
+              <p className="pbh-price-note">Monthly or yearly, and the yearly plan costs less per month. Prices are lower in countries with smaller economies, so more people can afford it. The store shows the price for your country.</p>
               <p className="pbh-plus-heading">Everything in <span translate="no">Based</span>, plus:</p>
               <ul className="pbh-list">
                 <li>Deeper profile</li>
