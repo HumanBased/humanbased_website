@@ -62,7 +62,7 @@ const Block: React.FC<{ b: ArticleBlock }> = ({ b }) => {
     case 'img':
       return (
         <figure className="pba-fig">
-          <img src={b.src} alt={b.alt} loading="lazy" />
+          <img src={b.src} alt={b.alt} width={800} height={1638} decoding="async" />
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
       );
@@ -233,7 +233,7 @@ const PBArticle: React.FC = () => {
         .pba-stores { margin: 0 0 1.5rem; }
         .pba-stores-line { margin-bottom: 10px; }
         .pba-fig { margin: 28px auto; text-align: center; }
-        .pba-fig img { display: block; margin: 0 auto; width: auto; max-width: min(100%, 280px); max-height: 560px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .pba-fig img { display: block; margin: 0 auto; width: auto; height: auto; max-width: min(100%, 280px); max-height: 560px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
         .pba-fig figcaption { margin-top: 12px; font-size: 14px; color: #9db3cc; }
         .pba-stores .pbsb-row, .pba-cta .pbsb-row { --bh: clamp(38px, 11vw, 46px); flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-self: auto; width: auto; gap: 14px; }
         .pba-take-h { font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 1rem; }
