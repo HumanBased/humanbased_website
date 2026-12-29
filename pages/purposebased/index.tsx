@@ -21,6 +21,7 @@ const PBGet = lazy(() => import('./pages/PBGet'));
 const PBManual = lazy(() => import('./pages/PBManual'));
 const PBTest = lazy(() => import('./pages/PBTest'));
 const PBValuesTest = lazy(() => import('./pages/PBValuesTest'));
+const PBInterestTest = lazy(() => import('./pages/PBInterestTest'));
 
 export type PBPage =
   | 'home'
@@ -35,7 +36,8 @@ export type PBPage =
   | 'get'
   | 'manual'
   | 'test'
-  | 'values-test';
+  | 'values-test'
+  | 'interest-test';
 
 const PAGES: Record<PBPage, React.ComponentType> = {
   home: PBHome,
@@ -51,6 +53,7 @@ const PAGES: Record<PBPage, React.ComponentType> = {
   manual: PBManual,
   test: PBTest,
   'values-test': PBValuesTest,
+  'interest-test': PBInterestTest,
 };
 
 const PB_FONT_FILES = [

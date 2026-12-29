@@ -237,6 +237,61 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       },
       {
         "t": "h2",
+        "text": "What are the best questions to ask yourself?"
+      },
+      {
+        "t": "p",
+        "text": "Good questions get you further than a big one. Take a page and answer these five, quickly and without editing. Then read them back and look for what repeats."
+      },
+      {
+        "t": "ol",
+        "items": [
+          "**What do people thank you for?** The same thing, again and again, is a strength you may not value because it comes easily.",
+          "**What problem do you notice that others walk past?** Where you see something needing care, you may have a reason to act.",
+          "**What would you do for six months without being paid?** The answer shows what you would choose when nobody is steering.",
+          "**What would you regret not having tried?** Regret points at what matters more reliably than fear does.",
+          "**Whose life or work do you quietly envy?** Look at what it is about them, not their title, that pulls you."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "If writing the answers feels slow, the [free strengths and career test](/purposebased/test) gives you a first picture in under 2 minutes, and the [values test](/purposebased/values-test) shows what you weigh most when you choose."
+      },
+      {
+        "t": "h2",
+        "text": "What should I do with my life in my 20s, 30s, 40s or later?"
+      },
+      {
+        "t": "p",
+        "text": "The question changes with age, but the method does not."
+      },
+      {
+        "t": "p",
+        "text": "**In your 20s**, the aim is to learn cheaply. Try several kinds of work, keep your costs low, and treat each job as an experiment. If this is where you are, read about the [quarter-life crisis](/purposebased/articles/quarter-life-crisis)."
+      },
+      {
+        "t": "p",
+        "text": "**In your 30s**, you usually have skills and obligations, so the work is to point what you can already do at something that matters to you. Small tests beat big leaps. [How to choose a career that is right for you](/purposebased/articles/how-to-know-what-career-is-right-for-you) walks through the check."
+      },
+      {
+        "t": "p",
+        "text": "**In your 40s and later**, you have years of evidence about yourself. The question is often not what to start but what to stop, and what you want your remaining working years to be for. Experience is the advantage, not the obstacle."
+      },
+      {
+        "t": "h2",
+        "text": "What keeps people stuck?"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "**Waiting for certainty.** It does not arrive before you start. It arrives from trying.",
+          "**Borrowing someone else's answer.** What fits a friend, a parent or a person online may not fit you.",
+          "**Choosing only by pay or status.** Both matter, but on their own they rarely hold a life together.",
+          "**Believing it must be one thing.** For many people the answer is a mix of work, craft and contribution."
+        ]
+      },
+      {
+        "t": "h2",
         "text": "What should I do this week?"
       },
       {

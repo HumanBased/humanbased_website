@@ -131,6 +131,7 @@ export const AppCta: React.FC<{ place: string }> = ({ place }) => (
       <img src="/images/manual/career-page.webp" alt="A career page in the PurposeBased app" width={800} height={1638} decoding="async" />
     </div>
     <StoreButtons campaign="landing" place={place} />
+    <p className="pbt-privacy">Still asking the bigger question? Read <Link to="/purposebased/articles/what-do-i-do-with-my-life" style={{ color: '#ffc864' }}>what should I do with my life</Link>.</p>
   </div>
 );
 
