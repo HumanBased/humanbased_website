@@ -137,4 +137,45 @@ export const PB_ARTICLES_DRAFTS: PBArticleEntry[] = [
       ] },
     ],
   },
+  {
+    slug: 'i-have-no-passion',
+    title: 'I Have No Passion: What to Do When Nothing Excites You',
+    metaTitle: 'I Have No Passion: What to Do When Nothing Excites You | PurposeBased',
+    metaDescription:
+      'No passion, no spark? You are not broken. Passion usually follows doing, not the other way round. Why it happens and five small ways to find something that holds you.',
+    published: '2026-12',
+    cta: cta('Start from what you already have', 'PurposeBased shows the strengths and values you already bring, and small real missions to find out what holds your attention.'),
+    blocks: [
+      { t: 'p', text: 'If you have no passion, you are not broken, and you are in good company. Passion usually follows doing, not the other way round: people grow interested in something by getting better at it, being useful with it and spending time on it. So the way out is to try small things until one holds your attention, not to wait for a spark.' },
+      { t: 'h2', text: 'Why do I have no passion?' },
+      { t: 'ul', items: [
+        '**You are tired.** Long stretches of work, study or worry leave little energy for curiosity.',
+        '**You never had room to explore.** If the next step was always arranged for you, nobody asked what you liked.',
+        '**You are waiting for a big feeling.** Interests often start quiet: “that was kind of interesting.”',
+        '**You are comparing.** Hearing “follow your passion” again and again makes ordinary interest feel like failure.',
+      ] },
+      { t: 'p', text: 'Researchers at Stanford and Yale found that people who believe interests are developed, not found ready-made, stay more open to new areas and push through difficulty better. In other words, believing that passion has to arrive on its own can get in the way of finding it.' },
+      { t: 'h2', text: 'How do I find my passion?' },
+      { t: 'ol', items: [
+        '**Lower the bar.** Look for “interesting”, not “obsessed”. Interesting is enough to start with.',
+        '**Follow small curiosity for two weeks.** Pick the thing you keep glancing at: a topic, a skill, a kind of work. Give it a few hours.',
+        '**Notice where time disappears.** The tasks you lose track of are clues, even if they seem unimportant.',
+        '**Try something that helps someone.** Many people find interest through being useful, not through enjoying the topic first.',
+        '**Stay with one thing long enough to get a little good.** Skill makes things more interesting, so give something a real chance before you drop it.',
+      ] },
+      { t: 'img', src: `${IMG}tab-missions.webp`, alt: 'PurposeBased app Missions screen with the heading Learn by doing and the line: Small real steps that turn guesses into evidence. Below it, one planned mission: Explain something you know in five minutes, with three steps.', caption: 'Small missions in the app turn guesses into evidence.' },
+      { t: 'h2', text: 'What if nothing interests me at all?' },
+      { t: 'p', text: 'If nothing interests you, you have also stopped enjoying things you used to enjoy, and this has lasted for weeks, talk to a doctor or someone you trust. That is not a failure of passion, and it is worth looking at properly. If you ever think about harming yourself, contact your local emergency number or a crisis line straight away.' },
+      { t: 'p', text: `For a first picture of your strengths to experiment from, take the ${TEST}, which takes under 2 minutes. For the bigger question, read ${HUB}.` },
+      { t: 'takeaways', items: [
+        'Having no passion is common and does not mean something is wrong with you.',
+        'Interest usually grows from doing, so try small things instead of waiting for a spark.',
+        'Aim for “interesting”, give it two weeks, and stay long enough to get a little good.',
+        'If you have lost interest in everything for weeks, talk to a doctor or someone you trust.',
+      ] },
+      { t: 'sources', items: [
+        'Paul A. O’Keefe, Carol S. Dweck and Gregory M. Walton (2018), Implicit Theories of Interest: Finding Your Passion or Developing It?, Psychological Science 29(10), 1653 to 1664',
+      ] },
+    ],
+  },
 ];
