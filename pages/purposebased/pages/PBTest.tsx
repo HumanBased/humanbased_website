@@ -116,9 +116,9 @@ const Hero: React.FC<{ type: TestType }> = ({ type }) => (
   </div>
 );
 
-const Privacy = () => <p className="pbt-privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>;
+export const Privacy = () => <p className="pbt-privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>;
 
-const AppCta: React.FC<{ place: string }> = ({ place }) => (
+export const AppCta: React.FC<{ place: string }> = ({ place }) => (
   <div className="pbt-cta">
     <h2 className="pbt-h2">This is the first picture</h2>
     <p className="pbt-p">
@@ -134,7 +134,7 @@ const AppCta: React.FC<{ place: string }> = ({ place }) => (
   </div>
 );
 
-const Share: React.FC<{ slug: string }> = ({ slug }) => {
+export const Share: React.FC<{ slug: string }> = ({ slug }) => {
   const [done, setDone] = useState(false);
   const url = `${ORIGIN}/purposebased/test/${slug}`;
   const go = async () => {
@@ -191,6 +191,70 @@ const Result: React.FC<{ first: TestType; second: TestType | null; data?: Comput
     <AppCta place="test_result" />
   </div>
 );
+
+export const PBT_CSS = `
+        .pbt { --pb-gold: #ffc864; --pb-text: #cadcf0; display: block; max-width: 720px; margin: 0 auto; padding: 64px 1.5rem 96px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; color: var(--pb-text); }
+        .pbt-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 14px; }
+        .pbt-h1 { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 300; font-size: clamp(38px, 6vw, 60px); line-height: 1.1; color: #fff; margin: 0 0 16px; }
+        .pbt-q { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.2; color: #fff; margin: 0 0 10px; }
+        .pbt-h2 { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 30px); color: var(--pb-gold); margin: 40px 0 14px; }
+        .pbt-lead, .pbt-p { font-size: 17px; font-weight: 300; line-height: 1.7; margin: 0 0 24px; }
+        .pbt-line { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: clamp(22px, 3vw, 28px); font-style: italic; color: #fff; margin: 0 0 18px; }
+        .pbt-touch { margin: -6px 0 14px; color: #9db3cc; font-size: 15px; }
+        .pbt-sub { color: #9db3cc; font-size: 15px; margin: 0 0 22px; }
+        .pbt-privacy { font-size: 14px; color: #9db3cc; margin: 22px 0 0; }
+        .pbt-count { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 18px; margin: 0 0 22px; border-radius: 14px; border: 1px solid var(--pb-gold); background: rgba(255,200,100,0.1); color: #fff; font-size: 16px; }
+        .pbt-count-n { font-family: 'Cormorant', Georgia, serif; font-size: 34px; line-height: 1; color: var(--pb-gold); }
+        .pbt-count i { display: flex; gap: 6px; margin-left: auto; }
+        .pbt-count b { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--pb-gold); }
+        .pbt-count b.on { background: var(--pb-gold); }
+        .pbt-hero { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 26px; min-height: 340px; display: flex; align-items: flex-end; }
+        .pbt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .pbt-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.92), rgba(10,22,40,0.15) 70%); }
+        .pbt-hero-in { position: relative; z-index: 1; padding: 24px 22px; }
+        .pbt-hero .pbt-art { width: 92px; height: 92px; margin-bottom: 14px; }
+        .pbt-hero .pbt-art span { font-size: 40px; }
+        .pbt-hero .pbt-h1 { margin: 0; }
+        .pbt-radar { width: 100%; max-width: 460px; display: block; margin: 0 auto 24px; overflow: visible; }
+        .pbt-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 24px; }
+        .pbt-shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+        .pbt-card { margin: 0 0 12px; padding: 18px 20px; border-radius: 14px; border: 0.5px solid rgba(255,200,100,0.22); background: linear-gradient(135deg, rgba(255,200,100,0.06), rgba(255,255,255,0.02)); }
+        .pbt-card .pbt-label { margin-bottom: 8px; }
+        .pbt-card-h { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: 26px; color: #fff; margin: 0 0 8px; }
+        .pbt-card-p { font-weight: 300; line-height: 1.65; margin: 0 0 8px; }
+        .pbt-card-use { font-size: 14px; color: #9db3cc; margin: 0; }
+        .pbt-bar { height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-bottom: 28px; }
+        .pbt-bar i { display: block; height: 100%; background: var(--pb-gold); border-radius: 3px; transition: width .3s ease; }
+        .pbt-opts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+        .pbt-opt { width: 100%; text-align: left; font: inherit; font-size: 16px; color: #e6eef8; padding: 15px 18px; border-radius: 12px; border: 1px solid rgba(255,200,100,0.22); background: rgba(255,255,255,0.03); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+        .pbt-opt:hover { border-color: rgba(255,200,100,0.55); }
+        .pbt-opt.on { border-color: var(--pb-gold); background: rgba(255,200,100,0.12); color: #fff; }
+        .pbt-opt:focus-visible, .pbt-btn:focus-visible { outline: 2px solid var(--pb-gold); outline-offset: 3px; }
+        .pbt-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 0; }
+        .pbt-btn { display: inline-block; font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; padding: 13px 28px; border-radius: 999px; border: 1px solid var(--pb-gold); background: var(--pb-gold); color: #0a1628; cursor: pointer; }
+        .pbt-btn:disabled { opacity: .4; cursor: default; }
+        .pbt-btn--ghost { background: transparent; color: var(--pb-gold); }
+        .pbt-art { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; margin: 0 0 22px; border: 1px solid rgba(255,255,255,0.18); }
+        .pbt-art { overflow: hidden; }
+        .pbt-art img { width: 100%; height: 100%; object-fit: cover; }
+        .pbt-art span { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: 46px; color: #fff; }
+        .pbt-art--big { width: 150px; height: 150px; }
+        .pbt-art--big span { font-size: 64px; }
+        .pbt-strengths { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+        .pbt-strengths li { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; border: 0.5px solid rgba(255,200,100,0.22); background: linear-gradient(135deg, rgba(255,200,100,0.06), rgba(255,255,255,0.02)); }
+        .pbt-strengths strong { color: #fff; font-weight: 500; font-size: 17px; }
+        .pbt-strengths span { font-weight: 300; }
+        .pbt-strengths em { font-style: normal; font-size: 14px; color: #9db3cc; }
+        .pbt-cta { margin-top: 36px; padding: 28px 26px; border-radius: 16px; border: 0.5px solid rgba(255,200,100,0.3); background: rgba(255,200,100,0.05); }
+        .pbt-cta .pbt-h2 { margin-top: 0; }
+        .pbt-cta .pbsb-row { --bh: clamp(40px, 11vw, 52px); flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-self: auto; width: auto; gap: 14px; }
+        .pbt-take { margin-top: 12px; }
+        .pbt-types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
+        .pbt-types a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #fff; text-align: center; font-size: 15px; }
+        .pbt-types .pbt-art { margin: 0; width: 84px; height: 84px; }
+        .pbt-types .pbt-art span { font-size: 34px; }
+        @media (max-width: 600px) { .pbt { padding: 40px 1.25rem 64px; } }
+      `;
 
 const PBTest: React.FC = () => {
   const { type } = useParams<{ type?: string }>();
@@ -299,69 +363,7 @@ const PBTest: React.FC = () => {
   return (
     <section className="pbt">
       {body}
-      <style>{`
-        .pbt { --pb-gold: #ffc864; --pb-text: #cadcf0; display: block; max-width: 720px; margin: 0 auto; padding: 64px 1.5rem 96px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; color: var(--pb-text); }
-        .pbt-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--pb-gold); margin: 0 0 14px; }
-        .pbt-h1 { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 300; font-size: clamp(38px, 6vw, 60px); line-height: 1.1; color: #fff; margin: 0 0 16px; }
-        .pbt-q { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.2; color: #fff; margin: 0 0 10px; }
-        .pbt-h2 { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 30px); color: var(--pb-gold); margin: 40px 0 14px; }
-        .pbt-lead, .pbt-p { font-size: 17px; font-weight: 300; line-height: 1.7; margin: 0 0 24px; }
-        .pbt-line { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: clamp(22px, 3vw, 28px); font-style: italic; color: #fff; margin: 0 0 18px; }
-        .pbt-touch { margin: -6px 0 14px; color: #9db3cc; font-size: 15px; }
-        .pbt-sub { color: #9db3cc; font-size: 15px; margin: 0 0 22px; }
-        .pbt-privacy { font-size: 14px; color: #9db3cc; margin: 22px 0 0; }
-        .pbt-count { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 18px; margin: 0 0 22px; border-radius: 14px; border: 1px solid var(--pb-gold); background: rgba(255,200,100,0.1); color: #fff; font-size: 16px; }
-        .pbt-count-n { font-family: 'Cormorant', Georgia, serif; font-size: 34px; line-height: 1; color: var(--pb-gold); }
-        .pbt-count i { display: flex; gap: 6px; margin-left: auto; }
-        .pbt-count b { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--pb-gold); }
-        .pbt-count b.on { background: var(--pb-gold); }
-        .pbt-hero { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 26px; min-height: 340px; display: flex; align-items: flex-end; }
-        .pbt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .pbt-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.92), rgba(10,22,40,0.15) 70%); }
-        .pbt-hero-in { position: relative; z-index: 1; padding: 24px 22px; }
-        .pbt-hero .pbt-art { width: 92px; height: 92px; margin-bottom: 14px; }
-        .pbt-hero .pbt-art span { font-size: 40px; }
-        .pbt-hero .pbt-h1 { margin: 0; }
-        .pbt-radar { width: 100%; max-width: 460px; display: block; margin: 0 auto 24px; overflow: visible; }
-        .pbt-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 24px; }
-        .pbt-shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
-        .pbt-card { margin: 0 0 12px; padding: 18px 20px; border-radius: 14px; border: 0.5px solid rgba(255,200,100,0.22); background: linear-gradient(135deg, rgba(255,200,100,0.06), rgba(255,255,255,0.02)); }
-        .pbt-card .pbt-label { margin-bottom: 8px; }
-        .pbt-card-h { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-weight: 400; font-size: 26px; color: #fff; margin: 0 0 8px; }
-        .pbt-card-p { font-weight: 300; line-height: 1.65; margin: 0 0 8px; }
-        .pbt-card-use { font-size: 14px; color: #9db3cc; margin: 0; }
-        .pbt-bar { height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-bottom: 28px; }
-        .pbt-bar i { display: block; height: 100%; background: var(--pb-gold); border-radius: 3px; transition: width .3s ease; }
-        .pbt-opts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
-        .pbt-opt { width: 100%; text-align: left; font: inherit; font-size: 16px; color: #e6eef8; padding: 15px 18px; border-radius: 12px; border: 1px solid rgba(255,200,100,0.22); background: rgba(255,255,255,0.03); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-        .pbt-opt:hover { border-color: rgba(255,200,100,0.55); }
-        .pbt-opt.on { border-color: var(--pb-gold); background: rgba(255,200,100,0.12); color: #fff; }
-        .pbt-opt:focus-visible, .pbt-btn:focus-visible { outline: 2px solid var(--pb-gold); outline-offset: 3px; }
-        .pbt-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 0; }
-        .pbt-btn { display: inline-block; font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; padding: 13px 28px; border-radius: 999px; border: 1px solid var(--pb-gold); background: var(--pb-gold); color: #0a1628; cursor: pointer; }
-        .pbt-btn:disabled { opacity: .4; cursor: default; }
-        .pbt-btn--ghost { background: transparent; color: var(--pb-gold); }
-        .pbt-art { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; margin: 0 0 22px; border: 1px solid rgba(255,255,255,0.18); }
-        .pbt-art { overflow: hidden; }
-        .pbt-art img { width: 100%; height: 100%; object-fit: cover; }
-        .pbt-art span { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: 46px; color: #fff; }
-        .pbt-art--big { width: 150px; height: 150px; }
-        .pbt-art--big span { font-size: 64px; }
-        .pbt-strengths { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
-        .pbt-strengths li { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; border: 0.5px solid rgba(255,200,100,0.22); background: linear-gradient(135deg, rgba(255,200,100,0.06), rgba(255,255,255,0.02)); }
-        .pbt-strengths strong { color: #fff; font-weight: 500; font-size: 17px; }
-        .pbt-strengths span { font-weight: 300; }
-        .pbt-strengths em { font-style: normal; font-size: 14px; color: #9db3cc; }
-        .pbt-cta { margin-top: 36px; padding: 28px 26px; border-radius: 16px; border: 0.5px solid rgba(255,200,100,0.3); background: rgba(255,200,100,0.05); }
-        .pbt-cta .pbt-h2 { margin-top: 0; }
-        .pbt-cta .pbsb-row { --bh: clamp(40px, 11vw, 52px); flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-self: auto; width: auto; gap: 14px; }
-        .pbt-take { margin-top: 12px; }
-        .pbt-types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
-        .pbt-types a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #fff; text-align: center; font-size: 15px; }
-        .pbt-types .pbt-art { margin: 0; width: 84px; height: 84px; }
-        .pbt-types .pbt-art span { font-size: 34px; }
-        @media (max-width: 600px) { .pbt { padding: 40px 1.25rem 64px; } }
-      `}</style>
+      <style>{PBT_CSS}</style>
     </section>
   );
 };
