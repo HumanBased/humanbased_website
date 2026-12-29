@@ -33,12 +33,47 @@ function compute(answers: number[][]) {
   const second = ranked[1] && ranked[1].v > 0 ? ranked[1].t : null;
   const strengths = TEST_STRENGTHS.map((t, i) => ({ t, v: s[t.key] || 0, i }))
     .filter((x) => x.v > 0).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, 3).map((x) => x.t);
-  return { first, second, strengths };
+  const radar = TEST_STRENGTHS.map((t) => ({ label: t.t, v: s[t.key] || 0 }));
+  return { first, second, strengths, radar };
 }
 
 const TypeArt: React.FC<{ type: TestType; big?: boolean }> = ({ type, big }) => (
   <div className={`pbt-art${big ? ' pbt-art--big' : ''}`} style={{ background: ART[type.art] || ART.night }} aria-hidden="true">
     <span>{type.name.replace('The ', '').charAt(0)}</span>
+  </div>
+);
+
+const Radar: React.FC<{ data: { label: string; v: number }[] }> = ({ data }) => {
+  const max = Math.max(1, ...data.map((d) => d.v));
+  const n = data.length, c = 150, r = 95;
+  const pt = (i: number, k: number) => {
+    const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+    return [c + Math.cos(a) * r * k, c + Math.sin(a) * r * k];
+  };
+  const poly = data.map((d, i) => pt(i, 0.12 + 0.88 * (d.v / max)).join(',')).join(' ');
+  return (
+    <svg className="pbt-radar" viewBox="-70 -10 440 320" role="img" aria-label="Where your answers lean">
+      {[0.33, 0.66, 1].map((k) => (
+        <polygon key={k} points={data.map((_, i) => pt(i, k).join(',')).join(' ')} fill="none" stroke="rgba(255,200,100,0.2)" />
+      ))}
+      {data.map((_, i) => <line key={i} x1={c} y1={c} x2={pt(i, 1)[0]} y2={pt(i, 1)[1]} stroke="rgba(255,200,100,0.12)" />)}
+      <polygon points={poly} fill="rgba(255,200,100,0.28)" stroke="#ffc864" strokeWidth="2" />
+      {data.map((d, i) => {
+        const [x, y] = pt(i, 1.2);
+        return <text key={d.label} x={x} y={y} fontSize="10" fill="#cadcf0" textAnchor={x < c - 5 ? 'end' : x > c + 5 ? 'start' : 'middle'} dominantBaseline="middle">{d.label.split(" ").slice(0, 3).join(' ')}</text>;
+      })}
+    </svg>
+  );
+};
+
+const Hero: React.FC<{ type: TestType }> = ({ type }) => (
+  <div className="pbt-hero">
+    <img src="/images/purposebased/test-summit.webp" alt="" width={1000} height={750} decoding="async" />
+    <div className="pbt-hero-in">
+      <TypeArt type={type} big />
+      <p className="pbt-label">Your first picture</p>
+      <h1 className="pbt-h1">{type.name}</h1>
+    </div>
   </div>
 );
 
@@ -51,6 +86,11 @@ const AppCta: React.FC<{ place: string }> = ({ place }) => (
       The full reading in the PurposeBased app goes much further: where you thrive, how you work, what drains you, how you learn
       best, and careers that fit. Free to start on iPhone and Android.
     </p>
+    <div className="pbt-shots">
+      <img src="/images/manual/first-reading.webp" alt="The first reading screen in the PurposeBased app" width={800} height={1638} decoding="async" />
+      <img src="/images/manual/tab-you.webp" alt="The You tab in the PurposeBased app, showing where you lean" width={800} height={1638} decoding="async" />
+      <img src="/images/manual/career-page.webp" alt="A career page in the PurposeBased app" width={800} height={1638} decoding="async" />
+    </div>
     <StoreButtons campaign="landing" place={place} />
   </div>
 );
@@ -68,11 +108,9 @@ const Share: React.FC<{ slug: string }> = ({ slug }) => {
   return <button type="button" className="pbt-btn pbt-btn--ghost" onClick={go}>{done ? 'Link copied' : 'Share this type'}</button>;
 };
 
-const Result: React.FC<{ first: TestType; second: TestType | null; strengths: typeof TEST_STRENGTHS; onAgain?: () => void }> = ({ first, second, strengths, onAgain }) => (
+const Result: React.FC<{ first: TestType; second: TestType | null; strengths: typeof TEST_STRENGTHS; radar?: { label: string; v: number }[]; onAgain?: () => void }> = ({ first, second, strengths, radar, onAgain }) => (
   <div>
-    <TypeArt type={first} big />
-    <p className="pbt-label">Your first picture</p>
-    <h1 className="pbt-h1">{first.name}</h1>
+    <Hero type={first} />
     {second && second.key !== first.key && <p className="pbt-touch">{TOUCH} {second.name.replace('The ', '')}</p>}
     <p className="pbt-line">{first.line}</p>
     <p className="pbt-p">{first.insight}</p>
@@ -84,6 +122,12 @@ const Result: React.FC<{ first: TestType; second: TestType | null; strengths: ty
             <li key={s.key}><strong>{s.t}</strong><span>{s.d}</span><em>{s.use}</em></li>
           ))}
         </ul>
+      </>
+    )}
+    {radar && (
+      <>
+        <h2 className="pbt-h2">Where your answers lean</h2>
+        <Radar data={radar} />
       </>
     )}
     <div className="pbt-actions">
@@ -163,8 +207,12 @@ const PBTest: React.FC = () => {
       <div>
         <div className="pbt-bar" aria-hidden="true"><i style={{ width: `${(step / n) * 100}%` }} /></div>
         <p className="pbt-label">Question {step + 1} of {n}</p>
+        <div className="pbt-count" role="status" aria-live="polite">
+          <span className="pbt-count-n">{chosen.length} of {q.multi}</span>
+          <span>chosen. Pick up to {q.multi === 3 ? 'three' : q.multi}.</span>
+          <i aria-hidden="true">{Array.from({ length: q.multi }).map((_, k) => <b key={k} className={k < chosen.length ? 'on' : ''} />)}</i>
+        </div>
         <h1 className="pbt-q">{q.p}</h1>
-        <p className="pbt-sub">{q.sub}</p>
         <ul className="pbt-opts">
           {q.o.map((o, oi) => (
             <li key={o.t}>
@@ -177,7 +225,7 @@ const PBTest: React.FC = () => {
         <div className="pbt-actions">
           {step > 0 && <button type="button" className="pbt-btn pbt-btn--ghost" onClick={() => setStep(step - 1)}>Back</button>}
           <button type="button" className="pbt-btn" disabled={chosen.length === 0} onClick={() => setStep(step + 1)}>
-            {step === n - 1 ? 'See my picture' : 'Continue'}
+            {chosen.length === 0 ? `Pick at least one` : step === n - 1 ? 'See my picture' : 'Continue'}
           </button>
         </div>
         <Privacy />
@@ -189,6 +237,7 @@ const PBTest: React.FC = () => {
         first={result.first}
         second={result.second}
         strengths={result.strengths}
+        radar={result.radar}
         onAgain={() => { setAnswers(TEST_QUESTIONS.map(() => [])); setStep(-1); }}
       />
     );
@@ -208,6 +257,21 @@ const PBTest: React.FC = () => {
         .pbt-touch { margin: -6px 0 14px; color: #9db3cc; font-size: 15px; }
         .pbt-sub { color: #9db3cc; font-size: 15px; margin: 0 0 22px; }
         .pbt-privacy { font-size: 14px; color: #9db3cc; margin: 22px 0 0; }
+        .pbt-count { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 18px; margin: 0 0 22px; border-radius: 14px; border: 1px solid var(--pb-gold); background: rgba(255,200,100,0.1); color: #fff; font-size: 16px; }
+        .pbt-count-n { font-family: 'Cormorant', Georgia, serif; font-size: 34px; line-height: 1; color: var(--pb-gold); }
+        .pbt-count i { display: flex; gap: 6px; margin-left: auto; }
+        .pbt-count b { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--pb-gold); }
+        .pbt-count b.on { background: var(--pb-gold); }
+        .pbt-hero { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 26px; min-height: 340px; display: flex; align-items: flex-end; }
+        .pbt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .pbt-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.92), rgba(10,22,40,0.15) 70%); }
+        .pbt-hero-in { position: relative; z-index: 1; padding: 24px 22px; }
+        .pbt-hero .pbt-art { width: 92px; height: 92px; margin-bottom: 14px; }
+        .pbt-hero .pbt-art span { font-size: 40px; }
+        .pbt-hero .pbt-h1 { margin: 0; }
+        .pbt-radar { width: 100%; max-width: 380px; display: block; margin: 0 auto 24px; overflow: visible; }
+        .pbt-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 24px; }
+        .pbt-shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
         .pbt-bar { height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-bottom: 28px; }
         .pbt-bar i { display: block; height: 100%; background: var(--pb-gold); border-radius: 3px; transition: width .3s ease; }
         .pbt-opts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
