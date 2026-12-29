@@ -60,8 +60,8 @@ function compute(answers: number[][]) {
 type Computed = ReturnType<typeof compute>;
 
 // Painted characters exist for these types so far; the others show a letter until they are made.
-// Painted characters exist for these types so far. Types without one show no portrait (never a letter).
-const CHARACTERS = new Set(['clarifier', 'maker', 'connector']);
+// Painted characters for all eleven types. A type without one would show no portrait (never a letter).
+const CHARACTERS = new Set(['clarifier', 'seeker', 'maker', 'fixer', 'keeper', 'connector', 'lightkeeper', 'pathmaker', 'inventor', 'architect', 'storyteller']);
 
 const TypeArt: React.FC<{ type: TestType; big?: boolean }> = ({ type, big }) =>
   CHARACTERS.has(type.slug) ? (
@@ -316,7 +316,7 @@ const PBTest: React.FC = () => {
         .pbt-count b { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--pb-gold); }
         .pbt-count b.on { background: var(--pb-gold); }
         .pbt-hero { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 26px; min-height: 340px; display: flex; align-items: flex-end; }
-        .pbt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .pbt-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .pbt-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.92), rgba(10,22,40,0.15) 70%); }
         .pbt-hero-in { position: relative; z-index: 1; padding: 24px 22px; }
         .pbt-hero .pbt-art { width: 92px; height: 92px; margin-bottom: 14px; }
@@ -343,9 +343,12 @@ const PBTest: React.FC = () => {
         .pbt-btn--ghost { background: transparent; color: var(--pb-gold); }
         .pbt-art { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; margin: 0 0 22px; border: 1px solid rgba(255,255,255,0.18); }
         .pbt-art { overflow: hidden; }
-        .pbt-art img { width: 100%; height: 100%; object-fit: cover; }
+        .pbt-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+        .pbt-art--big { width: 210px; height: 210px; border-radius: 24px; }
+        .pbt-art--big img { object-position: 50% 30%; }
+        .pbt-hero .pbt-art { width: 210px; height: 210px; margin-bottom: 14px; }
         .pbt-art span { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: 46px; color: #fff; }
-        .pbt-art--big { width: 150px; height: 150px; }
+        .pbt-art--big { width: 150px; height: 150px; border-radius: 24px; }
         .pbt-art--big span { font-size: 64px; }
         .pbt-strengths { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
         .pbt-strengths li { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; border: 0.5px solid rgba(255,200,100,0.22); background: linear-gradient(135deg, rgba(255,200,100,0.06), rgba(255,255,255,0.02)); }
