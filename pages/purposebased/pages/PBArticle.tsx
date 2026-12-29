@@ -142,6 +142,13 @@ const PBArticle: React.FC = () => {
       : undefined,
   });
 
+
+  // The January offer shows until the end of 31 January 2027 (Copenhagen), then the page falls back to the plain line.
+  const [janOffer, setJanOffer] = React.useState(true);
+  React.useEffect(() => {
+    if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) setJanOffer(false);
+  }, []);
+
   if (!article) return <Navigate to="/purposebased/articles" replace />;
 
   const others = PB_ARTICLES.filter((a) => a.slug !== article.slug);
@@ -157,7 +164,14 @@ const PBArticle: React.FC = () => {
         <p className="pba-meta">{publishedLabel(article)} · {readMinutes(article)} minute read</p>
         {showStores && (
           <div className="pba-stores">
-            <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
+            {janOffer ? (
+              <div className="pba-offer">
+                <p className="pba-offer-big"><span translate="no">Blissed</span> is free all of January.</p>
+                <p className="pba-offer-sub">On iPhone now. On Android as soon as the new version is out.</p>
+              </div>
+            ) : (
+              <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
+            )}
             <StoreButtons place="article_top" />
           </div>
         )}
@@ -229,6 +243,9 @@ const PBArticle: React.FC = () => {
           background: linear-gradient(135deg, rgba(255,200,100,0.08), rgba(255,200,100,0.03));
         }
         .pba-sources { margin-top: 1.5rem; }
+        .pba-offer { margin: 0 0 14px; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--pb-gold, #ffc864); background: rgba(255,200,100,0.1); }
+        .pba-offer-big { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; color: #fff; margin: 0 0 6px; }
+        .pba-offer-sub { margin: 0; font-size: 16px; color: #cadcf0; }
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
         .pba-stores { margin: 0 0 1.5rem; }
         .pba-stores-line { margin-bottom: 10px; }
