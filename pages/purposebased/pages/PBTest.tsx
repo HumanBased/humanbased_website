@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
@@ -118,11 +118,17 @@ const Hero: React.FC<{ type: TestType }> = ({ type }) => (
 
 export const Privacy = () => <p className="pbt-privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>;
 
-export const AppCta: React.FC<{ place: string }> = ({ place }) => (
+export const AppCta: React.FC<{ place: string }> = ({ place }) => {
+  // PREVIEW WORDING: the January part switches itself off on 1 February 2027.
+  const [jan, setJan] = useState(true);
+  useEffect(() => {
+    if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) setJan(false);
+  }, []);
+  return (
   <div className="pbt-cta">
     <h2 className="pbt-h2">This is the first picture</h2>
     <p className="pbt-p">
-      The full reading in the PurposeBased app goes much further. It asks about how you work, what you value, what drains you and how
+      The free app gives you a first reading. Premium adds the deeper one{jan ? ', and it is free all of January on iPhone' : ''}. It asks about how you work, what you value, what drains you and how
       you learn, then shows careers that fit you and small missions to try them in real life. Your answers stay on your phone.
     </p>
     <div className="pbt-shots">
@@ -133,7 +139,8 @@ export const AppCta: React.FC<{ place: string }> = ({ place }) => (
     <StoreButtons campaign="landing" place={place} />
     <p className="pbt-privacy">Still asking the bigger question? Read <Link to="/purposebased/articles/what-do-i-do-with-my-life" style={{ color: '#ffc864' }}>what should I do with my life</Link>.</p>
   </div>
-);
+  );
+};
 
 const Share: React.FC<{ slug: string }> = ({ slug }) => {
   const [done, setDone] = useState(false);
