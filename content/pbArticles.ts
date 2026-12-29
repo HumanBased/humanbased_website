@@ -5,6 +5,7 @@
 
 import { PB_ARTICLES_MORE } from './pbArticlesMore';
 import { PB_ARTICLES_SEO } from './pbArticlesSeo';
+import { PB_ARTICLES_DRAFTS } from './pbArticlesDrafts';
 
 export type ArticleBlock =
   | { t: 'p'; text: string }
@@ -92,7 +93,11 @@ const WHAT_IS_MY_PURPOSE: PBArticleEntry = {
       { t: 'p', text: 'You may not always have clear answers, and that is okay. Over time, you will start to notice patterns. These can tell you more about what suits you than a sudden feeling that you have finally found the answer.' },
       { t: 'p', text: 'Be prepared for your answer to change. You might choose a direction, give it a proper try, and later decide to do things differently. That is part of developing your purpose. It does not have to be a search for one perfect answer. It is something you learn about yourself as you go.' },
 
-      { t: 'takeaways', items: [
+            { t: 'h2', text: 'What if I feel I have no purpose in life?' },
+      { t: 'p', text: 'Feeling that way usually means you have not yet found the thing worth giving your effort to, not that you are missing something other people have. Start small: notice what you would do even if nobody noticed, and try something close to it for a few weeks. If the feeling is heavy or does not lift, talk to a doctor or someone you trust.' },
+      { t: 'h2', text: 'How do I know I have found my purpose?' },
+      { t: 'p', text: 'You tend to feel it as steadiness more than fireworks: you are willing to do the hard parts of it, your time feels well spent, and it still draws you after the novelty fades. If you want a first picture of your strengths to work from, take the [free strengths and career test](/purposebased/test), which takes under 2 minutes.' },
+{ t: 'takeaways', items: [
         'Purpose develops over time through the things you do and the choices you make. It is not a hidden answer you either find or miss.',
         'It often involves what feels meaningful to you, what fits your values, and what naturally interests you or draws on your strengths.',
         'Your purpose can change as you do. Changing direction does not mean you have failed.',
@@ -109,6 +114,7 @@ export const PB_ARTICLES: PBArticleEntry[] = [
   ...PB_ARTICLES_MORE.filter((a) => a.slug === HUB_SLUG),
   WHAT_IS_MY_PURPOSE,
   ...PB_ARTICLES_SEO,
+  ...PB_ARTICLES_DRAFTS,
   ...PB_ARTICLES_MORE.filter((a) => a.slug !== HUB_SLUG),
 ];
 
