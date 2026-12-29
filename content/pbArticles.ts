@@ -5,6 +5,7 @@
 
 import { PB_ARTICLES_MORE } from './pbArticlesMore';
 import { PB_ARTICLES_SEO } from './pbArticlesSeo';
+import { PB_ARTICLES_PURPOSE } from './pbArticlesPurpose';
 
 export type ArticleBlock =
   | { t: 'p'; text: string }
@@ -14,6 +15,7 @@ export type ArticleBlock =
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
   | { t: 'img'; src: string; alt: string; caption?: string }
+  | { t: 'diagram'; kind: 'ikigai'; alt: string; caption?: string }
   | { t: 'takeaways'; items: string[] }
   | { t: 'sources'; items: string[] };
 
@@ -24,6 +26,8 @@ export interface PBArticleEntry {
   metaTitle: string;
   metaDescription: string;
   published: string; // "2026-11": month only, shown as "November 2026"
+  /** 'light' shows the article on a beige page with dark text (reading test against the dark blue pages). */
+  theme?: 'light';
   cta: { heading: string; text: string; links: string };
   blocks: ArticleBlock[];
 }
@@ -109,6 +113,7 @@ export const PB_ARTICLES: PBArticleEntry[] = [
   ...PB_ARTICLES_MORE.filter((a) => a.slug === HUB_SLUG),
   WHAT_IS_MY_PURPOSE,
   ...PB_ARTICLES_SEO,
+  ...PB_ARTICLES_PURPOSE,
   ...PB_ARTICLES_MORE.filter((a) => a.slug !== HUB_SLUG),
 ];
 

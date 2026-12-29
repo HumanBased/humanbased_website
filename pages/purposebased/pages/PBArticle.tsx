@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
+import IkigaiDiagram from '../../../components/IkigaiDiagram';
+import { trackEvent } from '../../../config/storeLinks';
 import { brand } from '../../../config/brand';
 import {
   PB_ARTICLES,
@@ -63,6 +65,13 @@ const Block: React.FC<{ b: ArticleBlock }> = ({ b }) => {
       return (
         <figure className="pba-fig">
           <img src={b.src} alt={b.alt} width={800} height={1638} decoding="async" />
+          {b.caption && <figcaption>{b.caption}</figcaption>}
+        </figure>
+      );
+    case 'diagram':
+      return (
+        <figure className="pba-fig pba-fig--diagram">
+          <IkigaiDiagram alt={b.alt} />
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
       );
@@ -149,6 +158,27 @@ const PBArticle: React.FC = () => {
     if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) setJanOffer(false);
   }, []);
 
+  // Reading test, dark blue page against beige page: one event per article view and one at 50 and 90 percent
+  // scrolled. Goes through gtag, so it only fires once analytics consent is given.
+  const readSlug = article?.slug;
+  const readTheme = article?.theme === 'light' ? 'light' : 'dark';
+  React.useEffect(() => {
+    if (!readSlug) return undefined;
+    trackEvent('article_view', { slug: readSlug, theme: readTheme });
+    const fired = new Set<number>();
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - window.innerHeight;
+      if (total <= 0) return;
+      const pct = (window.scrollY / total) * 100;
+      [50, 90].forEach((d) => {
+        if (pct >= d && !fired.has(d)) { fired.add(d); trackEvent('article_depth', { slug: readSlug, theme: readTheme, depth: d }); }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [readSlug, readTheme]);
+
   if (!article) return <Navigate to="/purposebased/articles" replace />;
 
   const others = PB_ARTICLES.filter((a) => a.slug !== article.slug);
@@ -157,7 +187,7 @@ const PBArticle: React.FC = () => {
   const more = [1, 2, 3].map((n) => PB_ARTICLES[(at + n) % PB_ARTICLES.length]).filter((a) => others.includes(a));
 
   return (
-    <article className="pba">
+    <article className={`pba${article.theme === 'light' ? ' pba--light' : ''}`}>
       <div className="pba-content">
         <p className="pba-kicker"><Link to="/purposebased/articles" className="pba-kicker-link"><span translate="no">PurposeBased</span> · Articles</Link></p>
         <h1 className="pba-title">{brand(article.title)}</h1>
@@ -167,7 +197,7 @@ const PBArticle: React.FC = () => {
             {janOffer ? (
               <div className="pba-offer">
                 <p className="pba-offer-big">Premium is free all of January.</p>
-                <p className="pba-offer-sub">On iPhone now. On Android as soon as the new version is out.</p>
+                <p className="pba-offer-sub">On the App Store now.</p>
               </div>
             ) : (
               <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
@@ -260,6 +290,20 @@ const PBArticle: React.FC = () => {
         .pba-more-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
         .pba-more-link { font-size: 17px; color: var(--pb-text); text-decoration: underline; text-decoration-color: rgba(255,200,100,0.45); text-underline-offset: 4px; }
         .pba-more-link:hover { color: #ffffff; }
+
+        .pba--light { background: #F6EFE0; --pb-gold: #7A5A12; --pb-text: #1B2740; }
+        .pba--light .pba-kicker, .pba--light .pba-take-h { color: #7A5A12; }
+        .pba--light .pba-title, .pba--light .pba-h3, .pba--light .pba-quote blockquote, .pba--light .pba-p strong, .pba--light .pba-ul strong, .pba--light .pba-offer-big { color: #0A1628; }
+        .pba--light .pba-meta, .pba--light .pba-quote figcaption, .pba--light .pba-fig figcaption { color: #4A586E; }
+        .pba--light .pba-p, .pba--light .pba-ul li, .pba--light .pba-offer-sub, .pba--light .pba-more-link { color: #1B2740; }
+        .pba--light .pba-link { color: #0A1628; text-decoration-color: rgba(122,90,18,0.7); }
+        .pba--light .pba-link:hover, .pba--light .pba-more-link:hover { color: #7A5A12; }
+        .pba--light .pba-take, .pba--light .pba-cta, .pba--light .pba-sources { border-color: rgba(10,22,40,0.18); background: rgba(196,168,90,0.16); }
+        .pba--light .pba-offer { border-color: #7A5A12; background: rgba(196,168,90,0.22); }
+        .pba--light .pba-quote { border-left-color: rgba(122,90,18,0.55); }
+        .pba--light .pba-more { border-top-color: rgba(10,22,40,0.2); }
+        .pba--light .pba-fig img { border-color: rgba(10,22,40,0.15); box-shadow: 0 12px 32px rgba(10,22,40,0.18); }
+        .pba-fig--diagram { margin: 28px auto; }
         @media (max-width: 768px) {
           .pba-content { padding: 48px 1.25rem 64px; }
           .pba-p { font-size: 17px; }

@@ -13,6 +13,7 @@ export const PB_ARTICLES_SEO: PBArticleEntry[] = [
     metaDescription:
       'How to choose a career, or know if the one you have is right for you: four questions to check the fit, and a low-risk way to test a change.',
     published: '2026-12',
+    theme: 'light',
     cta: {
       heading: 'Check the direction before you climb',
       text: 'PurposeBased helps you see your strengths, values and the directions that fit them, so the next step in your career is one you chose.',
