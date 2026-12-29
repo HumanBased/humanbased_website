@@ -121,6 +121,10 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
         "text": "Then choose one small change that brings more of the first kind of experience into your week and less of the second. Keep it simple. Finding yourself often happens through small changes that build on one another over time. To explore the topic further, read [What is my purpose?](/purposebased/articles/what-is-my-purpose)."
       },
       {
+        "t": "p",
+        "text": "If the bigger question is behind this one, [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life) is the place to start."
+      },
+      {
         "t": "takeaways",
         "items": [
           "Finding yourself starts with getting to know your traits, qualities, and values.",
@@ -256,6 +260,22 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       {
         "t": "p",
         "text": "At the end of six months, ask yourself what gave you energy, what felt draining, and what you'd like to do more of. Adjust and try again. Over time, these experiments can help you find a direction you might not have discovered through thinking alone. The question \"What should I do with my life?\" becomes easier to answer when you start living, learning, and adjusting as you go."
+      },
+      {
+        "t": "h2",
+        "text": "What am I supposed to do with my life?"
+      },
+      {
+        "t": "p",
+        "text": "Nobody can hand you one answer, and nothing says there is only one. What you are meant to do is usually where something you do well meets something that matters to you and is of use to other people. You find it by trying small things and noticing what gives you energy, not by waiting until you feel certain."
+      },
+      {
+        "t": "h2",
+        "text": "How do I figure out what to do with my life?"
+      },
+      {
+        "t": "p",
+        "text": "Start with three questions: what do people come to you for, what do you lose track of time doing, and what would you do even if nobody noticed? Write your answers down, pick one small experiment a week, and look back after six months. If you want a head start on the first question, [what am I good at](/purposebased/articles/what-am-i-good-at) walks through it."
       },
       {
         "t": "takeaways",
@@ -1368,6 +1388,10 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
         "text": "You do not have to have the answer before you begin. You can start with a better understanding of yourself."
       },
       {
+        "t": "p",
+        "text": "If the bigger question is behind this one, [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life) is the place to start."
+      },
+      {
         "t": "takeaways",
         "items": [
           "Many people care about meaningful work, but far fewer feel they have it.",
@@ -1517,6 +1541,10 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
       {
         "t": "p",
         "text": "Sometimes the audit says the job does not fit, and no amount of reshaping will change that. That is a legitimate answer. The difference is that you leave with a clearer list: what you want more of, what you want less of, and who you want your work to reach. That is a stronger starting point for the next search than “anything but this.”"
+      },
+      {
+        "t": "p",
+        "text": "If the bigger question is behind this one, [what should I do with my life](/purposebased/articles/what-do-i-do-with-my-life) is the place to start."
       },
       {
         "t": "takeaways",

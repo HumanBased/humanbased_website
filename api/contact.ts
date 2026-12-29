@@ -28,9 +28,30 @@ const json = (body: Record<string, unknown>, status: number) =>
 const asTrimmedString = (value: unknown): string | null =>
   typeof value === 'string' ? value.trim() : null;
 
+// Best-effort spam limit: at most 5 messages per address per 10 minutes. The counter lives in this
+// function instance's memory, so it slows bursts from one source but is not a hard guarantee.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+const tooMany = (key: string): boolean => {
+  const now = Date.now();
+  const recent = (hits.get(key) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 2000) {
+    for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
+  }
+  return recent.length > MAX_PER_WINDOW;
+};
+
 export default async function handler(req: Request) {
   if (req.method !== 'POST') {
     return json({ error: 'Method not allowed' }, 405);
+  }
+
+  const ip = (req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+  if (tooMany(ip)) {
+    return json({ error: 'Too many messages. Please try again later.' }, 429);
   }
 
   try {
