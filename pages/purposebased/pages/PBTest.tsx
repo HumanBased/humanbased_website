@@ -37,9 +37,16 @@ function compute(answers: number[][]) {
   return { first, second, strengths, radar };
 }
 
+// Painted characters exist for these types so far; the others show a letter until they are made.
+const CHARACTERS = new Set(['clarifier', 'maker', 'connector']);
+
 const TypeArt: React.FC<{ type: TestType; big?: boolean }> = ({ type, big }) => (
   <div className={`pbt-art${big ? ' pbt-art--big' : ''}`} style={{ background: ART[type.art] || ART.night }} aria-hidden="true">
-    <span>{type.name.replace('The ', '').charAt(0)}</span>
+    {CHARACTERS.has(type.slug) ? (
+      <img src={`/images/purposebased/test/test_${type.slug}.webp`} alt="" width={800} height={800} decoding="async" />
+    ) : (
+      <span>{type.name.replace('The ', '').charAt(0)}</span>
+    )}
   </div>
 );
 
@@ -284,6 +291,8 @@ const PBTest: React.FC = () => {
         .pbt-btn:disabled { opacity: .4; cursor: default; }
         .pbt-btn--ghost { background: transparent; color: var(--pb-gold); }
         .pbt-art { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; margin: 0 0 22px; border: 1px solid rgba(255,255,255,0.18); }
+        .pbt-art { overflow: hidden; }
+        .pbt-art img { width: 100%; height: 100%; object-fit: cover; }
         .pbt-art span { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: 46px; color: #fff; }
         .pbt-art--big { width: 150px; height: 150px; }
         .pbt-art--big span { font-size: 64px; }
