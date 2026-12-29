@@ -146,7 +146,7 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
     "cta": {
       "heading": "Ready to explore your direction?",
       "text": "If you're unsure what to do with your life, start by understanding yourself. PurposeBased helps you explore your values, strengths, and sense of purpose so you can make more informed choices about what comes next.",
-      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). If the question feels too big today, start with [feeling lost in life](/purposebased/articles/feeling-lost-in-life)."
+      "links": "Explore [how PurposeBased works](/purposebased/how-it-works) or visit the [PurposeBased home page](/purposebased). If the question feels too big today, start with [feeling lost in life](/purposebased/articles/feeling-lost-in-life), or take the [free strengths and career test](/purposebased/test), which takes under 2 minutes."
     },
     "blocks": [
       {

@@ -72,6 +72,26 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "purposebased.app"
+        }
+      ],
+      "destination": "/purposebased/test"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.purposebased.app"
+        }
+      ],
+      "destination": "/purposebased/test"
+    },
+    {
       "source": "/purposebased/direct",
       "destination": "/api/direct"
     },
