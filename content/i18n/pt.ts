@@ -58,6 +58,8 @@ export const PT: Record<string, string> = {
   "You have a talent.": "Tu tens um talento",
   "The world needs it.": "de que o mundo precisa.",
   "Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how the work feels.": "Descobre os teus pontos fortes. Vê como é um dia típico em cada carreira. Depois experimenta uma pequena tarefa para sentires como é o trabalho.",
+  "Premium is free all of January.": "O Premium é grátis durante todo o mês de janeiro.",
+  "On the stores now.": "Já nas lojas.",
   "Free to start. No account required.": "Grátis para começar. Não precisas de conta.",
   "Your answers stay on your phone.": "As tuas respostas ficam no teu telemóvel.",
   "What the app does": "O que a app faz",

@@ -1245,6 +1245,11 @@ const PBGet: React.FC = () => {
 
   // Visitors whose browser is set to Portuguese get a quiet link to the Portuguese page (never an automatic redirect).
   const [ptHref, setPtHref] = useState<string | null>(null);
+  // Free January line: in the prerendered page, switched off by itself from 1 Feb 2027 (Copenhagen).
+  const [janOffer, setJanOffer] = useState(true);
+  useEffect(() => {
+    if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) setJanOffer(false);
+  }, []);
   useEffect(() => {
     if (LANG !== 'en') return;
     const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
@@ -1351,6 +1356,12 @@ const PBGet: React.FC = () => {
           </h1>
           <p className="pbg-lead">
             {trx("Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how the work feels.")}</p>
+          {janOffer && (
+            <p className="pbg-jan">
+              <strong>{trx("Premium is free all of January.")}</strong>
+              <span>{trx("On the stores now.")}</span>
+            </p>
+          )}
           <StoreButtons campaign="landing" place="hero" className="pbg-stores" />
           <p className="pbg-hero-notes">
             <strong>{trx("Free to start. No account required.")}</strong>
@@ -1702,6 +1713,9 @@ const PBGet: React.FC = () => {
         .pbg-tier-art .pbg-mw1 { stroke-width: 0.77px; } .pbg-tier-art .pbg-mw2 { stroke-width: 1.02px; } .pbg-tier-art .pbg-mw3 { stroke-width: 1.36px; }
         .pbg-hero-rings { position: absolute; width: 520px; height: 520px; left: calc(50% - 132px - 260px); top: -110px; color: #FFE6AE; opacity: .3; --mw: 1.6; animation: pbg-breathe 14s ease-in-out infinite; }
         @keyframes pbg-flare { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+        .pbg-jan { margin: 22px 0 18px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+        .pbg-jan strong { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: clamp(26px, 7.4vw, 38px); line-height: 1.1; font-weight: 600; color: #7A5A12; }
+        .pbg-jan span { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #0A1628; font-weight: 600; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
         .pbg-hero-col > * { animation: pbg-rise .8s cubic-bezier(.2,.7,.2,1) both; }
         .pbg-hero-col > *:nth-child(2) { animation-delay: .1s; } .pbg-hero-col > *:nth-child(3) { animation-delay: .2s; } .pbg-hero-col > *:nth-child(4) { animation-delay: .3s; }
