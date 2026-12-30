@@ -1243,17 +1243,10 @@ const PBGet: React.FC = () => {
     robots: 'noindex,follow',
   });
 
-  // Visitors whose browser is set to Portuguese get a quiet link to the Portuguese page (never an automatic redirect).
-  const [ptHref, setPtHref] = useState<string | null>(null);
   // Free January line: in the prerendered page, switched off by itself from 1 Feb 2027 (Copenhagen).
   const [janOffer, setJanOffer] = useState(true);
   useEffect(() => {
     if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) setJanOffer(false);
-  }, []);
-  useEffect(() => {
-    if (LANG !== 'en') return;
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-    if (langs.some((l) => /^pt\b/i.test(l))) setPtHref(`/pt/purposebased/get${window.location.search}`);
   }, []);
 
   // Tells the browser which language this page is in, so its translator offers translation only to
@@ -1337,11 +1330,6 @@ const PBGet: React.FC = () => {
       <link rel="preload" as="image" href="/images/purposebased/hero-bg.webp" fetchPriority="high" />
       <MandalaDefs />
       <div className="pbg-shimmer" aria-hidden="true" />
-      {ptHref && (
-        <p lang="pt-PT" translate="no" style={{ margin: 0, padding: '8px 16px', textAlign: 'center', fontSize: 14, background: '#FDFAF3', color: '#0A1628' }}>
-          <a href={ptHref} style={{ color: '#7A5A12', fontWeight: 700 }}>Também disponível em português</a>
-        </p>
-      )}
 
       {/* 1. HERO */}
       <section className="pbg-hero" aria-labelledby="pbg-title">
@@ -1360,7 +1348,7 @@ const PBGet: React.FC = () => {
             <p className="pbg-jan">
               <strong>{trx("Premium is free all of January.")}</strong>
               <span>{trx("On the stores now.")}</span>
-              <em>{trx("We want the benefits of what we build to reach everyone, so the full app is free all month. Start your year growing.")}</em>
+              <em>{trx("We’re walking our talk: the full app is free all of January, so everyone can start the year growing. We’re convinced this is highly impactful, so we made it free in the month when people are most ready to reflect, learn about themselves and become a better version of themselves.")}</em>
             </p>
           )}
           <StoreButtons campaign="landing" place="hero" className="pbg-stores" />
@@ -1378,7 +1366,7 @@ const PBGet: React.FC = () => {
             <img src="/images/manual/tab-missions.webp" alt={tr("Missions in the app")} width={800} height={1638} decoding="async" />
             <img src="/images/manual/tab-you.webp" alt={tr("Your strengths in the app")} width={800} height={1638} decoding="async" />
           </div>
-          <p className="pbg-langs">{trx("On iPhone in six languages.")}</p>
+          <p className="pbg-langs">{trx("Available in six languages on iPhone.")}</p>
         </div>
       </section>
 
@@ -1726,7 +1714,7 @@ const PBGet: React.FC = () => {
         .pbg-hero-rings { position: absolute; width: 520px; height: 520px; left: calc(50% - 132px - 260px); top: -110px; color: #FFE6AE; opacity: .3; --mw: 1.6; animation: pbg-breathe 14s ease-in-out infinite; }
         @keyframes pbg-flare { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
         .pbg-jan { margin: 22px 0 18px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
-        .pbg-jan strong { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: clamp(26px, 7.4vw, 38px); line-height: 1.1; font-weight: 600; color: #7A5A12; }
+        .pbg-jan strong { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: clamp(32px, 9.4vw, 50px); line-height: 1.1; font-weight: 600; color: #7A5A12; }
         .pbg-jan span { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #0A1628; font-weight: 600; }
         .pbg-jan em { font-style: normal; font-size: 15px; line-height: 1.5; color: var(--body); max-width: 28em; margin-top: 8px; }
         .pbg-feats { list-style: none; margin: 26px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 480px; }
@@ -1736,7 +1724,7 @@ const PBGet: React.FC = () => {
         .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
         .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
         .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
-        .pbg-langs { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+        .pbg-langs { margin: 22px 0 0; font-size: 16px; font-weight: 600; color: #7A5A12; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
         .pbg-hero-col > * { animation: pbg-rise .8s cubic-bezier(.2,.7,.2,1) both; }
         .pbg-hero-col > *:nth-child(2) { animation-delay: .1s; } .pbg-hero-col > *:nth-child(3) { animation-delay: .2s; } .pbg-hero-col > *:nth-child(4) { animation-delay: .3s; }

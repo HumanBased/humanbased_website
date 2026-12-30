@@ -27,7 +27,15 @@ export default function handler(req: Request): Response {
 
   let location: string;
   let outcome: string;
-  if (kind === 'ios') {
+  // Store button taps from the landing page: only these two values are accepted, the target is always an official listing.
+  const to = url.searchParams.get('to');
+  if (to === 'ios') {
+    location = appStoreLink(src, variant, 'landing');
+    outcome = 'tap_ios';
+  } else if (to === 'android') {
+    location = playLink(src, variant, 'landing');
+    outcome = 'tap_android';
+  } else if (kind === 'ios') {
     location = appStoreLink(src, variant, 'direct');
     outcome = 'store_ios';
   } else if (kind === 'android') {

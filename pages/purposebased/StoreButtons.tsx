@@ -28,8 +28,17 @@ const StoreButtons: React.FC<{ className?: string; style?: React.CSSProperties; 
 }) => {
   const [playFailed, setPlayFailed] = useState(false);
   const { src, variant } = useCampaign();
-  const appHref = campaign ? appStoreLink(src, campaign, variant) : undefined;
-  const playHref = campaign ? playLink(src, campaign, variant) : PLAY_STORE_URL;
+  // On the landing page the store buttons go through /purposebased/direct?to=..., which adds one anonymous
+  // count (store, campaign tag, page variant; no IP, no cookie, no ID) and sends the visitor on to the store.
+  const tap = (to: 'ios' | 'android') => {
+    const q = new URLSearchParams({ to });
+    if (src) q.set('src', src);
+    if (variant) q.set('v', variant);
+    return `/purposebased/direct?${q.toString()}`;
+  };
+  const counted = campaign === 'landing';
+  const appHref = campaign ? (counted ? tap('ios') : appStoreLink(src, campaign, variant)) : undefined;
+  const playHref = campaign ? (counted ? tap('android') : playLink(src, campaign, variant)) : PLAY_STORE_URL;
   const clicked = (store: 'app_store' | 'google_play') => () => {
     if (!campaign) return;
     trackEvent('store_click', { store, src: src || 'none', os: deviceOs(), route: campaign, place: place || 'page' });
