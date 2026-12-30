@@ -4,7 +4,18 @@ import React, { useMemo } from 'react';
 // starfield. No nebulae, no coloured patches, just deep space.
 // Fixed full-page layer behind all content at z-index 0.
 
-const rand = (min: number, max: number): number => Math.random() * (max - min) + min;
+// Seeded (mulberry32), not Math.random(): the server render and the browser must draw the
+// same stars, otherwise React finds a mismatch (error 418) while hydrating, throws the
+// prerendered page away and rebuilds it, which on a slow phone shows a blank screen.
+let seed = 0;
+const reseed = (): void => { seed = 0x9e3779b9; };
+const next = (): number => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const rand = (min: number, max: number): number => next() * (max - min) + min;
 
 interface StarLayer {
   key: string;
@@ -150,6 +161,7 @@ const ZodiacWheel: React.FC = () => (
 
 const PBCosmos: React.FC = () => {
   const stars = useMemo<Star[]>(() => {
+    reseed();
     const out: Star[] = [];
     for (const layer of LAYERS) {
       for (let i = 0; i < layer.count; i++) {
@@ -169,6 +181,7 @@ const PBCosmos: React.FC = () => {
   }, []);
 
   const shooters = useMemo<Shooter[]>(() => {
+    reseed();
     const cycles = [8, 23, 41];
     return cycles.map((cycle, i) => ({
       id: i,

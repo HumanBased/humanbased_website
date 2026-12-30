@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePageSeo } from '../../../hooks/usePageSeo';
 import StoreButtons from '../StoreButtons';
 import { deviceOs, readSrc, trackEvent } from '../../../config/storeLinks';
@@ -278,10 +278,11 @@ const buildMandalas = (): Record<MandalaId, Strokes> => ({
 });
 
 const MandalaDefs: React.FC = () => {
-  const [art, setArt] = useState<Record<MandalaId, Strokes> | null>(null);
-  useEffect(() => {
-    setArt(buildMandalas());
-  }, []);
+  // Built during the first render (not in an effect) so the browser's first render equals the
+  // prerendered HTML. Building it in an effect left <defs> empty at hydration, React found a
+  // mismatch (error 418), threw the whole prerendered page away and rebuilt it on every visit,
+  // which showed a blank screen for seconds on slow phones.
+  const art = useMemo<Record<MandalaId, Strokes>>(() => buildMandalas(), []);
   return (
     <svg className="pbg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
