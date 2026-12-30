@@ -1352,14 +1352,15 @@ const PBGet: React.FC = () => {
         </div>
         <div className="pbg-col pbg-hero-col">
           <h1 className="pbg-h1" id="pbg-title">
-            <span>{trx("You have a talent.")}</span> <em>{trx("The world needs it.")}</em>
+            <span>{trx("Find your superpower.")}</span> <em>{trx("The world needs it.")}</em>
           </h1>
           <p className="pbg-lead">
-            {trx("Discover your strengths. See what a typical day in each career looks like. Then try a small task to see how the work feels.")}</p>
+            {trx("Discover your strengths, match them to careers, then try small missions to see how the work feels.")}</p>
           {janOffer && (
             <p className="pbg-jan">
               <strong>{trx("Premium is free all of January.")}</strong>
               <span>{trx("On the stores now.")}</span>
+              <em>{trx("We want the benefits of what we build to reach everyone, so the full app is free all month. Start your year growing.")}</em>
             </p>
           )}
           <StoreButtons campaign="landing" place="hero" className="pbg-stores" />
@@ -1367,6 +1368,17 @@ const PBGet: React.FC = () => {
             <strong>{trx("Free to start. No account required.")}</strong>
             <span>{trx("Your answers stay on your phone.")}</span>
           </p>
+          <ul className="pbg-feats">
+            <li><b>{trx("Career Match")}</b><span>{trx("Careers that fit you")}</span></li>
+            <li><b>{trx("Missions")}</b><span>{trx("Try the work first")}</span></li>
+            <li><b>{trx("Your story so far")}</b><span>{trx("See your own pattern")}</span></li>
+          </ul>
+          <div className="pbg-shots" aria-label={tr("Screens from the PurposeBased app")}>
+            <img src="/images/manual/careers-list.webp" alt={tr("Career Match in the app")} width={800} height={1638} decoding="async" />
+            <img src="/images/manual/tab-missions.webp" alt={tr("Missions in the app")} width={800} height={1638} decoding="async" />
+            <img src="/images/manual/tab-you.webp" alt={tr("Your strengths in the app")} width={800} height={1638} decoding="async" />
+          </div>
+          <p className="pbg-langs">{trx("On iPhone in six languages.")}</p>
         </div>
       </section>
 
@@ -1716,6 +1728,15 @@ const PBGet: React.FC = () => {
         .pbg-jan { margin: 22px 0 18px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
         .pbg-jan strong { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: clamp(26px, 7.4vw, 38px); line-height: 1.1; font-weight: 600; color: #7A5A12; }
         .pbg-jan span { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #0A1628; font-weight: 600; }
+        .pbg-jan em { font-style: normal; font-size: 15px; line-height: 1.5; color: var(--body); max-width: 28em; margin-top: 8px; }
+        .pbg-feats { list-style: none; margin: 26px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 480px; }
+        .pbg-feats li { display: flex; flex-direction: column; gap: 3px; padding: 12px 8px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid rgba(122,90,18,.22); }
+        .pbg-feats b { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 18px; line-height: 1.15; color: #7A5A12; }
+        .pbg-feats span { font-size: 13px; line-height: 1.35; color: var(--muted); }
+        .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
+        .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
+        .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
+        .pbg-langs { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
         .pbg-hero-col > * { animation: pbg-rise .8s cubic-bezier(.2,.7,.2,1) both; }
         .pbg-hero-col > *:nth-child(2) { animation-delay: .1s; } .pbg-hero-col > *:nth-child(3) { animation-delay: .2s; } .pbg-hero-col > *:nth-child(4) { animation-delay: .3s; }
