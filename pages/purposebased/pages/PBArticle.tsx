@@ -197,7 +197,7 @@ const PBArticle: React.FC = () => {
             {janOffer ? (
               <div className="pba-offer">
                 <p className="pba-offer-big">Premium is free all of January.</p>
-                <p className="pba-offer-sub">On the App Store now.</p>
+                <p className="pba-offer-sub">On the stores now.</p>
               </div>
             ) : (
               <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
