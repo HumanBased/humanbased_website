@@ -73,6 +73,7 @@ export const PT: Record<string, string> = {
   "Missions in the app": "Missões na app",
   "Your strengths in the app": "Os teus pontos fortes na app",
   "Read the user manual": "Lê o manual de utilizador",
+  "Find us on": "Encontra-nos no",
   "User manual": "Manual de utilizador",
   "Premium is free all of January.": "O Premium é grátis durante todo o mês de janeiro.",
   "On the stores now.": "Já nas lojas.",

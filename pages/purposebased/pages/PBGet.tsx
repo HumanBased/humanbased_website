@@ -1581,6 +1581,15 @@ const PBGet: React.FC = () => {
           </h2>
           <p className="pbg-final-sub pbg-r">{trx("Start for free with PurposeBased.")}</p>
           <StoreButtons campaign="landing" place="final" className="pbg-stores" />
+          <p className="pbg-find">
+            {trx("Find us on")}{' '}
+            <a href="https://www.instagram.com/Humanbased_org" target="_blank" rel="noopener noreferrer">Instagram</a>{' · '}
+            <a href="https://www.linkedin.com/company/humanbased/" target="_blank" rel="noopener noreferrer">LinkedIn</a>{' · '}
+            <a href="https://www.facebook.com/Humanbased.org" target="_blank" rel="noopener noreferrer">Facebook</a>{' · '}
+            <a href="https://www.youtube.com/@humanbased_org" target="_blank" rel="noopener noreferrer">YouTube</a>{' · '}
+            <a href="https://www.tiktok.com/@HumanBased.org" target="_blank" rel="noopener noreferrer">TikTok</a>{' · '}
+            <a href="https://x.com/HumanBased_org" target="_blank" rel="noopener noreferrer">X</a>
+          </p>
         </div>
       </section>
 
@@ -1725,6 +1734,7 @@ const PBGet: React.FC = () => {
         .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
         .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
         .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
+        .pbg-find { margin: 28px 0 0; font-size: 15px; line-height: 1.8; color: var(--muted); } .pbg-find a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pbg-manual { margin: 10px 0 0; font-size: 15px; } .pbg-manual a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pbg-langs { margin: 22px 0 0; font-size: 16px; font-weight: 600; color: #7A5A12; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
