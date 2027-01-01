@@ -44,6 +44,8 @@ const PBFooter: React.FC = () => {
               {trx("Library")}</Link>
             <Link to="/purposebased/how-it-works" className="pbf-link">
               {trx("How it works")}</Link>
+            <Link to="/purposebased/manual" className="pbf-link">
+              {trx("User manual")}</Link>
             <Link to="/purposebased#pricing" className="pbf-link">
               {trx("Pricing")}</Link>
             <Link to="/purposebased#scholarship" className="pbf-link">

@@ -1348,7 +1348,7 @@ const PBGet: React.FC = () => {
             <p className="pbg-jan">
               <strong>{trx("Premium is free all of January.")}</strong>
               <span>{trx("On the stores now.")}</span>
-              <em>{trx("We’re walking our talk: the full app is free all of January, so everyone can start the year growing. We’re convinced this is highly impactful, so we made it free in the month when people are most ready to reflect, learn about themselves and become a better version of themselves.")}</em>
+              <em>{trx("To show our commitment to “impact as the best profit”, we’ve made the full app free all of January, so everyone can start the year growing. We’re convinced this is highly impactful, so we made it free in the month when people are most ready to reflect, learn about themselves and become a better version of themselves.")}</em>
             </p>
           )}
           <StoreButtons campaign="landing" place="hero" className="pbg-stores" />
@@ -1367,6 +1367,7 @@ const PBGet: React.FC = () => {
             <img src="/images/manual/tab-you.webp" alt={tr("Your strengths in the app")} width={800} height={1638} decoding="async" />
           </div>
           <p className="pbg-langs">{trx("Available in six languages on iPhone.")}</p>
+          <p className="pbg-manual"><a href="/purposebased/manual">{trx("Read the user manual")}</a></p>
         </div>
       </section>
 
@@ -1724,6 +1725,7 @@ const PBGet: React.FC = () => {
         .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
         .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
         .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
+        .pbg-manual { margin: 10px 0 0; font-size: 15px; } .pbg-manual a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pbg-langs { margin: 22px 0 0; font-size: 16px; font-weight: 600; color: #7A5A12; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
         .pbg-hero-col > * { animation: pbg-rise .8s cubic-bezier(.2,.7,.2,1) both; }
