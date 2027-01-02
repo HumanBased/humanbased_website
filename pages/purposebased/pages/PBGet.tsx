@@ -403,6 +403,16 @@ const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
   },
 ];
 
+// Real brand icons (same paths as components/SocialHub.tsx), for the /get "Find us on" row.
+const FIND_US: { name: string; url: string; d: string }[] = [
+  { name: "Instagram", url: "https://www.instagram.com/Humanbased_org", d: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/humanbased/", d: "M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" },
+  { name: "Facebook", url: "https://www.facebook.com/Humanbased.org", d: "M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-8.74h-2.94v-3.403h2.94v-2.511c0-2.91 1.777-4.493 4.373-4.493 1.243 0 2.312.092 2.623.134v3.042h-1.801c-1.412 0-1.685.671-1.685 1.655v2.173h3.368l-.438 3.403h-2.93v8.74h6.101c.732 0 1.325-.593 1.325-1.325v-21.351c0-.732-.593-1.325-1.325-1.325z" },
+  { name: "YouTube", url: "https://www.youtube.com/@humanbased_org", d: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
+  { name: "TikTok", url: "https://www.tiktok.com/@HumanBased.org", d: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.84-.13 1.78.29 2.51.39.75 1.04 1.31 1.86 1.57.9.32 1.91.21 2.72-.23.83-.44 1.42-1.26 1.56-2.17.05-.28.07-.56.07-.84.02-4.45-.01-8.9.03-13.35z" },
+  { name: "X", url: "https://x.com/HumanBased_org", d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" },
+];
+
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1581,15 +1591,19 @@ const PBGet: React.FC = () => {
           </h2>
           <p className="pbg-final-sub pbg-r">{trx("Start for free with PurposeBased.")}</p>
           <StoreButtons campaign="landing" place="final" className="pbg-stores" />
-          <p className="pbg-find">
-            {trx("Find us on")}{' '}
-            <a href="https://www.instagram.com/Humanbased_org" target="_blank" rel="noopener noreferrer">Instagram</a>{' · '}
-            <a href="https://www.linkedin.com/company/humanbased/" target="_blank" rel="noopener noreferrer">LinkedIn</a>{' · '}
-            <a href="https://www.facebook.com/Humanbased.org" target="_blank" rel="noopener noreferrer">Facebook</a>{' · '}
-            <a href="https://www.youtube.com/@humanbased_org" target="_blank" rel="noopener noreferrer">YouTube</a>{' · '}
-            <a href="https://www.tiktok.com/@HumanBased.org" target="_blank" rel="noopener noreferrer">TikTok</a>{' · '}
-            <a href="https://x.com/HumanBased_org" target="_blank" rel="noopener noreferrer">X</a>
-          </p>
+          <nav className="pbg-find" aria-label={tr("Find us on")}>
+            <p className="pbg-find-h">{trx("Find us on")}</p>
+            <ul>
+              {FIND_US.map((f) => (
+                <li key={f.name}>
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
+                    <span className="pbg-find-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={f.d} /></svg></span>
+                    <span className="pbg-find-n">{f.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -1734,7 +1748,15 @@ const PBGet: React.FC = () => {
         .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
         .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
         .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
-        .pbg-find { margin: 28px 0 0; font-size: 15px; line-height: 1.8; color: var(--muted); } .pbg-find a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .pbg-find { margin: 44px auto 0; max-width: 520px; }
+        .pbg-find-h { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 28px; font-weight: 600; color: #7A5A12; margin: 0 0 16px; }
+        .pbg-find ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+        .pbg-find a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #0A1628; font-size: 14px; font-weight: 600; min-height: 44px; }
+        .pbg-find-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #F3D98C; background: radial-gradient(circle at 35% 30%, #16305A, #0A1628 75%); box-shadow: 0 0 0 2px #C4A85A, 0 10px 24px -8px rgba(10,22,40,.55); transition: transform .25s ease, box-shadow .25s ease; }
+        .pbg-find-ic svg { width: 28px; height: 28px; }
+        .pbg-find a:hover .pbg-find-ic, .pbg-find a:focus-visible .pbg-find-ic { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 2px #F3D98C, 0 14px 28px -8px rgba(10,22,40,.6); }
+        .pbg-find a:focus-visible { outline: 2px solid #7A5A12; outline-offset: 4px; border-radius: 10px; }
+        @media (min-width: 700px) { .pbg-find ul { grid-template-columns: repeat(6, 1fr); } .pbg-find-ic { width: 72px; height: 72px; } }
         .pbg-manual { margin: 10px 0 0; font-size: 15px; } .pbg-manual a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pbg-langs { margin: 22px 0 0; font-size: 16px; font-weight: 600; color: #7A5A12; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
