@@ -140,8 +140,8 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
   {
     "slug": "what-do-i-do-with-my-life",
     "title": "What Should I Do With My Life?",
-    "metaTitle": "What Should I Do With My Life? How to Start | PurposeBased",
-    "metaDescription": "What should I do with my life? Start with three things: know yourself, get deeply good at something, and add your part to something larger.",
+    "metaTitle": "What Should I Do With My Life? Start Here + Free 2-Min Test",
+    "metaDescription": "Not sure what to do with your life? Three steps that work at any age, the questions worth asking yourself, and a free strengths test that takes under 2 minutes.",
     "published": "2026-11",
     "cta": {
       "heading": "Ready to explore your direction?",
