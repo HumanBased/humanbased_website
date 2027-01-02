@@ -179,6 +179,8 @@ const PBArticle: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [readSlug, readTheme]);
 
+  const isHub = article?.slug === 'what-do-i-do-with-my-life';
+
   if (!article) return <Navigate to="/purposebased/articles" replace />;
 
   const others = PB_ARTICLES.filter((a) => a.slug !== article.slug);
@@ -202,6 +204,7 @@ const PBArticle: React.FC = () => {
             ) : (
               <p className="pba-p pba-stores-line"><span translate="no">PurposeBased</span> is free to start on iPhone and Android.</p>
             )}
+            {isHub && <Link to="/purposebased/test?src=hub_top" className="pba-test-btn">Take the free 2-minute test</Link>}
             <StoreButtons place="article_top" />
           </div>
         )}
@@ -212,6 +215,8 @@ const PBArticle: React.FC = () => {
           <h2 className="pba-take-h">{brand(article.cta.heading)}</h2>
           <p className="pba-p">{brand(article.cta.text)}</p>
           <p className="pba-p" style={{ marginBottom: 0 }}>{renderInline(article.cta.links)}</p>
+          {isHub && janOffer && <p className="pba-p pba-jan-line"><strong>The whole premium version is free all of January.</strong></p>}
+          {isHub && <Link to="/purposebased/test?src=hub_bottom" className="pba-test-btn">Take the free 2-minute test</Link>}
           {showStores && <StoreButtons place="article_bottom" style={{ marginTop: 16 }} />}
         </aside>
 
@@ -275,6 +280,8 @@ const PBArticle: React.FC = () => {
         .pba-sources { margin-top: 1.5rem; }
         .pba-offer { margin: 0 0 14px; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--pb-gold, #ffc864); background: rgba(255,200,100,0.1); }
         .pba-offer-big { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; color: #fff; margin: 0 0 6px; }
+        .pba-test-btn { display: block; box-sizing: border-box; width: 100%; max-width: 420px; margin: 0 0 14px; padding: 16px 22px; border-radius: 999px; background: #C4A85A; color: #0A1628 !important; font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; }
+        .pba-jan-line { margin: 14px 0 10px; }
         .pba-offer-sub { margin: 0; font-size: 16px; color: #cadcf0; }
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
         .pba-stores { margin: 0 0 1.5rem; }
