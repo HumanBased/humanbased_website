@@ -413,6 +413,9 @@ const FIND_US: { name: string; url: string; d: string }[] = [
   { name: "X", url: "https://x.com/HumanBased_org", d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" },
 ];
 
+const FIND_COLOR: Record<string, string> = { Instagram: '#E1306C', LinkedIn: '#0A66C2', Facebook: '#1877F2', YouTube: '#FF0000', TikTok: '#111111', X: '#111111' };
+const FIND_GLOW: Record<string, string> = { Instagram: '#E1306C', LinkedIn: '#0A66C2', Facebook: '#1877F2', YouTube: '#FF0000', TikTok: '#25F4EE', X: '#555555' };
+
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1597,7 +1600,13 @@ const PBGet: React.FC = () => {
               {FIND_US.map((f) => (
                 <li key={f.name}>
                   <a href={f.url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
-                    <span className="pbg-find-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={f.d} /></svg></span>
+                    <span className="pbg-find-ic" style={{ ['--g' as string]: FIND_GLOW[f.name] }}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        {f.name === 'Instagram' && <defs><radialGradient id="pbg-ig" cx="30%" cy="107%" r="140%"><stop offset="0" stopColor="#FFDD55" /><stop offset=".1" stopColor="#FFDD55" /><stop offset=".5" stopColor="#FF543E" /><stop offset="1" stopColor="#C837AB" /></radialGradient></defs>}
+                        {f.name === 'TikTok' && <><path className="pbg-tt1" fill="#25F4EE" d={f.d} /><path className="pbg-tt2" fill="#FE2C55" d={f.d} /></>}
+                        <path fill={f.name === 'Instagram' ? 'url(#pbg-ig)' : FIND_COLOR[f.name]} d={f.d} />
+                      </svg>
+                    </span>
                     <span className="pbg-find-n">{f.name}</span>
                   </a>
                 </li>
@@ -1748,15 +1757,29 @@ const PBGet: React.FC = () => {
         .pbg-shots { display: flex; gap: 10px; justify-content: center; margin: 26px auto 0; max-width: 520px; }
         .pbg-shots img { width: 31%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(10,22,40,.22); }
         .pbg-shots img:nth-child(2) { transform: translateY(-14px); }
-        .pbg-find { margin: 44px auto 0; max-width: 520px; }
-        .pbg-find-h { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 28px; font-weight: 600; color: #7A5A12; margin: 0 0 16px; }
-        .pbg-find ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
-        .pbg-find a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #0A1628; font-size: 14px; font-weight: 600; min-height: 44px; }
-        .pbg-find-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #F3D98C; background: radial-gradient(circle at 35% 30%, #16305A, #0A1628 75%); box-shadow: 0 0 0 2px #C4A85A, 0 10px 24px -8px rgba(10,22,40,.55); transition: transform .25s ease, box-shadow .25s ease; }
-        .pbg-find-ic svg { width: 28px; height: 28px; }
-        .pbg-find a:hover .pbg-find-ic, .pbg-find a:focus-visible .pbg-find-ic { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 2px #F3D98C, 0 14px 28px -8px rgba(10,22,40,.6); }
-        .pbg-find a:focus-visible { outline: 2px solid #7A5A12; outline-offset: 4px; border-radius: 10px; }
-        @media (min-width: 700px) { .pbg-find ul { grid-template-columns: repeat(6, 1fr); } .pbg-find-ic { width: 72px; height: 72px; } }
+        .pbg-find { margin: 46px auto 0; max-width: 560px; }
+        .pbg-find-h { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 26px; font-weight: 600; color: #0A1628; margin: 0 0 18px; }
+        .pbg-find ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 6px; }
+        .pbg-find li { isolation: isolate; }
+        .pbg-find a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: #0A1628; min-height: 44px; outline: none; -webkit-tap-highlight-color: transparent; }
+        .pbg-find-ic { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #fff; box-shadow: 0 1px 0 rgba(10,22,40,.04), 0 6px 16px -8px rgba(10,22,40,.35); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease; }
+        .pbg-find-ic::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: var(--g); opacity: 0; filter: blur(12px); transition: opacity .3s ease; z-index: -1; }
+        .pbg-find-ic svg { width: 30px; height: 30px; display: block; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+        .pbg-find-n { position: relative; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #5b5240; padding-bottom: 4px; transition: color .3s ease; }
+        .pbg-find-n::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: 0; height: 1.5px; background: var(--g); transition: left .3s ease, right .3s ease; }
+        .pbg-find a:hover .pbg-find-ic, .pbg-find a:focus-visible .pbg-find-ic { transform: translateY(-6px) scale(1.08); box-shadow: 0 0 0 1.5px var(--g), 0 14px 26px -10px rgba(10,22,40,.5); }
+        .pbg-find a:hover .pbg-find-ic::before, .pbg-find a:focus-visible .pbg-find-ic::before { opacity: .5; }
+        .pbg-find a:hover .pbg-find-ic svg, .pbg-find a:focus-visible .pbg-find-ic svg { transform: rotate(-8deg) scale(1.08); }
+        .pbg-find a:hover .pbg-find-n, .pbg-find a:focus-visible .pbg-find-n { color: #0A1628; }
+        .pbg-find a:hover .pbg-find-n::after, .pbg-find a:focus-visible .pbg-find-n::after { left: 0; right: 0; }
+        .pbg-find a:active .pbg-find-ic { transform: translateY(0) scale(.9); transition-duration: .08s; box-shadow: 0 0 0 1.5px var(--g), 0 3px 8px -4px rgba(10,22,40,.5); }
+        .pbg-find a:active .pbg-find-ic svg { transform: scale(.92); transition-duration: .08s; }
+        .pbg-find a:focus-visible .pbg-find-ic { outline: 2px solid #7A5A12; outline-offset: 3px; }
+        .pbg-tt1, .pbg-tt2 { transition: transform .3s ease; }
+        .pbg-find a:hover .pbg-tt1, .pbg-find a:focus-visible .pbg-tt1 { transform: translate(-.6px, -.5px); }
+        .pbg-find a:hover .pbg-tt2, .pbg-find a:focus-visible .pbg-tt2 { transform: translate(.6px, .5px); }
+        @media (prefers-reduced-motion: reduce) { .pbg-find *, .pbg-find-ic::before { transition: none !important; } }
+        @media (min-width: 700px) { .pbg-find ul { grid-template-columns: repeat(6, 1fr); } }
         .pbg-manual { margin: 10px 0 0; font-size: 15px; } .pbg-manual a { color: #7A5A12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pbg-langs { margin: 22px 0 0; font-size: 16px; font-weight: 600; color: #7A5A12; }
         .pbg-hero-col { padding-top: calc(var(--hh) * .77); text-align: center; }
@@ -2120,8 +2143,8 @@ const PBGet: React.FC = () => {
         .pbg-final-h { margin-bottom: 10px; }
         /* Round 5: quieter mandala behind the last lines, and the two closing lines in a colour that stands out on the beige. */
         .pbg-final .pbg-m svg { opacity: .32; }
-        .pbg-final-h em { color: #A24A1A; font-weight: 600; font-size: 1.08em; margin-top: 6px; }
-        .pbg-final p.pbg-final-sub { font-size: 30px; font-weight: 600; color: #A24A1A; margin-top: 8px; }
+        .pbg-final-h em { color: #7A5A12; font-weight: 500; font-size: 1.04em; margin-top: 6px; }
+        .pbg-final p.pbg-final-sub { font-size: 26px; font-weight: 500; color: #5b5240; margin-top: 10px; }
         .pbg-final-sub { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-size: 24px; line-height: 1.25; color: var(--goldbig); }
 
         /* 11. references */
