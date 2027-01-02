@@ -258,6 +258,12 @@ export const PB_ARTICLES_MORE: PBArticleEntry[] = [
         "text": "If writing the answers feels slow, the [free strengths and career test](/purposebased/test) gives you a first picture in under 2 minutes, and the [values test](/purposebased/values-test) shows what you weigh most when you choose."
       },
       {
+        "t": "img",
+        "src": "/images/hub/story-3d.webp",
+        "alt": "PurposeBased app screen called Your story so far, shown on a phone.",
+        "caption": "Your story so far in the PurposeBased app: what you learn about yourself, kept in one place on your phone."
+      },
+      {
         "t": "h2",
         "text": "What should I do with my life in my 20s, 30s, 40s or later?"
       },

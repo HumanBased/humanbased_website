@@ -197,8 +197,8 @@ const PBArticle: React.FC = () => {
         {showStores && (
           <div className="pba-stores">
             {janOffer ? (
-              <div className="pba-offer">
-                <p className="pba-offer-big">Premium is free all of January.</p>
+              <div className={`pba-offer${isHub ? ' pba-pop' : ''}`}>
+                <p className={`pba-offer-big${isHub ? ' pba-pop-t' : ''}`}>Premium is free all of January.</p>
                 <p className="pba-offer-sub">On the stores now.</p>
               </div>
             ) : (
@@ -215,7 +215,7 @@ const PBArticle: React.FC = () => {
           <h2 className="pba-take-h">{brand(article.cta.heading)}</h2>
           <p className="pba-p">{brand(article.cta.text)}</p>
           <p className="pba-p" style={{ marginBottom: 0 }}>{renderInline(article.cta.links)}</p>
-          {isHub && janOffer && <p className="pba-p pba-jan-line"><strong>The whole premium version is free all of January.</strong></p>}
+          {isHub && janOffer && <p className="pba-jan-line pba-pop pba-pop-t2">The whole premium version is free all of January.</p>}
           {isHub && <Link to="/purposebased/test?src=hub_bottom" className="pba-test-btn">Take the free 2-minute test</Link>}
           {showStores && <StoreButtons place="article_bottom" style={{ marginTop: 16 }} />}
         </aside>
@@ -281,7 +281,10 @@ const PBArticle: React.FC = () => {
         .pba-offer { margin: 0 0 14px; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--pb-gold, #ffc864); background: rgba(255,200,100,0.1); }
         .pba-offer-big { font-family: 'Cormorant', 'Cormorant Fallback', Georgia, serif; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; color: #fff; margin: 0 0 6px; }
         .pba-test-btn { display: block; box-sizing: border-box; width: 100%; max-width: 420px; margin: 0 0 14px; padding: 16px 22px; border-radius: 999px; background: #C4A85A; color: #0A1628 !important; font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; }
-        .pba-jan-line { margin: 14px 0 10px; }
+        .pba-jan-line { margin: 18px 0 14px; font-size: 20px; line-height: 1.25; font-weight: 700; }
+        .pba-pop { border: 2px solid #FFD66B !important; border-radius: 16px; background: linear-gradient(150deg, rgba(255,226,130,.30), rgba(255,170,40,.10)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 0 -1px #8a5e06, 0 14px 26px -8px rgba(255,190,50,.55); padding: 16px 20px; }
+        .pba-pop-t, .pba-pop-t2 { color: #FFE27A !important; text-shadow: 0 1px 0 #d9a21a, 0 2px 0 #b9820b, 0 3px 0 #8a5e06, 0 7px 12px rgba(0,0,0,.55), 0 0 22px rgba(255,205,70,.45); }
+        .pba-offer.pba-pop .pba-offer-sub { color: #FFF1C2; }
         .pba-offer-sub { margin: 0; font-size: 16px; color: #cadcf0; }
         .pba-cta { margin-top: 1.5rem; padding-bottom: 26px; }
         .pba-stores { margin: 0 0 1.5rem; }
