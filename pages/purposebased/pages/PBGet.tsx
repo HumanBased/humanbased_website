@@ -1376,7 +1376,7 @@ const PBGet: React.FC = () => {
             <img src="/images/manual/tab-missions.webp" alt={tr("Missions in the app")} width={800} height={1638} decoding="async" />
             <img src="/images/manual/tab-you.webp" alt={tr("Your strengths in the app")} width={800} height={1638} decoding="async" />
           </div>
-          <p className="pbg-langs">{trx("Available in six languages on iPhone.")}</p>
+          <p className="pbg-langs">{trx("Available in six languages on iPhone and Android.")}</p>
           <p className="pbg-manual"><a href="/purposebased/manual">{trx("Read the user manual")}</a></p>
         </div>
       </section>

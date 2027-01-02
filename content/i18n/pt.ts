@@ -67,7 +67,7 @@ export const PT: Record<string, string> = {
   "Try the work first": "Experimenta o trabalho antes",
   "Your story so far": "A tua história até agora",
   "See your own pattern": "Vê o teu próprio padrão",
-  "Available in six languages on iPhone.": "Disponível em seis idiomas no iPhone.",
+  "Available in six languages on iPhone and Android.": "Disponível em seis idiomas no iPhone e no Android.",
   "Screens from the PurposeBased app": "Ecrãs da app PurposeBased",
   "Career Match in the app": "Career Match na app",
   "Missions in the app": "Missões na app",
