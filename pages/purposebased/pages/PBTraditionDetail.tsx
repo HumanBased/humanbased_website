@@ -164,6 +164,20 @@ const RELATED: Record<string, string[]> = {
   'exile-and-return': ['anamnesis', 'dharma', 'tao'],
 };
 
+// Plain-language articles and the free test that each old idea leads to, shown in the same list.
+const LEADS_TO: Record<string, { to: string; label: string }[]> = {
+  ikigai: [{ to: '/purposebased/articles/ikigai', label: 'Ikigai: how to find yours' }, { to: '/purposebased/test', label: 'Free strengths and career test' }],
+  dharma: [{ to: '/purposebased/articles/what-is-my-purpose', label: 'What is my purpose?' }],
+  thelema: [{ to: '/purposebased/articles/what-is-my-purpose', label: 'What is my purpose?' }, { to: '/purposebased/test', label: 'Free strengths and career test' }],
+  tao: [{ to: '/purposebased/articles/feeling-lost-in-life', label: 'Feeling lost in life' }],
+  eudaimonia: [{ to: '/purposebased/articles/what-is-my-purpose', label: 'What is my purpose?' }, { to: '/purposebased/values-test', label: 'Free values test' }],
+  'magnum-opus': [{ to: '/purposebased/articles/what-do-i-do-with-my-life', label: 'What should I do with my life?' }],
+  logotherapy: [{ to: '/purposebased/articles/jobs-that-help-people', label: 'Jobs that help people' }],
+  'know-thyself': [{ to: '/purposebased/articles/self-discovery', label: 'Self-discovery: where to start' }, { to: '/purposebased/test', label: 'Free strengths and career test' }],
+  anamnesis: [{ to: '/purposebased/articles/self-discovery', label: 'Self-discovery: where to start' }],
+  'exile-and-return': [{ to: '/purposebased/articles/what-do-i-do-with-my-life', label: 'What should I do with my life?' }],
+};
+
 // Slugs that were renamed; the old URL is also 301-redirected in vercel.json.
 const RENAMED_SLUGS: Record<string, string> = { dao: 'tao' };
 
@@ -240,6 +254,13 @@ const PBTraditionDetail: React.FC = () => {
                   </Link>
                 </li>
               ))}
+            {(LEADS_TO[entry.slug] ?? []).map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="pbtd-more-link">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link to="/purposebased/how-it-works" className="pbtd-more-link">
                 How <span translate="no">PurposeBased</span> works
